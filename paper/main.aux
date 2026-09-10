@@ -1,0 +1,169 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\providecommand\babel@aux[2]{}
+\@nameuse{bbl@beforestart}
+\citation{motta2018ab,lee2022twenty,blankenbecler1981monte,sugiyama1986auxiliary}
+\citation{hubbard1959calculation,stratonovich1957method}
+\citation{zhang2003quantum}
+\citation{mahajan2021taming}
+\citation{wouters2014projector}
+\citation{mahajan2022selected}
+\citation{xiao2025implementing}
+\citation{li2025fokker}
+\citation{kjonstad2025systematic,kjonstad2026can}
+\citation{mahajan2025beyond}
+\citation{paldus1999critical,bartlett2007coupled,raghavachari1989fifth}
+\citation{cizek1966correlation,purvis1982full}
+\citation{zhang2026size}
+\citation{thouless1960stability,thouless1961vibrational}
+\citation{zhang2026size}
+\newlabel{FirstPage}{{}{1}{}{section*.1}{}}
+\@writefile{toc}{\contentsline {title}{Exploiting the Locality of Electron Correlation in Auxiliary-Field Quantum Monte Carlo with Perturbative Coupled-Cluster Trial Wavefunctions}{1}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {abstract}{Abstract}{1}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section*.3}\protected@file@percent }
+\newlabel{eq:e_afqmc}{{1}{1}{}{equation.1.1}{}}
+\newlabel{eq:e_loc}{{2}{1}{}{equation.1.2}{}}
+\citation{pulay1983localizability,saebo1993local,boughton1993comparison}
+\citation{hampel1996local}
+\citation{neese2009efficient,riplinger2013efficient,riplinger2013natural}
+\citation{prodan2005nearsightedness}
+\citation{kohn1996density,goedecker1999linear}
+\citation{georges1996dynamical}
+\citation{knizia2012density}
+\citation{neese2009efficient,rolik2013efficient,nagy2018optimization,nagy2019approaching,ye2024periodic,kurian2023toward}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Theory}{2}{section*.4}\protected@file@percent }
+\newlabel{sec:theory}{{II}{2}{}{section*.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Clarification of some of the symbols used throughout this work. Molecular orbitals are labeled according to the quantum-chemistry convention. The capital letter $I$ denotes a localized orbital that serves as the center orbital in the LNO literature. A local fragment $F$ is made of one or several local orbitals. The local active space (LAS) $A_F$ is the active space selected for $F$ based on a given threshold $\xi $. $E_L(\phi )$ is the AFQMC local energy of a walker $\phi $. Note that ``local'' here refers to a point on the manifold where the AFQMC walkers live, not the real-space locality that is the subject of this paper. Two-electron integrals are written in chemists' notation, $v_{pqrs} = (pq|rs)$.}}{2}{table.1}\protected@file@percent }
+\newlabel{tab:sym}{{I}{2}{Clarification of some of the symbols used throughout this work. Molecular orbitals are labeled according to the quantum-chemistry convention. The capital letter $I$ denotes a localized orbital that serves as the center orbital in the LNO literature. A local fragment $F$ is made of one or several local orbitals. The local active space (LAS) $A_F$ is the active space selected for $F$ based on a given threshold $\xi $. $E_L(\phi )$ is the AFQMC local energy of a walker $\phi $. Note that ``local'' here refers to a point on the manifold where the AFQMC walkers live, not the real-space locality that is the subject of this paper. Two-electron integrals are written in chemists' notation, $v_{pqrs} = (pq|rs)$}{table.1}{}}
+\citation{ye2024periodic,kurian2023toward,nagy2018optimization}
+\citation{pipek1989fast}
+\citation{foster1960canonical}
+\citation{knizia2013intrinsic}
+\citation{moller1934note}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}LNO-CCSD}{3}{section*.5}\protected@file@percent }
+\newlabel{sec:lnoccsd}{{II\,A}{3}{}{section*.5}{}}
+\newlabel{eq:can_cc}{{4}{3}{}{equation.2.4}{}}
+\newlabel{eq:can_cc_trans}{{5}{3}{}{equation.2.5}{}}
+\newlabel{eq:identity}{{6}{3}{}{equation.2.6}{}}
+\newlabel{eq:lnocc}{{7}{3}{}{equation.2.7}{}}
+\newlabel{eq:lnocc_orb_raw}{{8}{3}{}{equation.2.8}{}}
+\newlabel{eq:lnocc_orb}{{10}{3}{}{equation.2.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Local Active Space}{3}{section*.6}\protected@file@percent }
+\newlabel{sec:las}{{II\,B}{3}{}{section*.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}LNO-AFQMC/HF}{4}{section*.7}\protected@file@percent }
+\newlabel{sec:lnoafqmc_hf}{{II\,C}{4}{}{section*.7}{}}
+\newlabel{eq:ehf}{{17}{4}{}{equation.2.17}{}}
+\newlabel{eq:ehf_loc}{{18}{4}{}{equation.2.18}{}}
+\newlabel{eq:ehf_loc2}{{19}{4}{}{equation.2.19}{}}
+\newlabel{eq:lnoeafqmc_hf}{{21}{4}{}{equation.2.21}{}}
+\newlabel{eq:ehf_frag}{{22}{4}{}{equation.2.22}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D}LNO-AFQMC/pt2CCSD}{4}{section*.8}\protected@file@percent }
+\newlabel{sec:lnoafqmc_pt2ccsd}{{II\,D}{4}{}{section*.8}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1}Similarity-Transformed AFQMC/pt2CCSD}{4}{section*.9}\protected@file@percent }
+\newlabel{eq:ept2_tilde}{{23}{4}{}{equation.2.23}{}}
+\newlabel{eq:ept2_bar}{{33}{5}{}{equation.2.33}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2}Local Fragment Energy Partitioning of AFQMC/pt2CCSD}{5}{section*.10}\protected@file@percent }
+\newlabel{eq:ept0_loc}{{36}{5}{}{equation.2.36}{}}
+\newlabel{eq:ept00_loc}{{40}{6}{}{equation.2.40}{}}
+\newlabel{eq:ept01_loc}{{42}{6}{}{equation.2.42}{}}
+\newlabel{eq:ept02_loc}{{44}{6}{}{equation.2.44}{}}
+\newlabel{eq:ept0_loc_sum}{{45}{6}{}{equation.2.45}{}}
+\newlabel{eq:ept1011_loc}{{47}{6}{}{equation.2.47}{}}
+\citation{whitten1973coulombic,weigend2002fully}
+\citation{knizia2013intrinsic}
+\citation{dunning1989gaussian}
+\citation{sun2020recent}
+\citation{jurecka2006benchmark}
+\citation{holmes2016heat,sharma2017semistochastic}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E}Discussion}{7}{section*.11}\protected@file@percent }
+\newlabel{sec:disc}{{II\,E}{7}{}{section*.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Numerical Results}{7}{section*.12}\protected@file@percent }
+\newlabel{sec:result}{{III}{7}{}{section*.12}{}}
+\newlabel{eq:dmp2}{{53}{7}{}{equation.3.53}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}Parallel Displaced Benzene Dimer}{7}{section*.13}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Benzene dimer (PD) in the cc-pVDZ (top) and cc-pVTZ (bottom) basis sets: error of the ground-state energy. The $x$ axis is the LNO threshold; the $y$ axis is the difference between the LNO-AFQMC/pt2CCSD and the canonical AFQMC/pt2CCSD energies. The purple region is the reference energy and the red region is the LNO-extrapolated energy. Blue triangles are the LNO-AFQMC/pt2CCSD energies and blue circles are the LNO-AFQMC/pt2CCSD energies including the $\Delta _{\text  {MP2}}$ correction. The two horizontal dotted lines indicate chemical accuracy relative to the reference. Error bars are two standard deviations.}}{7}{figure.1}\protected@file@percent }
+\newlabel{fig:benzene2pd}{{1}{7}{Benzene dimer (PD) in the cc-pVDZ (top) and cc-pVTZ (bottom) basis sets: error of the ground-state energy. The $x$ axis is the LNO threshold; the $y$ axis is the difference between the LNO-AFQMC/pt2CCSD and the canonical AFQMC/pt2CCSD energies. The purple region is the reference energy and the red region is the LNO-extrapolated energy. Blue triangles are the LNO-AFQMC/pt2CCSD energies and blue circles are the LNO-AFQMC/pt2CCSD energies including the $\Delta _{\text {MP2}}$ correction. The two horizontal dotted lines indicate chemical accuracy relative to the reference. Error bars are two standard deviations}{figure.1}{}}
+\citation{miliordos2014benchmark}
+\citation{shee2019achieving}
+\citation{huenerbein2010effects}
+\citation{huenerbein2010effects}
+\citation{huenerbein2010effects}
+\bibdata{mainNotes,ref}
+\bibcite{motta2018ab}{{1}{2018}{{Motta\ and\ Zhang}}{{}}}
+\bibcite{lee2022twenty}{{2}{2022}{{Lee\ \emph {et~al.}}}{{Lee, Pham,\ and\ Reichman}}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Dimerization energy of the PD benzene dimer. Numbers in parentheses are one standard deviation of the stochastic error on the last digit. EXT denotes the energy obtained by linear extrapolation against $\Delta _{\text  {MP2}}$ (Fig.~\ref {fig:benzene2pd_ext}).}}{8}{table.2}\protected@file@percent }
+\newlabel{tab:benzene2pd}{{II}{8}{Dimerization energy of the PD benzene dimer. Numbers in parentheses are one standard deviation of the stochastic error on the last digit. EXT denotes the energy obtained by linear extrapolation against $\Delta _{\text {MP2}}$ (Fig.~\ref {fig:benzene2pd_ext})}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Spin Splitting of Fe(H$_2$O)$_6^{2+}$}{8}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}A Subset of the ISOL24 Data Set}{8}{section*.15}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Fe(H$_2$O)$_6^{2+}$: error of the ground-state energy. The $x$ axis is the LNO threshold; the $y$ axis is the difference between the LNO-AFQMC/pt2CCSD and the canonical AFQMC/pt2CCSD energies. The purple region is the reference energy and the red region is the LNO-extrapolated energy. Blue triangles are the LNO-AFQMC/pt2CCSD energies and blue circles are the LNO-AFQMC/pt2CCSD energies including the $\Delta _{\text  {MP2}}$ correction. The two horizontal dotted lines indicate chemical accuracy relative to the reference. Error bars are two standard deviations. (a) Quintet state in the mixed cc-pVTZ/cc-pVDZ basis. (b) Quintet state in the cc-pVTZ basis. (c) Singlet state in the mixed cc-pVTZ/cc-pVDZ basis. (d) Singlet state in the cc-pVTZ basis.}}{8}{figure.2}\protected@file@percent }
+\newlabel{fig:fehydro}{{2}{8}{Fe(H$_2$O)$_6^{2+}$: error of the ground-state energy. The $x$ axis is the LNO threshold; the $y$ axis is the difference between the LNO-AFQMC/pt2CCSD and the canonical AFQMC/pt2CCSD energies. The purple region is the reference energy and the red region is the LNO-extrapolated energy. Blue triangles are the LNO-AFQMC/pt2CCSD energies and blue circles are the LNO-AFQMC/pt2CCSD energies including the $\Delta _{\text {MP2}}$ correction. The two horizontal dotted lines indicate chemical accuracy relative to the reference. Error bars are two standard deviations. (a) Quintet state in the mixed cc-pVTZ/cc-pVDZ basis. (b) Quintet state in the cc-pVTZ basis. (c) Singlet state in the mixed cc-pVTZ/cc-pVDZ basis. (d) Singlet state in the cc-pVTZ basis}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D}Molecule 5a of Holland and Co-workers}{8}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Conclusion}{8}{section*.17}\protected@file@percent }
+\newlabel{sec:conclusion}{{IV}{8}{}{section*.17}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Data Availability}{8}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Acknowledgements}{8}{section*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {}References}{8}{section*.20}\protected@file@percent }
+\bibcite{blankenbecler1981monte}{{3}{1981}{{Blankenbecler\ \emph {et~al.}}}{{Blankenbecler, Scalapino,\ and\ Sugar}}}
+\bibcite{sugiyama1986auxiliary}{{4}{1986}{{Sugiyama\ and\ Koonin}}{{}}}
+\bibcite{hubbard1959calculation}{{5}{1959}{{Hubbard}}{{}}}
+\bibcite{stratonovich1957method}{{6}{1957}{{Stratonovich}}{{}}}
+\bibcite{zhang2003quantum}{{7}{2003}{{Zhang\ and\ Krakauer}}{{}}}
+\bibcite{mahajan2021taming}{{8}{2021}{{Mahajan\ and\ Sharma}}{{}}}
+\bibcite{wouters2014projector}{{9}{2014}{{Wouters\ \emph {et~al.}}}{{Wouters, Verstichel, Van~Neck,\ and\ Chan}}}
+\bibcite{mahajan2022selected}{{10}{2022}{{Mahajan\ \emph {et~al.}}}{{Mahajan, Lee,\ and\ Sharma}}}
+\bibcite{xiao2025implementing}{{11}{2025}{{Xiao\ \emph {et~al.}}}{{Xiao, Xiang, Lu, Chen,\ and\ Zhang}}}
+\bibcite{li2025fokker}{{12}{2025}{{Li\ \emph {et~al.}}}{{Li, Mahajan,\ and\ Sharma}}}
+\bibcite{kjonstad2025systematic}{{13}{2025}{{Kj{\o }nstad\ \emph {et~al.}}}{{Kj{\o }nstad, Damour, Sharma,\ and\ Chan}}}
+\bibcite{kjonstad2026can}{{14}{2026}{{Kj{\o }nstad\ \emph {et~al.}}}{{Kj{\o }nstad, Zhai, Shee, Sharma,\ and\ Chan}}}
+\bibcite{mahajan2025beyond}{{15}{2025}{{Mahajan\ \emph {et~al.}}}{{Mahajan, Thorpe, Kurian, Reichman, Matthews,\ and\ Sharma}}}
+\bibcite{paldus1999critical}{{16}{1999}{{Paldus\ and\ Li}}{{}}}
+\bibcite{bartlett2007coupled}{{17}{2007}{{Bartlett\ and\ Musia{\l }}}{{}}}
+\bibcite{raghavachari1989fifth}{{18}{1989}{{Raghavachari\ \emph {et~al.}}}{{Raghavachari, Trucks, Pople,\ and\ Head-Gordon}}}
+\bibcite{cizek1966correlation}{{19}{1966}{{{\v {C}}{\'\i }{\v {z}}ek}}{{}}}
+\bibcite{purvis1982full}{{20}{1982}{{Purvis~III\ and\ Bartlett}}{{}}}
+\bibcite{zhang2026size}{{21}{2026}{{Zhang\ \emph {et~al.}}}{{Zhang, Mahajan, Damour,\ and\ Sharma}}}
+\bibcite{thouless1960stability}{{22}{1960}{{Thouless}}{{}}}
+\bibcite{thouless1961vibrational}{{23}{1961}{{Thouless}}{{}}}
+\bibcite{pulay1983localizability}{{24}{1983}{{Pulay}}{{}}}
+\bibcite{saebo1993local}{{25}{1993}{{Saebo\ and\ Pulay}}{{}}}
+\bibcite{boughton1993comparison}{{26}{1993}{{Boughton\ and\ Pulay}}{{}}}
+\bibcite{hampel1996local}{{27}{1996}{{Hampel\ and\ Werner}}{{}}}
+\bibcite{neese2009efficient}{{28}{2009}{{Neese\ \emph {et~al.}}}{{Neese, Wennmohs,\ and\ Hansen}}}
+\bibcite{riplinger2013efficient}{{29}{2013}{{Riplinger\ and\ Neese}}{{}}}
+\bibcite{riplinger2013natural}{{30}{2013}{{Riplinger\ \emph {et~al.}}}{{Riplinger, Sandhoefer, Hansen,\ and\ Neese}}}
+\bibcite{prodan2005nearsightedness}{{31}{2005}{{Prodan\ and\ Kohn}}{{}}}
+\bibcite{kohn1996density}{{32}{1996}{{Kohn}}{{}}}
+\bibcite{goedecker1999linear}{{33}{1999}{{Goedecker}}{{}}}
+\bibcite{georges1996dynamical}{{34}{1996}{{Georges\ \emph {et~al.}}}{{Georges, Kotliar, Krauth,\ and\ Rozenberg}}}
+\bibcite{knizia2012density}{{35}{2012}{{Knizia\ and\ Chan}}{{}}}
+\bibcite{rolik2013efficient}{{36}{2013}{{Rolik\ \emph {et~al.}}}{{Rolik, Szegedy, Ladj{\'a}nszki, Lad{\'o}czki,\ and\ K{\'a}llay}}}
+\bibcite{nagy2018optimization}{{37}{2018}{{Nagy\ \emph {et~al.}}}{{Nagy, Samu,\ and\ K{\'a}llay}}}
+\bibcite{nagy2019approaching}{{38}{2019}{{Nagy\ and\ K{\'a}llay}}{{}}}
+\bibcite{ye2024periodic}{{39}{2024}{{Ye\ and\ Berkelbach}}{{}}}
+\bibcite{kurian2023toward}{{40}{2023}{{Kurian\ \emph {et~al.}}}{{Kurian, Ye, Mahajan, Berkelbach,\ and\ Sharma}}}
+\bibcite{pipek1989fast}{{41}{1989}{{Pipek\ and\ Mezey}}{{}}}
+\bibcite{foster1960canonical}{{42}{1960}{{Foster\ and\ Boys}}{{}}}
+\bibcite{knizia2013intrinsic}{{43}{2013}{{Knizia}}{{}}}
+\bibcite{moller1934note}{{44}{1934}{{M{\o }ller\ and\ Plesset}}{{}}}
+\bibcite{whitten1973coulombic}{{45}{1973}{{Whitten}}{{}}}
+\bibcite{weigend2002fully}{{46}{2002}{{Weigend}}{{}}}
+\bibcite{dunning1989gaussian}{{47}{1989}{{Dunning~Jr}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Isomerization energies $\Delta E = E(\mathrm  {product}) - E(\mathrm  {educt})$ in kcal\,mol$^{-1}$ for reactions 03, 09 and 13 of the ISOL24 set~\cite  {huenerbein2010effects} (cc-pVDZ, frozen core). Canonical AFQMC/pt2CCSD is compared with LNO-AFQMC/pt2CCSD and with the MP2-corrected LNO result, $\Delta E(\mathrm  {LNO}{+}\Delta _{\mathrm  {MP2}}) = \Delta E(\mathrm  {LNO\text  {-}AFQMC}) + \Delta [E(\mathrm  {MP2}) - E(\mathrm  {LNO\text  {-}MP2})]$. Values are quoted to the precision of the stochastic noise; the digits in parentheses are the one-standard-deviation error on the last two digits, propagated from the two total energies and rounded up. The last two columns give the deviation from canonical AFQMC/pt2CCSD.}}{9}{table.3}\protected@file@percent }
+\newlabel{tab:lno-afqmc-isomerization}{{III}{9}{Isomerization energies $\Delta E = E(\mathrm {product}) - E(\mathrm {educt})$ in kcal\,mol$^{-1}$ for reactions 03, 09 and 13 of the ISOL24 set~\cite {huenerbein2010effects} (cc-pVDZ, frozen core). Canonical AFQMC/pt2CCSD is compared with LNO-AFQMC/pt2CCSD and with the MP2-corrected LNO result, $\Delta E(\mathrm {LNO}{+}\Delta _{\mathrm {MP2}}) = \Delta E(\mathrm {LNO\text {-}AFQMC}) + \Delta [E(\mathrm {MP2}) - E(\mathrm {LNO\text {-}MP2})]$. Values are quoted to the precision of the stochastic noise; the digits in parentheses are the one-standard-deviation error on the last two digits, propagated from the two total energies and rounded up. The last two columns give the deviation from canonical AFQMC/pt2CCSD}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Mol5a}}{9}{table.4}\protected@file@percent }
+\newlabel{tab:mol5a}{{IV}{9}{Mol5a}{table.4}{}}
+\bibcite{sun2020recent}{{48}{2020}{{Sun\ \emph {et~al.}}}{{Sun, Zhang, Banerjee, Bao, Barbry, Blunt, Bogdanov, Booth, Chen, Cui \emph {et~al.}}}}
+\bibcite{jurecka2006benchmark}{{49}{2006}{{Jure{\v {c}}ka\ \emph {et~al.}}}{{Jure{\v {c}}ka, {\v {S}}poner, {\v {C}}ern{\`y},\ and\ Hobza}}}
+\bibcite{holmes2016heat}{{50}{2016}{{Holmes\ \emph {et~al.}}}{{Holmes, Tubman,\ and\ Umrigar}}}
+\bibcite{sharma2017semistochastic}{{51}{2017}{{Sharma\ \emph {et~al.}}}{{Sharma, Holmes, Jeanmairet, Alavi,\ and\ Umrigar}}}
+\bibcite{miliordos2014benchmark}{{52}{2014}{{Miliordos\ \emph {et~al.}}}{{Miliordos, Apr{\`a},\ and\ Xantheas}}}
+\bibcite{shee2019achieving}{{53}{2019}{{Shee\ \emph {et~al.}}}{{Shee, Rudshteyn, Arthur, Zhang, Reichman,\ and\ Friesner}}}
+\bibcite{huenerbein2010effects}{{54}{2010}{{Huenerbein\ \emph {et~al.}}}{{Huenerbein, Schirmer, Moellmann,\ and\ Grimme}}}
+\bibstyle{apsrev4-1}
+\citation{REVTEX41Control}
+\citation{apsrev41Control}
+\newlabel{LastBibItem}{{54}{10}{}{section*.20}{}}
+\newlabel{LastPage}{{}{10}{}{}{}}
+\gdef \@abspage@last{10}
