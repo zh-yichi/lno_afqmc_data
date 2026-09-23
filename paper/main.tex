@@ -5,6 +5,7 @@
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{booktabs}
+\usepackage{tikz}
 
 \makeatletter
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
@@ -19,9 +20,11 @@
 
 \newcommand{\yichi}{\textcolor{cyan}}
 \newcommand{\san}{\textcolor{red}}
+% text drafted in this revision -- shown in orange for easy identification
+\newcommand{\add}{\textcolor{orange}}
 
 \begin{document}
-\title{Exploiting the Locality of Electron Correlation in Auxiliary-Field Quantum Monte Carlo with Perturbative Coupled-Cluster Trial Wavefunctions}
+\title{Exploiting Local Correlation in Auxiliary-Field Quantum Monte Carlo with Perturbative Coupled-Cluster Trial Wavefunctions}
 \author{Yichi Zhang}
 \email{zhangych98@gmail.com}
 \affiliation{Department of Physics, University of Colorado, Boulder, CO 80302, USA}
@@ -241,94 +244,6 @@ much smaller than that of the whole system, and Eq.~\ref{eq:lnocc_orb_raw} becom
 Since the size of $A_F$ does not grow with the size of the system, the overall scaling of the
 method becomes linear in the number of fragments $N_F$.
 
-% \subsection{Local Active Space}
-% \label{sec:las}
-% The next question is how do we choose the local active space $A_F$ for a given fragment that captures as much correlation as possible with the most compact set of orbitals? In our work, we use the second-order M\o ller-Plesset perturbation theory (MP2) local natural orbitals (LNO) obtained by diagonalizing the MP2 one-particle reduced density matrix (1RDM) for a fragment $F$.
-
-% First, the MOs that entangle the most with the fragment are separated out into the internal space, $A^{in}_F$, space based on singular value decompositions of the occupied and virtual overlap matrix, $U^{F}_{occ} = U^{F}_{iI}$ and $U^{F}_{vir} = U^{F}_{aI}$
-% \begin{equation}
-% \begin{split}
-%     U^F_{iI} = & W^{F}_{i\sigma} \Sigma^F_{\sigma\sigma'} V^F_{\sigma' I} \\
-%     U^F_{aI} = & W^F_{a\sigma} \Sigma^F_{\sigma\sigma'} V^F_{\sigma' I}
-% \end{split}
-% \end{equation}
-% The internal space is defined by occupied and virtual orbitals with the most significant singular values, $A^{in}_F = \text{span}\{\varphi_{i_F}, \varphi_{a_F}\}$
-% \begin{equation}
-% \begin{split}
-%     \varphi^{in}_{i_F} = & \sum_j \varphi_j W^F_{ji_F} \quad (\Sigma{i_F} \neq 0) \\
-%     \varphi^{in}_{a_F} = & \sum_b \varphi_b W^F_{ba_F} \quad (\Sigma_{a_F}\neq 0)
-% \end{split}
-% \end{equation}
-
-% The external space, $A^{ex}_F$, is chosen by diagonalizing the fragment 1RDM at the MP2 level
-% \begin{equation}
-% \begin{split}
-%     D^F_{ij} = & 2\sum_{k \in A^{in}_F}\sum_{ab} t^{\text{MP2}}_{iakb}(2t^{\text{MP2}}_{jakb} - t^{\text{MP2}}_{jbka}) \\
-%     D^F_{ab} = & \sum_{i \in A^{in}_F}\sum_{jc} 2(t^{\text{MP2}}_{iajc}t^{\text{MP2}}_{ibjc}) - (t^{\text{MP2}}_{icja}+t^{\text{MP2}}_{icjb})
-% \end{split}
-% \end{equation}
-% where $t^{\text{MP2}}_{iajb}$ are the double amplitudes of the MP2 wavefunction. Note that in the virtual fragment 1RDM one can't rename the indices $ij$ to simplify the expression like the occupied case since one of them is partially contracted. Diagonalizing $D^F_{ij}$ and $D^F_{ab}$ within the external space
-% \begin{equation}
-% \begin{split}
-%     D^F_{occ}|_{ij \in A^{ex}_F} = & X^{F}_{occ} \Lambda^{F}_{occ} X^{F,\dagger}_{occ} \\
-%     D^F_{vir}|_{ab \in A^{ex}_F} = & X^{F}_{vir} \Lambda^F_{vir} X^{F,\dagger}_{vir}
-% \end{split}
-% \end{equation}
-% The fragment LNOs are obtained by
-% \begin{equation}
-% \begin{split}
-%     \varphi^{\text{LNO}}_i = & \sum_{j \in A^{ex}_F} \varphi^{\text{MO}}_j X^{F}_{ji} \\
-%     \varphi^{\text{LNO}}_a = & \sum_{b \in A^{ex}_F} \varphi^{\text{MO}}_b X^{F}_{ba}
-% \end{split}
-% \end{equation}
-% The local active space is made of internal orbitals, $\varphi^{in}$, and LNO orbitals, $\varphi^{\text{LNO}}$, with eigenvalues beyond some thresholds for occupied and virtual 1RDM diagonalization, $(\xi_{occ},\xi_{vir})$
-% \begin{equation}
-%     A_F = \text{Span}\{\varphi^{in},\varphi^{\text{LNO}}_i|\Lambda_i > \xi_{occ}, \varphi^{\text{LNO}}|\Lambda_a > \xi_{vir} \}
-% \end{equation}
-% The algorithm freezes $\varphi^{\text{LNO}}$ with eigenvalues smaller than the thresholds for the local MP2, CC, and AFQMC calculations.
-
-% \subsection{LNO-AFQMC/HF}
-% \label{sec:lnoafqmc_hf}
-% The energy of phaseless AFQMC with HF trial (AFQMC/HF) can be written as
-% \begin{equation}
-% \begin{split}
-%     E = & \frac{\sum_{\phi} w_{\phi} E_{L}(\phi)}{\sum_{\phi} w_{\phi}}
-%     \label{eq:ehf}
-% \end{split}
-% \end{equation}
-% where we defined the `local' energy of a walker $\phi$ (note that the local here refers to the position of the walker on the manifold of Slater determinants other than the locality in real space) is defined as:
-% \begin{equation}
-% \begin{split}
-%     E_{L}(\phi) = \frac{\braket{\psi_0|H|\phi}}{\braket{\psi_0|\phi}} \label{eq:ehf_loc}
-% \end{split}
-% \end{equation}
-% By expanding the walker to the first and second order excitation of the reference, Eq~\ref{eq:ehf_loc} can be calculated as
-% \begin{equation}
-% \begin{split}
-%     E_{L}(\phi) = & E_0 + \sum_{ijab} G^{\phi}_{ia}G^{\phi}_{jb} (2V_{iajb} - V_{ibja}) \label{eq:ehf_loc2}
-% \end{split}
-% \end{equation}
-% Where $E_0$ is the mean-field energy and $G$ is the generalized Green's function
-% \begin{equation}
-% \begin{split}
-%     G^{\phi}_{ia} = \frac{\braket{\psi_0|a^{\dagger}_a a_i|\phi}}{\braket{\psi_0|\phi}}
-% \end{split}
-% \end{equation}
-% Eq.~\ref{eq:ehf_loc2} leads to a local fragment partitioning similar to the fragment Coupled Cluster energy in Eq.~\ref{eq:lnocc_orb}
-% \begin{equation}
-% \begin{split}
-%     E^F_{L}(\phi) = \sum_{ii'jab\in A_F} P^F_{ii'}G^{\phi}_{ia}G^{\phi}_{jb} (2V_{i'ajb} - V_{i'bja})
-%     \label{eq:lnoeafqmc_hf}
-% \end{split}
-% \end{equation}
-% And the total AFQMC/HF correlation energy of Eq.~\ref{eq:ehf} energy is recovered by
-% \begin{equation}
-% \begin{split}
-%     E = & \sum_F\frac{\sum_{\phi} w_{\phi} E^F_{L}(\phi)}{\sum_{\phi} w_{\phi}}
-%     \label{eq:ehf}
-% \end{split}
-% \end{equation}
-
 \subsection{Local Active Space}
 \label{sec:las}
 The next question is how to choose, for a given fragment, the local active space $A_F$ that
@@ -434,228 +349,6 @@ and the total AFQMC/HF energy of Eq.~\ref{eq:ehf} is then recovered as
     \label{eq:ehf_frag}
 \end{split}
 \end{equation}
-
-
-% \subsection{LNO-AFQMC/pt2CCSD}
-% \label{sec:lnoafqmc_pt2ccsd}
-
-% \subsubsection{Similarity Transformed AFQMC/pt2CCSD}
-% Before deriving the local energy equation of AFQMC/pt2CCSD, we introduce a similarity-transformed formalism of this method which simplifies the ultimate goal of this work. The energy of canonical AFQMC/pt2CCSD is
-% \begin{equation}
-% \begin{split}
-%     E = & \tilde{E}^{[0]} + \tilde{E}^{[1]} \label{eq:ept2_tilde}
-% \end{split}
-% \end{equation}
-% where the zeroth and the first order terms are
-% \begin{equation}
-% \begin{split}
-%     \tilde{E}^{[0]} = & \frac{\sum_{\phi} w_{\phi} \tilde{E}^{0,1}_L(\phi)}{\sum_{\phi }w_{\phi}}\\
-%     \tilde{E}^{[1]} = & \frac{\sum_{\phi} w_{\phi} \tilde{E}^{1,1}_L(\phi)}{\sum_{\phi }w_{\phi}} - \frac{\sum_{\phi }w_{\phi} \tilde{E}^{1,0}_L(\phi)}{\sum_{\phi }w_{\phi}}\frac{\sum_{\phi }w_{\phi} \tilde{E}^{0,1}_L(\phi)}{\sum_{\phi }w_{\phi}}
-% \end{split}
-% \end{equation}
-% and $\tilde{E}^{m,n}_L(\phi)$ is defined as
-% \begin{equation}
-% \begin{split}
-%     \tilde{E}^{m,n}_L(\phi) = \frac{\braket{\tilde{\Psi}_{HF}|T^m H^n|\phi}}{\braket{\tilde{\Psi}_{HF}|\phi}}
-% \end{split}
-% \end{equation}
-% $\tilde{\Psi}_{\text{HF}} = e^{\hat{T}_1}\Psi_{\text{HF}}$ is the single determinant obtained by absorbing CCSD singles operator into the HF reference. $T_2$ is the CCSD doubles operator, and $\Psi_{\text{QMC}}$ is the QMC wavefunction. However, for reasons that may become clearer through the derivation, the formula in Eq.~\ref{eq:ept2_tilde} is not ideal for the adaption of the LNO theory. Therefore, we introduce a modified yet completely equivalent energy expression for AFQMC/pt2CCSD energy that simplifies its LNO partitioning. Applying $e^{\hat{T}^\dagger_1}$ to the right, the zeroth order term in Eq.~\ref{eq:ept2_tilde} can be rewritten as
-% \begin{equation}
-% \begin{split}
-%     \tilde{E}^{0,1}_L = & \frac{\braket{\Psi_{\text{HF}}|\bar{H}|\bar{\phi}}}{\braket{\Psi_{\text{HF}}|\bar{\phi}}}
-% \end{split}
-% \end{equation}
-% $\bar{H}$ and $\bar{\phi}$ are similarity transformed Hamiltonian and QMC walker
-% \begin{equation}
-% \begin{split}
-%     & \bar{H} = e^{\hat{T}^\dagger_1} H e^{-\hat{T}^\dagger_1} \\
-%     & \ket{\bar{\phi}} = e^{\hat{T}^\dagger_1} \ket{\phi}
-% \end{split}
-% \end{equation}
-% The transformed walkers can be obtained by the Thouless theorem. $\bar{H}$ can be calculated by using the commutator $[a^\dagger_r a_s,a^\dagger_p] = \delta_{ps}a^\dagger_r$ and $[a^\dagger_r a_s,a_p] = -\delta_{pr}a_s$. Define
-% \begin{equation}
-% \begin{split}
-%     & a^\dagger_p(\theta) = e^{\theta T^\dagger_1} a^\dagger_p e^{-\theta T^\dagger_1} \\
-%    % & a_p(\theta) = e^{\theta T^\dagger_1} a_p e^{-\theta T^\dagger_1}
-% \end{split}
-% \end{equation}
-% Taking the derivative of $a^\dagger_p(\theta)$ with respect to $\theta$
-% \begin{equation}
-% \begin{split}
-%     \partial_\theta a^\dagger_p(\theta) = & [T^\dagger_1, a^\dagger_p(\theta)] \\
-%     = & e^{\theta\hat{T}^\dagger_1}t^*_{rs}[a^\dagger_r a_s, a^\dagger_p] e^{-\theta\hat{T}^\dagger_1} \\
-%     = & t^*_{rp} a^\dagger_r(\theta)
-% \end{split}
-% \end{equation}
-% Where $t_{rp}$ is the full $T_1$ amplitude matrix with the occupied-virtual block equal to $t_{ia}$ and zeros elsewhere. Solving the equation above with boundary condition $a^\dagger_p(\theta=0) = a^\dagger_p$ and set $\theta=1$ leads to
-% \begin{equation}
-% \begin{split}
-%     e^{T^\dagger_1} a^\dagger_p e^{-T^\dagger_1} = e^{t^*_{rp}} a^\dagger_r
-% \end{split}
-% \end{equation}
-% Similarly, $a_p$ transforms as
-% \begin{equation}
-% \begin{split}
-%     e^{T^\dagger_1} a_p e^{-T^\dagger_1} = e^{-t^*_{pr}} a_r
-% \end{split}
-% \end{equation}
-% If one interprets $T^\dagger_1$ as an effective Hamiltonian, then the equations we just solved are nothing but Heisenberg's equation of motion in imaginary time $\theta$.
-
-% Therefore, the transformation of the one- and two-electron integrals follows as
-% \begin{equation}
-% \begin{split}
-%     \bar{h}_{pq} = & e^{t^*_{pp'}} h_{p'q'} e^{-t^*_{q'q}} \\
-%     \bar{v}_{pqrs} = & e^{t^*_{pp'}}e^{t^*_{qq'}} v_{p'q'r's'} e^{-t^*_{r'r}}e^{-t^*_{s's}}
-% \end{split}
-% \end{equation}
-% The Coupled-Cluster $T_1$ and $T_2$ don't transform since they commute, $[T_1,T_2] = 0$. Finally, the energy expression of AFQMC/pt2CCSD in Eq.~\ref{eq:ept2_tilde} can be reformulated as
-% \begin{equation}
-% \begin{split}
-%     E = & \bar{E}^{[0]} + \bar{E}^{[1]} \label{eq:ept2_bar}
-% \end{split}
-% \end{equation}
-% Note that we changed the tilde to bar to distinguish the transformation and
-% \begin{equation}
-% \begin{split}
-%     \bar{E}^{[0]} = & \frac{\sum_{\phi} w_{\phi} \bar{E}^{0,1}_L(\phi)}{\sum_{\phi }w_{\phi}}\\
-%     \bar{E}^{[1]} = & \frac{\sum_{\phi} w_{\phi} \bar{E}^{1,1}_L(\phi)}{\sum_{\phi }w_{\phi}} - \frac{\sum_{\phi }w_{\phi} \bar{E}^{1,0}_L(\phi)}{\sum_{\phi }w_{\phi}}\frac{\sum_{\phi }w_{\phi} \bar{E}^{0,1}_L(\phi)}{\sum_{\phi }w_{\phi}}
-% \end{split}
-% \end{equation}
-% where $\bar{E}^{m,n}_L(\phi)$ is defined as
-% \begin{equation}
-% \begin{split}
-%     \bar{E}^{m,n}_L(\phi) = \frac{\braket{\Psi_{\text{HF}}|T^m \bar{H}^n|\bar{\phi}}}{\braket{\Psi_{\text{HF}}|\bar{\phi}}}
-% \end{split}
-% \end{equation}
-
-
-% \subsubsection{Local Fragment Energy Partitioning of AFQMC/pt2CCSD}
-
-% We first introduce the local fragment partitioning of $\bar{E}^{[0]}$ in Eq.~\ref{eq:ept2_bar}. The first term can be partitioned following the steps of LNO-AFQMC/HF. Expand the $\bar{\phi}$ up to the second order excitation of the HF reference
-% \begin{equation}
-% \begin{split}
-%     \bar{E}_L^{0,1}(\phi) = & \sum_{ijab} \braket{\psi_0|\bar{H}(1+C^{\bar{\phi}}_{ia} a^\dagger_a a_i+C^{\bar{\phi}}_{iajb} a^\dagger_a a^\dagger_b a_j a_i)|\psi_0} \\
-%     = & \bar{E}_{0,L}^{0,1}(\phi) + \bar{E}_{1,L}^{0,1}(\phi) + \bar{E}_{2,L}^{0,1}(\phi) \label{eq:ept0_loc}
-% \end{split}
-% \end{equation}
-% where $\bar{E}_{n,L}^{0,1}(\phi)$ corresponds to the n-th order excitation term in the above break-down of $\bar{E}_L^{[0]}(\phi)$. The coefficients matrices $C^{\bar{\phi}}_{ia}$ and $C^{\bar{\phi}}_{iajb}$ are
-% \begin{equation}
-% \begin{split}
-%     & C^{\bar{\phi}}_{ia} = G^{\bar{\phi}}_{ia} \\
-%     & C^{\bar{\phi}}_{iajb} = G^{\bar{\phi}}_{ia}G^{\bar{\phi}}_{jb} - G^{\bar{\phi}}_{ib}G^{\bar{\phi}}_{ja}
-% \end{split}
-% \end{equation}
-% and the transformed Green's function
-% \begin{equation}
-% \begin{split}
-%     G^{\bar{\phi}}_{ia} = \frac{\braket{\psi_0|a^\dagger_ia_a|\bar{\phi}}}{\braket{\psi_0|\bar{\phi}}}
-% \end{split}
-% \end{equation}
-% As the purpose of the similarity transformation should have become clear - to keep the reference determinant a HF state - so that, the transformed Hamiltonian only connects $\psi_0$ up to its second-order excitation. However, different from the local energy of LNO-AFQMC/HF, the first order excitations contribute to the energy in Eq.~\ref{eq:ept0_loc} because $\psi_0$ is not necessarily a mean-field solution of $\bar{H}$, except when $T_1 = 0$.
-
-% Using the trick that $e^{-T_1^\dagger}\ket{\psi_0} = \ket{\psi_0}$, the 0-th order term can be factorized as
-% \begin{equation}
-% \begin{split}
-%     \bar{E}_{0,L}^{0,1}(\phi) = E_0 + \sum_F \bar{E}_{0,L}^{0,1,F}(\phi)
-% \end{split}
-% \end{equation}
-% where $E_0$ is the HF energy, and we defined $\bar{E}_{0}^{[0],F}(\phi)$
-% \begin{equation}
-% \begin{split}
-%     \bar{E}_{0,L}^{0,1,F}(\phi) = \sum_{ii'jab \in A_F} \frac{1}{2} P^{F}_{ii'}t_{ia}t_{jb}(2v_{i'ajb} - v_{i'bja}) \label{eq:ept00_loc}
-% \end{split}
-% \end{equation}
-% The first-order excitation terms is
-% \begin{equation}
-% \begin{split}
-%     \bar{E}_{1,L}^{[0]}(\phi) = \sum_F \bar{E}_{1,L}^{[0],F}(\phi)
-% \end{split}
-% \end{equation}
-% where
-% \begin{equation}
-% \begin{split}
-%     \bar{E}_{1}^{0,1,F}(\phi) & = \sum_{ii'a\in A_F} P^F_{ii'} G^{\bar{\phi}}_{ia} \bar{f}_{i'a} \label{eq:ept01_loc}
-% \end{split}
-% \end{equation}
-% where $\bar{f}_{ia} = \bar{h}_{ia} + (2\bar{v}_{iajj} - \bar{v}_{ijja})$ is the transformed Fock matrix.
-
-% The second-order excitation terms is the same as LNO-AFQMC/HF
-% \begin{equation}
-% \begin{split}
-%     \bar{E}_{2,L}^{0,1}(\phi) = \sum_F \bar{E}_{2,L}^{0,1,F}(\phi)
-% \end{split}
-% \end{equation}
-% where
-% \begin{equation}
-% \begin{split}
-%     \bar{E}_{2,L}^{0,1,F}(\phi) = & \sum_{ii'jab\in A_F} P^F_{ii'} G^{\bar{\phi}}_{iajb}(2\bar{v}_{iajj} - \bar{v}_{ijja}))  \label{eq:ept02_loc}
-% \end{split}
-% \end{equation}
-
-% Substituting Eq.~\ref{eq:ept00_loc},~\ref{eq:ept01_loc},~\ref{eq:ept02_loc} into Eq.~\ref{eq:ept00_loc}, $\bar{E}_L^{[0]}$ can be written as
-% \begin{equation}
-% \begin{split}
-%     \bar{E}_L^{0,1}(\phi) = & E_0 + \sum_F \bar{E}_{L}^{0,1,F}(\phi) \label{eq:ept01_loc}
-% \end{split}
-% \end{equation}
-% where
-% \begin{equation}
-% \begin{split}
-%     \bar{E}_{L}^{0,1,F}(\phi) = \bar{E}_{0,L}^{0,1,F}(\phi) + \bar{E}_{1,L}^{0,1,F}(\phi) + \bar{E}_{2,L}^{0,1,F}(\phi)
-% \end{split}
-% \end{equation}
-
-% Making use of the Coupled-Custer amplitudes, $\bar{E}^{1,1}_L$ can be easily reformed into sum fragment energies
-% \begin{equation}
-% \begin{split}
-%     \bar{E}^{1,0}_L(\phi) = & \sum_{F} \bar{E}^{1,0}_{L,F}(\phi) \\
-%     \bar{E}^{1,1}_L(\phi) = & \sum_{F} \bar{E}^{1,1}_{L,F}(\phi) \label{eq:ept1011_loc}
-% \end{split}
-% \end{equation}
-% where
-% \begin{equation}
-% \begin{split}
-%     \bar{E}^{1,0}_{L,F}(\phi) = \sum_{ii'jab \in A_F} P^F_{ii'} t_{iajb} (2G^{\bar{\phi}}_{i'a}G^{\bar{\phi}}_{jb}-G^{\bar{\phi}}_{i'b}G^{\bar{\phi}}_{ja})
-% \end{split}
-% \end{equation}
-% and
-% \begin{equation}
-% \begin{split}
-%     \bar{E}^{1,1,F}_L(\phi) = & \sum_{ii'jab \in A_F} P^F_{ii'} t_{iajb} (G^{\bar{\phi}}_{i'a}G^{\bar{\phi}}_{jb}-G^{\bar{\phi}}_{i'b}G^{\bar{\phi}}_{ja}) \\
-%     & + t_{iajb}
-%     \begin{vmatrix}
-%     G^{\bar{\phi}}_{i'a}      & G^{\bar{\phi}}_{i'b} & G^{\bar{\phi}}_{i'q} \\
-%     G^{\bar{\phi}}_{ja}      & G^{\bar{\phi}}_{jb} & G^{\bar{\phi}}_{jq} \\
-%     \Gamma^{\bar{\phi}}_{pa} & G^{\bar{\phi}}_{pb} & G^{\bar{\phi}}_{pq} \\
-%     \end{vmatrix}
-%     \bar{h}_{pq} \\
-%     & + \frac{1}{2} t_{iajb}
-%     \begin{vmatrix}
-%     G^{\bar{\phi}}_{i'a}      & G^{\bar{\phi}}_{i'b}      & G^{\bar{\phi}}_{i'r} & G^{\bar{\phi}}_{i's} \\
-%     G^{\bar{\phi}}_{ja}      & G^{\bar{\phi}}_{jb}      & G^{\bar{\phi}}_{jr} & G^{\bar{\phi}}_{js} \\
-%     \Gamma^{\bar{\phi}}_{pa} & \Gamma^{\bar{\phi}}_{pb} & G^{\bar{\phi}}_{pr} & G^{\bar{\phi}}_{ps} \\
-%     \Gamma^{\bar{\phi}}_{qa} & \Gamma^{\bar{\phi}}_{qb} & G^{\bar{\phi}}_{qr} & G^{\bar{\phi}}_{qs} \\
-%     \end{vmatrix}
-%     \bar{v}_{prqs}
-% \end{split}
-% \end{equation}
-% $\Gamma$ is the modified Green's function, $\Gamma^{\bar{\phi}}_{pa} = G^{\bar{\phi}}_{pa} - \delta_{pa}$.
-
-% Putting Eq.~\ref{eq:ept01_loc} and ~\ref{eq:ept1011_loc} together we get the final form of local fragment partitioned AFQMC/pt2CCSD energy
-% \begin{equation}
-% \begin{split}
-%     \bar{E}^{[0]} = & E_0 + \sum_F \frac{\sum_{\phi} w_{\phi} \bar{E}^{0,1}_{L,F}(\phi)}{\sum_{\phi }w_{\phi}}\\
-%     \bar{E}^{[1]} = & \sum_F \frac{\sum_{\phi} w_{\phi} \bar{E}^{1,1}_{L,F}(\phi)}{\sum_{\phi }w_{\phi}} \\
-%     & - \sum_F \left[ \frac{\sum_{\phi}w_{\phi} \bar{E}^{1,0}_{L,F}(\phi)}{\sum_{\phi}w_{\phi}} \right] \frac{\sum_{\phi}w_{\phi} \bar{E}^{0,1}_{L,A_F}(\phi)}{\sum_{\phi }w_{\phi}}
-% \end{split}
-% \end{equation}
-% where $\bar{E}^{1,0}_{L,A_F}(\phi)$ is the $\bar{E}^{0,1}_{L}(\phi)$ of the entire local active space $A_F$
-% \begin{equation}
-% \begin{split}
-%     \bar{E}^{0,1}_{L,A_F}(\phi) = & h_0 + \sum_{pq \in A_F} \bar{h}_{pq} G^{\bar{\phi}}_{pq} \\
-%     & + \sum_{pqrs \in A_F} \bar{v}_{prqs}(2G^{\bar{\phi}}_{pr}G^{\bar{\phi}}_{qs}-G^{\bar{\phi}}_{ps}G^{\bar{\phi}}_{qr})
-% \end{split}
-% \end{equation}
 
 \subsection{LNO-AFQMC/pt2CCSD}
 \label{sec:lnoafqmc_pt2ccsd}
@@ -934,70 +627,70 @@ Note that, unlike the fragment energies above, $\bar{E}^{0,1}_{L,A_F}(\phi)$ is 
 onto the fragment; it is the full local energy of the active space $A_F$, which multiplies the
 fragment-projected $\bar{E}^{1,0}_{L,F}(\phi)$ in the size-extensive first-order correction.
 
-% \subsection{Correlated Sampling}
-
-% Suppose two systems are closely related to each other, and one only cares about some physical quantities related to their differences; correlated sampling, i.e., sampling the difference directly, is known to greatly reduce the stochastic error compared to sampling each system independently. This is because the difference between such systems often forms a function with much less fluctuation over the sampled configuration space. Situations like this can be, for example, weak interaction at different intramolecular distances, the energy between different spin states of a molecule, etc. In the AFQMC formalism, correlated sampling is achieved by updating the walkers, of both systems, with the same set of random fields at each step. However, the conventional stochastic reconfiguration (SR) algorithm that greatly stabilizes the weights of the walkers can destroy the correlation between the samples the two systems. Therefore, we device a modified mechanism that reconfigure the walkers of the two systems in a correlated manner.
-
-% \subsubsection{Correlated Stochastic Reconfiguration}
-
-% SR works by replicating walkers according to the expected birth rate $\braket{n_\phi}$ defined by the ratio of a walker's weight to the average weight $w_{avg}$ of all the walkers
-% \begin{equation}
-%     \braket{n_\phi} = \frac{w_{\phi}}{w_{avg}}
-% \end{equation}
-% Then the algorithm chooses a random integer $n_\phi$ such that its expectation value follows the equation above, and the total population of the walkers is conserved. If $\braket{n_\phi}>1$, the walker may produce multiple copies of itself;  If $\braket{n_\phi}<1$, the walker is likely to be killed. After SR, all the walkers take the same weight $w_{avg}$, and $\phi$ is replicated $n_\phi$ times
-% \begin{equation}
-%     \{w_\phi, \phi \} \rightarrow \{w_{avg}, n_\phi \times_r \phi \}
-% \end{equation}
-% where $\times_r$ means replication, not numerical multiplication.
-
-% Now suppose two closely related systems A and B are sampled by two sets of weights and walkers $\{w^A_{\phi}, \phi^A\}$ and $\{w^B_{\phi}, \phi^B\}$. Correlated stochastic reconfiguration (CSR) first performs a regular SR on system A. To maintain the correlation, the walkers of system B are replicated exactly according to $n^A_{\phi}$ and $w^B_\phi$ are divided by $\braket{n^A_{\phi}}$
-% \begin{equation}
-% \begin{split}
-%     \{w^A_\phi, \phi^A \} \rightarrow \{w^A_{avg}, n^A_\phi \times_r \phi^A \} \\
-%     \{w^B_\phi, \phi^B \} \rightarrow \{\frac{w^B_\phi}{\braket{n^A_\phi}}, n^A_\phi \times_r \phi^B \} \label{eq:csr}
-% \end{split}
-% \end{equation}
-
-% However, Eq.~\ref{eq:csr} is less efficient in stabilizing the weights of system B compared to system A. To overcome this, at each iteration, we randomly decide which system to use as the reference for controlling the replication process. Thus, both systems have equal chances to be stabilized directly.
-
-% It is straightforward to see that when A and B are the same system, the two lines in Eq.~\ref{eq:csr} become completely identical to each other. Therefore, for closely related systems, CSR is expected to maintain the correlation between the samples.
-
-% \subsubsection{Procrustes Transformation}
-% Another subtlety that can destroy the correlation between two samples, even if the systems are physically identical, is the numerical gauge freedom for many matrices involved in the AFQMC simulation. For instance, the Cholesky vectors are defined up to a unitary transformation, $L_{gpq}\rightarrow U_{gg'}L_{g'pq}$. A sign flip causes no physical significance, but the same auxiliary field would then fluctuate the systems in opposite directions.
-
-% To overcome this problem, we perform the Procrustes transformation to maximize the similarity between the MOs and the Cholesky vectors. Given two matrices $A$ and $B$, the (right) Procrustes transformation maximizes their similarity by a unitary transformation on the columns of $B\rightarrow BR$. Where the unitary matrix $R$ is defined by minimizing the Frobenius norm of
-% \begin{equation}
-% \begin{split}
-%     || A - BR||_F \label{eq:f_norm}
-% \end{split}
-% \end{equation}
-% And $R$ can be calculated by
-% \begin{equation}
-% \begin{split}
-%     R = UV^\dagger \label{eq:procrustes}
-% \end{split}
-% \end{equation}
-% where $U$ and $V$ in the equation above are given by an SVD on $B^\dagger A$, $B^\dagger A = U\Sigma V^\dagger$.
-
-
-% \subsubsection{Correlated Fragment Sampling}
-
-% For local interaction, correlated sampling can be combined with the LNO-AFQMC framework to further reduce the computational cost. For example, consider intramolecular interaction between 2 large molecule, only the atoms located on the boarder of the interaction experience slight changed environment, meanwhile the rest of the atoms are mostly unaltered, regardless of the intramolecular distance. If we correlate the sampling of a fragment in the bimolecular system at one intramolecular distance with the corresponding fragment of the system at a different intramolecular distance, then the fragments that are away from the interaction should contribute little to the total stochastic error.
-
-% Therefore, using correlated sampling with LNO can effectively further reduce the size of the many-body problem to a smaller subspace that captures the interaction. We name this method as correlated fragment sampling (CFS).
-
 
 \subsection{Discussion}
 \label{sec:disc}
 For a deterministic method such as CCSD, the LNO adaptation reduces the computational cost to
-a linear scaling in the number of fragments. For a stochastic method such as LNO-AFQMC, by
-contrast, the scaling depends on whether one targets a fixed relative or a fixed absolute
-error. To simplify the discussion, consider a system composed of $N_F$ identical fragments.
-Since the fragment energies are sampled independently, the total statistical error grows as
-$\sqrt{N_F}$ at fixed sampling effort per fragment. Consequently, LNO-AFQMC scales as
-$O(N_F^2)$ if an absolute error independent of system size is required, and as $O(N_F)$ if a
-fixed error per fragment is sufficient. The cost of each fragment, meanwhile, is $O(N_L^5)$,
-where $N_L$ is the size of the LAS of that fragment.
+a linear scaling in the number of fragments, while the computational cost of each fragment still scales as the 6 power of the size of the fragment's local active space. For a LNO-AFQMC/pt2CCSD, the scaling depends on whether one targets a fixed relative or a fixed absolute error. Consider a system composed of $N_F$ identical fragments. Since the fragment energies are sampled independently, the total statistical error grows as $\sqrt{N_F}$ at fixed sampling effort per fragment. Consequently, LNO-AFQMC scales as $O(N_F^2)$ if an absolute error independent of system size is required, and as $O(N_F)$ if a fixed error per fragment is sufficient. 
+
+There are 2 merits of LNO in the context of AFQMC/pt2CCSD: (1) compared to the canonical formulism, the term that contributes to the quadratically growing variance
+\begin{equation}
+    \braket{T_A H_B} -  \braket{T_A} \braket{H_B}
+\end{equation}
+vanishes at a resonably chosen LNO threshold - the local active space of a fragment should not contain contribution from a non-interacting part of the system - leading to a linearly growing variance. (2) The cost of a fragmental calculation is reduced to $O(N^4)$, this can be seen from the most expensive tensor contraction in AFQMC/pt2CCSD. In the canonical case, it can be written as
+\begin{equation}
+    t_{iajb} G_{ir} G_{js} \Gamma_{pa} \Gamma_{qb} L_{gpr} L_{gqs}
+\end{equation}
+While in LNO, the energy is obtained by inserting the fragment energy projector $P^F_{ik} =  U^F_{iI} U^{F\dagger}_{Ik}$ and the above expression becomes
+
+\begin{equation}
+    \begin{split}
+        & t_{iajb} P^F_{ik} G_{kr} G_{js} \Gamma_{pa} \Gamma_{qb} L_{gpr} L_{gqs} \\
+        & = t_{iajb} U^F_{iI} U^{F\dagger}_{Ik} G_{kr} G_{js} \Gamma_{pa} \Gamma_{qb} L_{gpr} L_{gqs}
+    \end{split}
+\end{equation}
+
+Diagrammatically, 
+
+\begin{center}
+\begin{tikzpicture}[
+    line width=0.8pt,
+    circ/.style={circle,    draw, fill=white, minimum size=8mm, inner sep=1pt},
+    sq/.style  ={rectangle, draw, fill=white, minimum size=8mm, inner sep=1pt},
+    amp/.style ={rectangle, draw, fill=white, rounded corners=2pt,
+                 minimum width=68mm, minimum height=9mm},
+    lab/.style ={font=\footnotesize, inner sep=2pt}
+  ]
+
+  %% ---- top layer: Cholesky vectors sharing the auxiliary index g ------
+  \node[sq] (L1) at (1,2.4) {$L$};
+  \node[sq] (L2) at (5,2.4) {$L$};
+  \draw (L1) -- node[lab, above] {$g$} (L2);
+
+  %% ---- middle layer: Green's functions and half-rotated Choleskys -----
+  \node[circ] (G1) at (0,0) {$G$};
+  \node[circ] (C1) at (2,0) {$\Gamma$};
+  \node[circ] (G2) at (4,0) {$G$};
+  \node[circ] (C2) at (6,0) {$\Gamma$};
+
+  \draw (L1) -- node[lab, above left]  {$r$} (G1);
+  \draw (L1) -- node[lab, above right] {$p$} (C1);
+  \draw (L2) -- node[lab, above left]  {$s$} (G2);
+  \draw (L2) -- node[lab, above right] {$q$} (C2);
+
+  %% ---- bottom layer: doubles amplitude with four vertical legs --------
+  \node[amp] (t) at (3,-2.4) {$t$};
+
+  \draw (G1) -- node[lab, left] {$i$} (G1 |- t.north);
+  \draw (C1) -- node[lab, left] {$a$} (C1 |- t.north);
+  \draw (G2) -- node[lab, left] {$j$} (G2 |- t.north);
+  \draw (C2) -- node[lab, left] {$b$} (C2 |- t.north);
+
+\end{tikzpicture}
+\end{center}
+
+
+The cost of each fragment, meanwhile, is $O(N_L^5)$, where $N_L$ is the size of the LAS of that fragment.
 
 The number of fragments $N_F$ is set by the number of occupied orbitals for PM and Boys
 localization, and by the number of atoms for IAO localization. The cost of the total
@@ -1013,186 +706,166 @@ fewer fragments, and each fragment carries a clearer physical interpretation.
 
 \section{Numerical Results}
 \label{sec:result}
-In this section we present numerical results supporting the efficiency of
-LNO-AFQMC/pt2CCSD. All calculations (mean-field, MP2, CCSD, and AFQMC) use density
-fitting (DF)~\cite{whitten1973coulombic, weigend2002fully} to reduce the memory cost of the
-two-electron integrals, which is known to introduce a negligible error. All core electrons
+In this section we present numerical results supporting the efficiency of LNO-AFQMC/pt2CCSD. All calculations (mean-field, MP2, CCSD, and AFQMC) use density fitting (DF)~\cite{whitten1973coulombic, weigend2002fully} to reduce the memory cost of the two-electron integrals, which is known to introduce a negligible error especially when considering energy differences. All core electrons
 are frozen in the correlated calculations, and IAOs~\cite{knizia2013intrinsic} are used as the
 localization scheme throughout. The correlation-consistent basis sets of
 Dunning~\cite{dunning1989gaussian} are used. The mean-field, MP2, and CCSD calculations were
-performed with \textsc{PySCF}~\cite{sun2020recent}.
-The LNO threshold $\xi$ denotes the threshold on the virtual LAS, and the threshold on the
-occupied LAS is set to $10\xi$ by default. Unless stated otherwise, an LNO-AFQMC/pt2CCSD
-energy reported as a single number corresponds to $\xi = 10^{-6}$ and includes the
-$\Delta_{\text{MP2}}$ correction, defined as the difference between the canonical and the
-LNO-truncated MP2 correlation energies evaluated at the same threshold,
+performed with \textsc{PySCF}~\cite{sun2020recent}. The LNO-CCSD calculations were performed using Ye's PySCF-Forge~\cite{ye2024periodic}. The LNO threshold $\xi$ denotes the threshold on the virtual LAS, and the threshold on the occupied LAS is set to $10\xi$ by default. The $\Delta_{\text{MP2}}$ correction to the LNO result is defined as the difference between the canonical and the LNO-truncated MP2 correlation energies evaluated at each threshold
 \begin{equation}
-    \Delta_{\text{MP2}} = E_{\text{MP2}} - E_{\text{LNO-MP2}}(\xi) \label{eq:dmp2}
+    \Delta_{\text{MP2}}(\xi) = E_{\text{MP2}} - E_{\text{LNO-MP2}}(\xi) \label{eq:dmp2}
 \end{equation}
-Because $\Delta_{\text{MP2}}$ measures the correlation energy discarded by the truncation at
-the MP2 level, adding it to the LNO-AFQMC/pt2CCSD energy removes the leading part of the
-truncation error at essentially no additional cost. Scripts for all calculations are provided
-in the supporting information (SI).
+$\Delta_{\text{MP2}}$ measures the correlation energy outside the most strongly correlated region at the MP2 level, adding it to the LNO results has been proven to speed up the energy convergence at no additional cost~\cite{ye2024periodic}. More detailed numerical data and scripts for all calculations are provided in the supporting information (SI).
 
 \subsection{Parallel Displaced Benzene Dimer}
-Fig.~\ref{fig:benzene2pd} shows the LNO-AFQMC/pt2CCSD results for the parallel-displaced (PD) benzene dimer in the cc-pVDZ (top) and cc-pVTZ (bottom) basis sets. The structure is taken from the S22 data set~\cite{jurecka2006benchmark}. All calculations are performed with spin-restricted orbitals.
+Fig.~\ref{fig:benzene2pd} shows the LNO-AFQMC/pt2CCSD results for the parallel-displaced (PD) benzene dimer in the cc-pVDZ basis set. The structure is taken from the S22 data set~\cite{jurecka2006benchmark}. All calculations are performed with spin-restricted orbitals, and chemical cores (1s orbitals on C atoms) are frozen in every post-Hartree--Fock step.
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.48\textwidth]{lno_combined_dz_tz.png}
-    \caption{Benzene dimer (PD) in the cc-pVDZ (top) and cc-pVTZ (bottom) basis sets: error of the ground-state energy. The $x$ axis is the LNO threshold; the $y$ axis is the difference between the LNO-AFQMC/pt2CCSD and the canonical AFQMC/pt2CCSD energies. The purple region is the reference energy and the red region is the LNO-extrapolated energy. Blue triangles are the LNO-AFQMC/pt2CCSD energies and blue circles are the LNO-AFQMC/pt2CCSD energies including the $\Delta_{\text{MP2}}$ correction. The two horizontal dotted lines indicate chemical accuracy relative to the reference. Error bars are two standard deviations.}
+    \includegraphics[width=0.48\textwidth]{lno_conv_benzene2pd_dz.png}
+    \caption{Benzene dimer (PD) in the cc-pVDZ basis set: error of the ground-state energy. The $x$ axis is the LNO threshold; the $y$ axis is the difference between the LNO-AFQMC/pt2CCSD and the canonical AFQMC/pt2CCSD energies. The purple region is the reference energy and the red region is the LNO-extrapolated energy. Blue triangles are the LNO-AFQMC/pt2CCSD energies and orange circles are the LNO-AFQMC/pt2CCSD energies including the $\Delta_{\text{MP2}}$ correction. The two horizontal dotted lines indicate chemical accuracy relative to the reference. The top axis gives the size of the largest LAS at each threshold, and the lower panel is a magnification of the same data. Error bars are two standard deviations. The corresponding cc-pVTZ figure is Fig.~S2 of the SI.}
     \label{fig:benzene2pd}
 \end{figure}
 
-% \begin{figure}[h]
-%     \centering
-%     \includegraphics[width=0.48\textwidth]{benzene2pd_dz.png}
-%     \includegraphics[width=0.48\textwidth]{benzene2pd_tz.png}
-%     \caption{LNO energy extrapolation for the benzene dimer (PD) in the cc-pVDZ (top) and cc-pVTZ (bottom) basis sets. The $x$ axis is the $\Delta_{\text{MP2}}$ energy of Eq.~\ref{eq:dmp2}; the $y$ axis is the difference between the LNO-AFQMC/pt2CCSD and the canonical AFQMC/pt2CCSD energies. The purple region is the reference energy and the red solid line is the extrapolated LNO energy. Blue triangles are the LNO-AFQMC/pt2CCSD energies. The two horizontal dotted lines indicate chemical accuracy relative to the reference. Error bars are two standard deviations.}
-%     \label{fig:benzene2pd_ext}
-% \end{figure}
+In the cc-pVDZ basis, the benzene dimer has 216 orbitals and 60 correlated electrons (12 frozen cores). The uncorrected LNO energy reaches chemical accuracy with respect to the canonical AFQMC/pt2CCSD result at $\xi = 3\times10^{-6}$, where the largest LAS contains 146 orbitals and the residual error is $0.8$~m$E_h$; at $\xi = 10^{-6}$ (162 orbitals) the error is $0.3$~m$E_h$. With the $\Delta_{\text{MP2}}$ correction the energy is within chemical accuracy at every threshold we ran, including $\xi = 10^{-4}$, where the largest LAS is only 65 orbitals --- less than a third of the entire molecule.
 
-In the cc-pVDZ basis, the benzene dimer has 216 orbitals (12 frozen cores). The LNO energy reaches chemical accuracy with respect to the canonical AFQMC/pt2CCSD result at $\xi = 10^{-6}$, for which the largest LAS contains 162 orbitals. With the $\Delta_{\text{MP2}}$ correction, the LNO energy is already converged at $\xi = 3\times 10^{-5}$, with only 93 orbitals in the largest LAS.
+The red-shaded area in Fig.~\ref{fig:benzene2pd} is the extrapolated LNO-AFQMC/pt2CCSD energy, obtained from a linear extrapolation of the LNO-AFQMC/pt2CCSD energy against $\Delta_{\text{MP2}}$. This is analogous to the extrapolation against the perturbative correction that is routinely used in selected CI methods~\cite{holmes2016heat, sharma2017semistochastic}. The detail of this extrapolation and the numerical evidence are given in Sec.~S1.2 of the SI: in both the DZ and TZ basis sets the LNO energies approach the references linearly in $\Delta_{\text{MP2}}$, and the extrapolated energy agrees with the canonical result within about one standard deviation.
 
-The cc-pVTZ basis contains 516 orbitals. LNO-AFQMC/pt2CCSD converges somewhat more slowly than in the DZ basis, reaching chemical accuracy relative to the reference at about $\xi = 3\times 10^{-7}$, with 320 orbitals in the largest LAS. Including the $\Delta_{\text{MP2}}$ correction, however, the result is converged at $\xi = 10^{-5}$, which reduces the largest LAS to 176 orbitals.
+The dimerization energy, $\Delta E = E(\text{dimer}) - 2 E(\text{monomer})$, of the PD benzene dimer is reported in Tab.~\ref{tab:benzene2pd}. The LNO-AFQMC/pt2CCSD values use $\xi = 10^{-6}$ with the $\Delta_{\text{MP2}}$ correction. For DZ basis, we use the canonical AFQMC/pt2CCSD for the monomer energy, since the system is too small to be benefited by LNO. For TZ basis, we perform LNO-AFQMC/pt2CCSD on the monomer as well (See SI sec. ~1.4).
 
-The red-shaded area in Fig.~\ref{fig:benzene2pd} is the extrapolated LNO-AFQMC/pt2CCSD energy, obtained from a linear extrapolation of the LNO-AFQMC/pt2CCSD energy against $\Delta_{\text{MP2}}$ (see Fig.~\ref{fig:benzene2pd_ext}). This is analogous to the extrapolation against the perturbative correction that is routinely used in selected CI methods~\cite{holmes2016heat, sharma2017semistochastic}. As shown in both panels, the extrapolation agrees with the canonical result.
-
-The dimerization energy, $\Delta E = E(\text{dimer}) - 2 E(\text{monomer})$, of the PD benzene dimer is reported in Tab.~\ref{tab:benzene2pd}. The LNO-AFQMC/pt2CCSD values use $\xi = 10^{-6}$ with the $\Delta_{\text{MP2}}$ correction. For the monomer we use the canonical calculation, since the system is too small for the LNO method to be beneficial.
-
-% TODO(revision): supply the missing entries below.
-%  - "schafer" is not a key in ref.bib; add the correct bibliography entry (or replace
-%    with the intended reference) for the CCSD(T)/CCSD(cT)/CCSDT cc-pVDZ values.
-%  - the cc-pVTZ CCSD(T) number and its reference are still missing.
-%  - the DMC value: ref_added.bib contains a candidate entry (azadi2015chemical);
-%    verify the number and basis-set limit before citing it.
 \begin{table}[h]
     \centering
-    \begin{tabular}{ccc}
-    \hline\hline
-Method            & $\Delta E$ (kcal/mol)  & Ref. \\
-\hline
-\multicolumn{3}{c}{cc-pVDZ} \\
-\hline
-CCSD(T)               &  $-2.24$  & \san{[schafer]} \\
-CCSD(cT)              &  $-2.07$  & \san{[schafer]} \\
-CCSDT                 &  $-2.03$  & \san{[schafer]} \\
-AFQMC         & $-1.9(6)$ & This work \\
-LNO-AFQMC     & $-2.0(5)$ & This work \\
-EXT-AFQMC & $-2.0(4)$ & This work \\
-\hline
-\multicolumn{3}{c}{cc-pVTZ} \\
-\hline
-CCSD(T)      & $-2.89$  & \citenum{miliordos2014benchmark} \\
-AFQMC        & $-2.6(7)$ & This work \\
-LNO-AFQMC    & $-2.3(5)$ & This work \\
-EXT-AFQMC   & $-2.3(4)$ & This work \\
-\hline
-\multicolumn{3}{c}{complete basis set} \\
-\hline
-DMC                   & $-2.38(12)$ & \san{???} \\
-\hline\hline
+    \begin{tabular}{cc}
+        \hline\hline
+        Method            & $\Delta E$ (kcal/mol)  \\
+        \hline
+        \multicolumn{2}{c}{cc-pVDZ} \\
+        \hline
+        REF AFQMC/pt2CCSD     & $-1.9(6)$  \\
+        LNO-AFQMC/pt2CCSD     & $-2.0(6)$  \\
+        EXT-LNO-AFQMC/pt2CCSD     & $-2.4(5)$  \\
+        \hline
+        \multicolumn{2}{c}{cc-pVTZ} \\
+        \hline
+        REF AFQMC/pt2CCSD      & $-2.6(7)$  \\
+        LNO-AFQMC/pt2CCSD      & $-2.7(5)$  \\
+        EXT-LNO-AFQMC/pt2CCSD      & $-2.5(3)$  \\
+        \hline\hline
     \end{tabular}
-    \caption{Dimerization energy of the PD benzene dimer. Numbers in parentheses are
-    one standard deviation of the stochastic error on the last digit. EXT denotes the
-    energy obtained by linear extrapolation against $\Delta_{\text{MP2}}$
-    (Fig.~\ref{fig:benzene2pd_ext}).}
+    \caption{Dimerization energy of the PD benzene dimer. Numbers in parentheses are one standard deviation of the stochastic error on the last digit. EXT denotes the energy obtained by linear extrapolation against $\Delta_{\text{MP2}}$ (Sec.~S1.2 of the SI); the LNO rows use $\xi = 10^{-6}$ with the $\Delta_{\text{MP2}}$ correction.}
     \label{tab:benzene2pd}
 \end{table}
 
-% \begin{table*}[t]
-%     \centering
-%     \begin{tabular}{lcccc}
-%     \hline\hline
-% Method            & \multicolumn{3}{c}{Energy (kcal/mol)} \\
-% \cline{2-5}
-%                      & cc-pVDZ & cc-pVTZ & cc-pVQZ & CBS \\
-% \hline
-% CCSD(T)               & -2.24   &    -    &    -    & -2.67(7) \\
-% CCSD(cT)              & -2.07   &    -    &    -    &  - \\
-% CCSDT                 & -2.03   &    -    &    -    &  - \\
-% AFQMC/pt2CCSD         & -1.9(6) & -2.6(7) &    -    &  - \\
-% LNO-AFQMC/pt2CCSD     & -2.0(5) & -2.3(5) &         &    \\
-% EXT-LNO-AFQMC/pt2CCSD & -2.0(4) & -2.3(4) &    -   &  - \\
-% DMC                   &    -    &   -     &    -    & -2.38(12) \\
-% \hline\hline
-%     \end{tabular}
-%     \caption{Dimerization energy of the PD benzene dimer.}
-%     \label{tab:benzene2pd}
-% \end{table*}
-
 \subsection{Spin Splitting of Fe(H$_2$O)$_6^{2+}$}
+\label{sec:fehydro-main}
 
-Transition-metal complexes are a demanding test for correlated methods, and AFQMC has
-previously been shown to describe 3$d$ systems accurately~\cite{shee2019achieving}. They are
-also a stringent test for a local method, because the LAS centered on the metal is
-considerably larger than that of a main-group fragment.
+Transition-metal complexes are a demanding test for correlated methods, and AFQMC has previously been shown to describe 3$d$ systems accurately~\cite{shee2019achieving,zhang2026size}. They also provide a stringent test for a local correlation method, because the LAS centered on the metal is likely to be considerably larger than that of a main-group fragment and dominats the cost of the calculation. 
 
-% TODO(revision): discussion of Fig.~\ref{fig:fehydro} and the quintet--singlet gap is
-% still to be written once the remaining calculations have finished.
+Here, we take the hexaaquairon(II) complex [Fe(H$_2$O)$_6$]$^{2+}$ and compute the splitting between its high-spin quintet ground state and the low-spin singlet, $\Delta E_{S-Q} = E(S=0) - E(S=2)$. Scalar relativistic effects are included through the exact two-component (X2C) Hamiltonian,~\cite{dyall2001interfacing} with the cc-pwCVTZ-DK basis on Fe~\cite{balabanov2005systematically} and cc-pVDZ-DK on O and H;~\cite{deJong2001parallel} chemical cores are frozen in the correlated calculations, leaving 62 correlated electrons in 235 orbitals. Both states use spin-unrestricted Hartree--Fock references. 
+
+Fig.~\ref{fig:fehydro} shows the error of the LNO-AFQMC/pt2CCSD's spin-splitting against the reference value. The $\Delta_{\text{MP2}}$ corrected LNO energies converge faster than the uncorrected energies, but both results reach the chemical accuracy from the reference at $\xi = 10^{-5}$ onward the uncorrected LNO-AFQMC/pt2CCSD splitting is within chemical accuracy of the reference, with 141/150 orbitals for the largest fragment in the quintet/singlet LNO calculations. The more detailed results of both spin configurations at each LNO threshold and the extrapolations are given in the SI.
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.48\textwidth]{lno_conv_fehydro.png}
-    \caption{Fe(H$_2$O)$_6^{2+}$: error of the ground-state energy. The $x$ axis is the LNO threshold; the $y$ axis is the difference between the LNO-AFQMC/pt2CCSD and the canonical AFQMC/pt2CCSD energies. The purple region is the reference energy and the red region is the LNO-extrapolated energy. Blue triangles are the LNO-AFQMC/pt2CCSD energies and blue circles are the LNO-AFQMC/pt2CCSD energies including the $\Delta_{\text{MP2}}$ correction. The two horizontal dotted lines indicate chemical accuracy relative to the reference. Error bars are two standard deviations. (a) Quintet state in the mixed cc-pVTZ/cc-pVDZ basis. (b) Quintet state in the cc-pVTZ basis. (c) Singlet state in the mixed cc-pVTZ/cc-pVDZ basis. (d) Singlet state in the cc-pVTZ basis.}
+    \includegraphics[width=0.48\textwidth]{lno_gap_fehydro_tdz.png}
+    \caption{Fe(H$_2$O)$_6^{2+}$: error of the singlet--quintet splitting $\Delta E_{S-Q} = E(S=0) - E(S=2)$ as a function of the LNO threshold. The $y$ axis is the difference between the LNO-AFQMC/pt2CCSD splitting and the canonical AFQMC/pt2CCSD splitting, whose own stochastic error is the purple band. Blue triangles are the LNO-AFQMC/pt2CCSD splittings and orange circles include the $\Delta_{\text{MP2}}$ correction; the red band is obtained by extrapolating each spin state against $\Delta_{\text{MP2}}$ (Fig.~S6 of the SI). The two dotted lines indicate chemical accuracy. The top axis gives the size of the largest LAS for the quintet and the singlet, out of 235 correlated orbitals. Error bars and band widths are two standard deviations. The two spin states are shown eparately in Fig.~S5 of the SI.}
     \label{fig:fehydro}
 \end{figure}
 
-\subsection{A Subset of the ISOL24 Data Set}
+% ---- ISOL24 subsection commented out ----
+% \subsection{A Subset of the ISOL24 Data Set}
+%
+% The ISOL24 set of isomerization reactions of large organic
+% molecules~\cite{huenerbein2010effects} probes the balance between local and medium-range
+% correlation, and is therefore a natural test of an LNO-based method: the two isomers differ
+% locally, but the fragment decomposition of the two structures is not identical.
+% Tab.~\ref{tab:lno-afqmc-isomerization} compares canonical AFQMC/pt2CCSD with its LNO
+% counterpart for reactions 03, 09 and 13.
+%
+% % TODO(revision): expand the discussion once the remaining ISOL24 reactions are available.
+%
+% \begin{table*}[t]
+% \centering
+% \caption{Isomerization energies $\Delta E = E(\mathrm{product}) - E(\mathrm{educt})$ in kcal\,mol$^{-1}$
+% for reactions 03, 09 and 13 of the ISOL24 set~\cite{huenerbein2010effects} (cc-pVDZ, frozen core).
+% Canonical AFQMC/pt2CCSD is compared with LNO-AFQMC/pt2CCSD and with the MP2-corrected
+% LNO result, $\Delta E(\mathrm{LNO}{+}\Delta_{\mathrm{MP2}}) = \Delta E(\mathrm{LNO\text{-}AFQMC})
+% + \Delta[E(\mathrm{MP2}) - E(\mathrm{LNO\text{-}MP2})]$.
+% Values are quoted to the precision of the stochastic noise; the digits in
+% parentheses are the one-standard-deviation error on the last two digits,
+% propagated from the two total energies and rounded up.
+% The last two columns give the deviation from canonical AFQMC/pt2CCSD.}
+% \label{tab:lno-afqmc-isomerization}
+% \begin{tabular}{llcccrr}
+% \toprule
+%  & & \multicolumn{3}{c}{$\Delta E$ (kcal\,mol$^{-1}$)} & \multicolumn{2}{c}{deviation} \\
+% \cmidrule(lr){3-5}\cmidrule(lr){6-7}
+% Reaction & Formula & AFQMC & LNO-AFQMC & LNO-AFQMC+$\Delta_\text{MP2}$ & LNO & LNO+$\Delta_\text{MP2}$ \\
+% \midrule
+% 03 & C$_6$H$_{12}$O$_6$    & $3.5(6)$  & $3.7(4)$  & $3.8(4)$  & $0.2$  & $0.3$  \\
+% 09 & C$_{12}$H$_{20}$      & $23.5(5)$ & $22.9(3)$ & $22.9(3)$ & $-0.6$ & $-0.6$ \\
+% 13 & C$_{12}$H$_{12}$N$_2$ & $29.3(7)$ & $28.1(4)$ & $28.2(4)$ & $-1.2$ & $-1.1$ \\
+% \bottomrule
+% \end{tabular}
+% \end{table*}
 
-The ISOL24 set of isomerization reactions of large organic
-molecules~\cite{huenerbein2010effects} probes the balance between local and medium-range
-correlation, and is therefore a natural test of an LNO-based method: the two isomers differ
-locally, but the fragment decomposition of the two structures is not identical.
-Tab.~\ref{tab:lno-afqmc-isomerization} compares canonical AFQMC/pt2CCSD with its LNO
-counterpart for reactions 03, 09 and 13.
+\subsection{Molecule 5a of Bhutto and Co-workers' Experiment}
+\label{sec:mol5a-main}
 
-% TODO(revision): expand the discussion once the remaining ISOL24 reactions are available.
+As the final application, we turn to a system for which no canonical reference is available and for which the experimental assignment is at odds with DLPNO-CCSD(T) calculations. Bhutto \textit{et al.}~\cite{bhutto2023mechanism} isolated the formally iron(IV) disilylhydrazido complex LFe(Ph)[NN(SiMe$_3$)$_2$] (L = a bulky $\beta$-diketiminate), their compound \textbf{5a}, as the intermediate that precedes N--C bond formation in the functionalization of N$_2$. The spin state of \textbf{5a} matters mechanistically, because both the migration barrier and the presence or absence of a spin-crossover event along the reaction path depend on it. By comparing the crystallographic bond metrics and zero-field M\"ossbauer parameters with the values computed at the DFT level (B3LYP functional), Bhutto and co-workers assigned $S = 1$ as the ground state,~\cite{bhutto2023mechanism} although DFT itself places the quintet 2~kcal/mol below the triplet. They also found that DLPNO-CCSD(T), which has proven remarkably accurate for many systems,~\cite{riplinger2013efficient} places the quintet 16~kcal/mol below the triplet. The molecule is therefore a good test of LNO-AFQMC/pt2CCSD: it contains 112 atoms, 272 correlated electrons, and 1088 orbitals (with the cc-pwCVTZ-DK basis on Fe and cc-pVDZ-DK on all remaining atoms).
 
-\begin{table*}[t]
-\centering
-\caption{Isomerization energies $\Delta E = E(\mathrm{product}) - E(\mathrm{educt})$ in kcal\,mol$^{-1}$
-for reactions 03, 09 and 13 of the ISOL24 set~\cite{huenerbein2010effects} (cc-pVDZ, frozen core).
-Canonical AFQMC/pt2CCSD is compared with LNO-AFQMC/pt2CCSD and with the MP2-corrected
-LNO result, $\Delta E(\mathrm{LNO}{+}\Delta_{\mathrm{MP2}}) = \Delta E(\mathrm{LNO\text{-}AFQMC})
-+ \Delta[E(\mathrm{MP2}) - E(\mathrm{LNO\text{-}MP2})]$.
-Values are quoted to the precision of the stochastic noise; the digits in
-parentheses are the one-standard-deviation error on the last two digits,
-propagated from the two total energies and rounded up.
-The last two columns give the deviation from canonical AFQMC/pt2CCSD.}
-\label{tab:lno-afqmc-isomerization}
-\begin{tabular}{llcccrr}
-\toprule
- & & \multicolumn{3}{c}{$\Delta E$ (kcal\,mol$^{-1}$)} & \multicolumn{2}{c}{deviation} \\
-\cmidrule(lr){3-5}\cmidrule(lr){6-7}
-Reaction & Formula & AFQMC & LNO-AFQMC & LNO-AFQMC+$\Delta_\text{MP2}$ & LNO & LNO+$\Delta_\text{MP2}$ \\
-\midrule
-03 & C$_6$H$_{12}$O$_6$    & $3.5(6)$  & $3.7(4)$  & $3.8(4)$  & $0.2$  & $0.3$  \\
-09 & C$_{12}$H$_{20}$      & $23.5(5)$ & $22.9(3)$ & $22.9(3)$ & $-0.6$ & $-0.6$ \\
-13 & C$_{12}$H$_{12}$N$_2$ & $29.3(7)$ & $28.1(4)$ & $28.2(4)$ & $-1.2$ & $-1.1$ \\
-\bottomrule
-\end{tabular}
-\end{table*}
+We use the $S = 1$ and $S = 2$ geometries optimized in Ref.~\citenum{bhutto2023mechanism} without modification. Scalar relativistic effects are included through the exact two-component (X2C) Hamiltonian.~\cite{dyall2001interfacing} Chemical cores are frozen in the correlated calculations, and all calculations use spin-unrestricted orbitals. The tightest threshold we could afford is $\xi = 6\times10^{-6}$; at that threshold the largest LAS contains 321 orbitals for the triplet and 350 for the quintet, roughly a third of the full orbital space.
 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.48\textwidth]{lno_ext_mol5a_total.png}
+    \caption{Extrapolation of the LNO-AFQMC/pt2CCSD energy of the triplet (green triangles) and the quintet (purple stars) state of molecule \textbf{5a} of Bhutto and co-workers~\cite{bhutto2023mechanism} against the $\Delta_{\text{MP2}}$ correction. Each point is labelled with its LNO threshold. The lines are weighted linear fits and the crosses are their intercepts at $\Delta_{\text{MP2}} = 0$, i.e.\ the extrapolated energies. All energies are given relative to the extrapolated triplet energy. The inset magnifies the region around $\Delta_{\text{MP2}} = 0$, where the shaded bands are the uncertainties of the two intercepts. The LNO energy as a function of the LNO threshold is shown in Fig.~S7 of the SI, and in Tab.~S14.}
+    \label{fig:mol5a}
+\end{figure}
 
-\subsection{Molecule 5a of Holland and Co-workers}
+For this system, we only provide the LNO results. The quantity we rely on is the LNO-AFQMC/pt2CCSD energy extrapolated against $\Delta_{\text{MP2}}$, the procedure validated against canonical references for the benzene dimer and Fe(H$_2$O)$_6^{2+}$ in Sec.~\ref{sec:result} and in Sec.~S1 of the SI. Fig.~\ref{fig:mol5a} shows the extrapolation of the two spin states on a common energy axis. To make the two states directly comparable we plot total energies, i.e.\ the UHF energy of each state is added to its LNO-AFQMC/pt2CCSD correlation energy; this is a constant shift for each state and changes neither the slopes nor the quality of the fits. Over the five thresholds, $\Delta_{\text{MP2}}$ varies by $0.26$~$E_h$ and the energy of each state by almost $0.3$~$E_h$, and both states follow a straight line throughout this range to within their error bars, with slopes of $-1.107(4)$ for the triplet and $-1.048(5)$ for the quintet.
 
-% TODO(revision): add the experimental reference for molecule 5a and the predicted
-% triplet--quintet gap once the calculations have finished.
+\add{At every threshold we computed, the quintet lies below the triplet: by
+$15.1(7)$~kcal/mol at $\xi = 6\times10^{-5}$, and still by $1.5(9)$~kcal/mol at
+$\xi = 6\times10^{-6}$ (Fig.~S7 and Tab.~S14 of the SI). The splitting at a fixed
+threshold is therefore far from converged, and taken at face value it would give the
+wrong ground state. The reason is visible in Fig.~\ref{fig:mol5a}: the triplet has the
+steeper slope, i.e.\ the LNO truncation removes more correlation energy from the triplet
+than from the quintet, so the triplet gains on the quintet as the truncation is lifted.
+The two fitted lines cross shortly before $\Delta_{\text{MP2}} = 0$, and the
+extrapolated triplet energy, $-3666.9065(8)$~$E_h$, ends up $0.7$~m$E_h$ below the
+extrapolated quintet energy, $-3666.9058(9)$~$E_h$ (inset of Fig.~\ref{fig:mol5a}). The
+extrapolated splitting is $\Delta E = E(S=2) - E(S=1) = +0.4(8)$~kcal/mol.}
+
+\add{The final results are collected in Tab.~\ref{tab:mol5a}. The extrapolated
+LNO-AFQMC/pt2CCSD splitting favors the triplet ground state assigned experimentally,
+but the two states are degenerate to within one standard deviation, so we do not claim
+to have resolved their ordering; doing so at the $2\sigma$ level would require about an
+order of magnitude more sampling. What the calculation does establish is that the two
+states are nearly degenerate, in contrast to the 16~kcal/mol preference for the quintet
+given by DLPNO-CCSD(T). This discrepancy is not an artifact of the local approximation:
+our own LNO-CCSD splitting is $-16.8$~kcal/mol at the tightest threshold and changes by
+less than 1~kcal/mol from $\xi = 3\times10^{-5}$ onward (Tab.~S14 of the SI), in line
+with the DLPNO-CCSD(T) value. It is rather a limitation of the coupled-cluster
+description of this molecule that the perturbative triples correction does not repair,
+and that AFQMC with the pt2CCSD trial wavefunction does, moving the splitting by about
+16~kcal/mol towards the experimental assignment for a molecule that is far beyond the
+reach of a canonical AFQMC/pt2CCSD calculation.}
 
 \begin{table}[h]
     \centering
-    \begin{tabular}{ccc}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{lcc}
     \hline\hline
-Method            & $\Delta E$ (kcal/mol)  & Ref. \\
+Method            & $\Delta E$  & Ref. \\
 \hline
-DLPNO-CCSD(T)   &  $-16$     & Bhutto 2023 \\
-LNO-AFQMC       & $-2.3(9) $ & This work \\
-EXT-AFQMC       & $-1.9(8) $ & This work \\
-Experiment      & >0         & Bhutto 2023 \\
+DLPNO-CCSD(T)               &  $-16$     & \citenum{bhutto2023mechanism}\\
+LNO-AFQMC/pt2CCSD           & $-0.7(9)$  & This work \\
+EXT-LNO-AFQMC/pt2CCSD       & $+0.4(8)$  & This work \\
+Experiment                  & $>0$       & \citenum{bhutto2023mechanism} \\
 \hline\hline
     \end{tabular}
-    \caption{Mol5a}
+    \caption{Quintet--triplet splitting $\Delta E = E(S=2) - E(S=1)$ of molecule
+    \textbf{5a} in kcal/mol; a positive value corresponds to the triplet ground state indicated by the crystallographic and M\"ossbauer data of Ref.~\citenum{bhutto2023mechanism}. All values from this work use the X2C Hamiltonian with cc-pwCVTZ-DK on Fe and cc-pVDZ-DK elsewhere; the LNO entries are taken at $\xi = 6\times10^{-6}$, and EXT denotes the extrapolation against $\Delta_{\text{MP2}}$. The DLPNO-CCSD(T) value is the def2-TZVPP result of Ref.~\citenum{bhutto2023mechanism}. Numbers in parentheses are one standard deviation of the stochastic error on the last digit.}
     \label{tab:mol5a}
 \end{table}
 

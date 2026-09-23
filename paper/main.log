@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.4.27)  9 SEP 2026 17:49
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.4.27)  23 SEP 2026 13:56
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**/home/sharmagroup/sharmagroup/project/lno_afqmc/paper/main.tex
-(/home/sharmagroup/sharmagroup/project/lno_afqmc/paper/main.tex
+**/home/sharmagroup/sharmagroup/project/lno_afqmc/lno_afqmc_data/paper/main.tex
+(/home/sharmagroup/sharmagroup/project/lno_afqmc/lno_afqmc_data/paper/main.tex
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
 (/usr/share/texlive/texmf-dist/tex/latex/revtex4-1/revtex4-1.cls
@@ -320,30 +320,17 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisruleclass=\count295
 \@lastruleclass=\count296
 \@thisrulewidth=\dimen165
-) (/usr/share/texlive/texmf-dist/tex/latex/physics/physics.sty
-Package: physics 
- (/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty (/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
-Package: expl3 2024-01-22 L3 programming layer (loader) 
- (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
-File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count297
-\l__pdf_internal_box=\box68
+) (/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks28
+\pgfutil@tempdima=\dimen166
+\pgfutil@tempdimb=\dimen167
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box68
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
 ))
-Package: xparse 2023-10-10 L3 Experimental document command parser
-)) (/usr/share/texlive/texmf-dist/tex/latex/braket/braket.sty) (/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
-Package: babel 2024/01/07 v24.1 The Babel package
-\babel@savecnt=\count298
-\U@D=\dimen166
-\l@unhyphenated=\language89
- (/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
-\bbl@readstream=\read2
-\bbl@dirlevel=\count299
-Package babel Info: You haven't specified a language as a class or package
-(babel)             option. I'll load 'nil'. Reported on input line 4342.
- (/usr/share/texlive/texmf-dist/tex/generic/babel/nil.ldf
-Language: nil 2024/01/07 v24.1 Nil language
-\l@nil=\language90
-)) (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: pgf 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
 Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
  (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
 Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
@@ -354,467 +341,695 @@ File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 107.
 )
-\Gin@req@height=\dimen167
-\Gin@req@width=\dimen168
-) (/usr/share/texlive/texmf-dist/tex/generic/ulem/ulem.sty
-\UL@box=\box69
-\UL@hyphenbox=\box70
-\UL@skip=\skip56
-\UL@hook=\toks28
-\UL@height=\dimen169
-\UL@pe=\count300
-\UL@pixel=\dimen170
-\ULC@box=\box71
-Package: ulem 2019/11/18
-\ULdepth=\dimen171
+\Gin@req@height=\dimen168
+\Gin@req@width=\dimen169
+) (/usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks29
+\pgfkeys@temptoks=\toks30
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks31
+))
+\pgf@x=\dimen170
+\pgf@y=\dimen171
+\pgf@xa=\dimen172
+\pgf@ya=\dimen173
+\pgf@xb=\dimen174
+\pgf@yb=\dimen175
+\pgf@xc=\dimen176
+\pgf@yc=\dimen177
+\pgf@xd=\dimen178
+\pgf@yd=\dimen179
+\w@pgf@writea=\write4
+\r@pgf@reada=\read2
+\c@pgf@counta=\count297
+\c@pgf@countb=\count298
+\c@pgf@countc=\count299
+\c@pgf@countd=\count300
+\t@pgf@toka=\toks32
+\t@pgf@tokb=\toks33
+\t@pgf@tokc=\toks34
+\pgf@sys@id@count=\count301
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
 )
-Class revtex4-1 Info: Unrecognized LaTeX tabular. Please update this document class! (Proceeding with fingers crossed.) on input line 23.
-Class revtex4-1 Info: cite was not loaded (OK!) on input line 23.
-Class revtex4-1 Info: mcite was not loaded (OK!) on input line 23.
-Class revtex4-1 Info: multicol was not loaded (OK!) on input line 23.
+Driver file for pgf: pgfsys-pdftex.def
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
+))) (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfsyssoftpath@smallbuffer@items=\count302
+\pgfsyssoftpath@bigbuffer@items=\count303
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen180
+\pgfmath@count=\count304
+\pgfmath@box=\box69
+\pgfmath@toks=\toks35
+\pgfmath@stack@operand=\toks36
+\pgfmath@stack@operation=\toks37
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count305
+)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@picminx=\dimen181
+\pgf@picmaxx=\dimen182
+\pgf@picminy=\dimen183
+\pgf@picmaxy=\dimen184
+\pgf@pathminx=\dimen185
+\pgf@pathmaxx=\dimen186
+\pgf@pathminy=\dimen187
+\pgf@pathmaxy=\dimen188
+\pgf@xx=\dimen189
+\pgf@xy=\dimen190
+\pgf@yx=\dimen191
+\pgf@yy=\dimen192
+\pgf@zx=\dimen193
+\pgf@zy=\dimen194
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@path@lastx=\dimen195
+\pgf@path@lasty=\dimen196
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@shorten@end@additional=\dimen197
+\pgf@shorten@start@additional=\dimen198
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfpic=\box70
+\pgf@hbox=\box71
+\pgf@layerbox@main=\box72
+\pgf@picture@serial@count=\count306
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgflinewidth=\dimen199
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
+File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@pt@x=\dimen256
+\pgf@pt@y=\dimen257
+\pgf@pt@temp=\dimen258
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfarrowsep=\dimen259
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@max=\dimen260
+\pgf@sys@shading@range@num=\count307
+\pgf@shadingcount=\count308
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfexternal@startupbox=\box73
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfnodeparttextbox=\box74
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
+\pgf@nodesepstart=\dimen261
+\pgf@nodesepend=\dimen262
+) (/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
+\pgffor@iter=\dimen263
+\pgffor@skip=\dimen264
+\pgffor@stack=\toks38
+\pgffor@toks=\toks39
+)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@plot@mark@count=\count309
+\pgfplotmarksize=\dimen265
+)
+\tikz@lastx=\dimen266
+\tikz@lasty=\dimen267
+\tikz@lastxsaved=\dimen268
+\tikz@lastysaved=\dimen269
+\tikz@lastmovetox=\dimen270
+\tikz@lastmovetoy=\dimen271
+\tikzleveldistance=\dimen272
+\tikzsiblingdistance=\dimen273
+\tikz@figbox=\box75
+\tikz@figbox@bg=\box76
+\tikz@tempbox=\box77
+\tikz@tempbox@bg=\box78
+\tikztreelevel=\count310
+\tikznumberofchildren=\count311
+\tikznumberofcurrentchild=\count312
+\tikz@fig@count=\count313
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfmatrixcurrentrow=\count314
+\pgfmatrixcurrentcolumn=\count315
+\pgf@matrix@numberofcolumns=\count316
+)
+\tikz@expandcount=\count317
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))) (/usr/share/texlive/texmf-dist/tex/latex/physics/physics.sty
+Package: physics 
+ (/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty (/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2024-01-22 L3 programming layer (loader) 
+ (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count318
+\l__pdf_internal_box=\box79
+))
+Package: xparse 2023-10-10 L3 Experimental document command parser
+)) (/usr/share/texlive/texmf-dist/tex/latex/braket/braket.sty) (/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2024/01/07 v24.1 The Babel package
+\babel@savecnt=\count319
+\U@D=\dimen274
+\l@unhyphenated=\language89
+ (/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
+\bbl@readstream=\read3
+\bbl@dirlevel=\count320
+Package babel Info: You haven't specified a language as a class or package
+(babel)             option. I'll load 'nil'. Reported on input line 4342.
+ (/usr/share/texlive/texmf-dist/tex/generic/babel/nil.ldf
+Language: nil 2024/01/07 v24.1 Nil language
+\l@nil=\language90
+)) (/usr/share/texlive/texmf-dist/tex/generic/ulem/ulem.sty
+\UL@box=\box80
+\UL@hyphenbox=\box81
+\UL@skip=\skip56
+\UL@hook=\toks40
+\UL@height=\dimen275
+\UL@pe=\count321
+\UL@pixel=\dimen276
+\ULC@box=\box82
+Package: ulem 2019/11/18
+\ULdepth=\dimen277
+)
+Class revtex4-1 Info: Unrecognized LaTeX tabular. Please update this document class! (Proceeding with fingers crossed.) on input line 26.
+Class revtex4-1 Info: cite was not loaded (OK!) on input line 26.
+Class revtex4-1 Info: mcite was not loaded (OK!) on input line 26.
+Class revtex4-1 Info: multicol was not loaded (OK!) on input line 26.
  (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
  (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count301
-\scratchdimen=\dimen172
-\scratchbox=\box72
-\nofMPsegments=\count302
-\nofMParguments=\count303
-\everyMPshowfont=\toks29
-\MPscratchCnt=\count304
-\MPscratchDim=\dimen173
-\MPnumerator=\count305
-\makeMPintoPDFobject=\count306
-\everyMPtoPDFconversion=\toks30
+\scratchcounter=\count322
+\scratchdimen=\dimen278
+\scratchbox=\box83
+\nofMPsegments=\count323
+\nofMParguments=\count324
+\everyMPshowfont=\toks41
+\MPscratchCnt=\count325
+\MPscratchDim=\dimen279
+\MPnumerator=\count326
+\makeMPintoPDFobject=\count327
+\everyMPtoPDFconversion=\toks42
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
  (/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-Package hyperref Info: Link coloring OFF on input line 23.
+Package hyperref Info: Link coloring OFF on input line 26.
  (./main.out) (./main.out)
-\@outlinefile=\write4
-\openout4 = `main.out'.
+\@outlinefile=\write5
+\openout5 = `main.out'.
 
-Class revtex4-1 Info: Taking \maketitle back from hyperref on input line 23.
+Class revtex4-1 Info: Taking \maketitle back from hyperref on input line 26.
 \openout3 = `mainNotes.bib'.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 35.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 38.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 35.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 38.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Underfull \hbox (badness 2644) in paragraph at lines 45--52
+Underfull \hbox (badness 2644) in paragraph at lines 48--55
 \T1/cmr/m/n/10 onto the ground state through an imaginary-time
  []
 
 
-Underfull \hbox (badness 6758) in paragraph at lines 45--52
+Underfull \hbox (badness 6758) in paragraph at lines 48--55
 \T1/cmr/m/n/10 to auxiliary fields via the Hubbard--Stratonovich
  []
 
 
-Underfull \hbox (badness 7944) in paragraph at lines 45--52
+Underfull \hbox (badness 7944) in paragraph at lines 48--55
 \T1/cmr/m/n/10 Slater determinants, the phaseless approximation
  []
 
 
-Underfull \hbox (badness 2334) in paragraph at lines 64--66
+Underfull \hbox (badness 2334) in paragraph at lines 67--69
 \T1/cmr/m/n/10 is not guaranteed to be sampled from the exact
  []
 
 
-Underfull \hbox (badness 6477) in paragraph at lines 67--68
+Underfull \hbox (badness 6477) in paragraph at lines 70--71
 []\T1/cmr/m/n/10 In a recent study, Mahajan et al.$[]$ showed
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 67--68
+Underfull \hbox (badness 10000) in paragraph at lines 70--71
 \T1/cmr/m/n/10 that configuration-interaction singles and doubles
  []
 
 
-Underfull \hbox (badness 1371) in paragraph at lines 67--68
+Underfull \hbox (badness 1371) in paragraph at lines 70--71
 \T1/cmr/m/n/10 (CISD) trial wavefunctions deliver accuracy beyond
  []
 
 
-Underfull \hbox (badness 2837) in paragraph at lines 69--73
+Underfull \hbox (badness 2837) in paragraph at lines 72--76
 \T1/cmr/m/n/10 (AFQMC/pt2CCSD).$[]$ In this method the CCSD
  []
 
 
-Underfull \hbox (badness 1275) in paragraph at lines 69--73
+Underfull \hbox (badness 1275) in paragraph at lines 72--76
 \OML/cmm/m/it/10 e[]$ \T1/cmr/m/n/10 operator is applied exactly using the Thouless
  []
 
 
-Underfull \hbox (badness 1521) in paragraph at lines 74--82
+Underfull \hbox (badness 1521) in paragraph at lines 77--85
 \T1/cmr/m/n/10 the steep computational cost of a correlated trial.
  []
 
 
-Underfull \hbox (badness 1565) in paragraph at lines 74--82
+Underfull \hbox (badness 1565) in paragraph at lines 77--85
 \T1/cmr/m/n/10 The most expensive step in the energy evaluation
  []
 
 
-Underfull \hbox (badness 3623) in paragraph at lines 74--82
+Underfull \hbox (badness 3623) in paragraph at lines 77--85
 \T1/cmr/m/n/10 correct scaling of the total energy, the absolute
  []
 
 [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
-Underfull \hbox (badness 4156) in paragraph at lines 83--101
+Underfull \hbox (badness 4156) in paragraph at lines 86--104
 \T1/cmr/m/n/10 that local electronic properties are insensitive to
  []
 
 
-Underfull \hbox (badness 3281) in paragraph at lines 83--101
+Underfull \hbox (badness 3281) in paragraph at lines 86--104
 \T1/cmr/m/n/10 distant perturbations, reflecting the decay of the
  []
 
 
-Underfull \hbox (badness 2443) in paragraph at lines 83--101
+Underfull \hbox (badness 2443) in paragraph at lines 86--104
 \T1/cmr/m/n/10 for linear-scaling density-functional methods.$[]$ A
  []
 
 
-Underfull \hbox (badness 3746) in paragraph at lines 83--101
+Underfull \hbox (badness 3746) in paragraph at lines 86--104
 \T1/cmr/m/n/10 independent counterpart, density-matrix embedding
  []
 
 
-Underfull \hbox (badness 2384) in paragraph at lines 102--109
+Underfull \hbox (badness 2384) in paragraph at lines 105--112
 []\T1/cmr/m/n/10 Among these strategies, we adopt local natural
  []
 
 
-Underfull \hbox (badness 1968) in paragraph at lines 102--109
+Underfull \hbox (badness 1968) in paragraph at lines 105--112
 \T1/cmr/m/n/10 orbital (LNO) theory,$[]$ which compresses the
  []
 
 
-Underfull \hbox (badness 5726) in paragraph at lines 110--111
+Underfull \hbox (badness 5726) in paragraph at lines 113--114
 []\T1/cmr/m/n/10 The remainder of the article is organized as
  []
 
 
-Underfull \hbox (badness 2334) in paragraph at lines 110--111
+Underfull \hbox (badness 2334) in paragraph at lines 113--114
 \T1/cmr/m/n/10 follows. In Sec. []II[] we introduce the theoretical
  []
 
 
-Underfull \hbox (badness 2005) in paragraph at lines 110--111
+Underfull \hbox (badness 2005) in paragraph at lines 113--114
 \T1/cmr/m/n/10 background of LNO-CCSD, LNO-AFQMC/HF, and
  []
 
 
-Underfull \hbox (badness 8132) in paragraph at lines 110--111
+Underfull \hbox (badness 8132) in paragraph at lines 113--114
 \T1/cmr/m/n/10 LNO-AFQMC/pt2CCSD. In Sec. []III[] we present
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 110--111
+Underfull \hbox (badness 10000) in paragraph at lines 113--114
 \T1/cmr/m/n/10 numerical benchmarks demonstrating that LNO-
  []
 
 
-Underfull \hbox (badness 2426) in paragraph at lines 115--121
+Underfull \hbox (badness 2426) in paragraph at lines 118--124
 []\T1/cmr/m/n/10 LNO theory is a local active-space method for
  []
 
 
-Underfull \hbox (badness 1264) in paragraph at lines 115--121
+Underfull \hbox (badness 1264) in paragraph at lines 118--124
 \T1/cmr/m/n/10 correlated electronic wavefunctions. Its mechanism
  []
 
 
-Underfull \hbox (badness 2486) in paragraph at lines 163--163
+Underfull \hbox (badness 2486) in paragraph at lines 166--166
 []\T1/cmr/m/n/9 TABLE I. []Clarification of some of the symbols used
  []
 
 
-Underfull \hbox (badness 1924) in paragraph at lines 163--163
+Underfull \hbox (badness 1924) in paragraph at lines 166--166
 \T1/cmr/m/n/9 throughout this work. Molecular orbitals are labeled
  []
 
 [2]
-Underfull \hbox (badness 10000) in paragraph at lines 171--172
+Underfull \hbox (badness 10000) in paragraph at lines 174--175
  []\T1/cmr/m/n/10 LNO-AFQMC with an HF trial (LNO-
  []
 
 
-Underfull \hbox (badness 1946) in paragraph at lines 175--181
+Underfull \hbox (badness 1946) in paragraph at lines 178--184
 \T1/cmr/m/n/10 used in this work in Tab. []I[]. For simplicity, this
  []
 
 
-Underfull \hbox (badness 6428) in paragraph at lines 184--190
+Underfull \hbox (badness 6428) in paragraph at lines 187--193
 []\T1/cmr/m/n/10 AFQMC/pt2CCSD is based on a perturbative
  []
 
 
-Underfull \hbox (badness 1072) in paragraph at lines 184--190
+Underfull \hbox (badness 1072) in paragraph at lines 187--193
 \T1/cmr/m/n/10 equations within the same LAS for each fragment.
  []
 
 
-Underfull \hbox (badness 1019) in paragraph at lines 192--202
+Underfull \hbox (badness 1019) in paragraph at lines 195--205
 \T1/cmr/m/n/10 virtual orbitals, and $\OML/cmm/m/it/10 v[] \OT1/cmr/m/n/10 = (\OML/cmm/m/it/10 pq\OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 rs\OT1/cmr/m/n/10 )$ \T1/cmr/m/n/10 are the two-
  []
 
 
-Underfull \hbox (badness 3219) in paragraph at lines 334--339
+Underfull \hbox (badness 3219) in paragraph at lines 249--254
 \T1/cmr/m/n/10 Plesset perturbation theory (MP2)$[]$ local natural
  []
 
 [3]
-Underfull \hbox (badness 2951) in paragraph at lines 348--351
+Underfull \hbox (badness 2951) in paragraph at lines 263--266
 \T1/cmr/m/n/10 orbitals with the largest singular values, $\OML/cmm/m/it/10 A[] \OT1/cmr/m/n/10 =
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 388--391
+Underfull \hbox (badness 2753) in paragraph at lines 303--306
 \T1/cmr/m/n/10 In the subsequent local MP2, CC, and AFQMC
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 664--667
+Underfull \hbox (badness 10000) in paragraph at lines 357--360
 []\T1/cmr/m/n/10 Before deriving the local-energy expression of
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 664--667
+Underfull \hbox (badness 10000) in paragraph at lines 357--360
 \T1/cmr/m/n/10 AFQMC/pt2CCSD, we introduce a similarity-
  []
 
 
-Underfull \hbox (badness 1215) in paragraph at lines 684--694
+Underfull \hbox (badness 1215) in paragraph at lines 377--387
 \T1/cmr/m/n/10 to the bra as a de-excitation operator. However,
  []
 
 [4]
-Underfull \hbox (badness 10000) in paragraph at lines 698--700
+Underfull \hbox (badness 10000) in paragraph at lines 391--393
 \T1/cmr/m/n/10 where $[]$ and $[]$ are the similarity-transformed
  []
 
 
-Underfull \hbox (badness 1577) in paragraph at lines 722--726
+Underfull \hbox (badness 1577) in paragraph at lines 415--419
 \T1/cmr/m/n/10 where $\OML/cmm/m/it/10 t[]$ \T1/cmr/m/n/10 is the full $\OML/cmm/m/it/10 T[]$ \T1/cmr/m/n/10 amplitude matrix, whose
  []
 
 
-Underfull \hbox (badness 1199) in paragraph at lines 741--742
+Underfull \hbox (badness 1199) in paragraph at lines 434--435
 []\T1/cmr/m/n/10 Consequently, the one- and two-electron integrals
  []
 
 
-Underfull \hbox (badness 2717) in paragraph at lines 747--752
+Underfull \hbox (badness 2717) in paragraph at lines 440--445
 \T1/cmr/m/n/10 The de-excitation operators $\OML/cmm/m/it/10 T[]$ \T1/cmr/m/n/10 and $\OML/cmm/m/it/10 T[]$ \T1/cmr/m/n/10 commute,
  []
 
 
-Underfull \hbox (badness 1953) in paragraph at lines 747--752
+Underfull \hbox (badness 1953) in paragraph at lines 440--445
 \T1/cmr/m/n/10 transformation. Finally, the energy expression of
  []
 
 
-Overfull \hbox (28.5323pt too wide) detected at line 784
+Overfull \hbox (28.5323pt too wide) detected at line 477
 []
  []
 
 [5]
-Underfull \hbox (badness 1584) in paragraph at lines 888--891
+Underfull \hbox (badness 1584) in paragraph at lines 581--584
 \T1/cmr/m/n/10 and analogous spin-traced expressions hold for the
  []
 
 
-Underfull \hbox (badness 2635) in paragraph at lines 916--918
+Underfull \hbox (badness 2635) in paragraph at lines 609--611
 \T1/cmr/m/n/10 of the local-fragment-partitioned AFQMC/pt2CCSD
  []
 
+
+Underfull \hbox (badness 1838) in paragraph at lines 633--635
+[]\T1/cmr/m/n/10 For a deterministic method such as CCSD, the
+ []
+
 [6]
-Underfull \hbox (badness 10000) in paragraph at lines 1016--1029
+Underfull \hbox (badness 2310) in paragraph at lines 636--637
+[]\T1/cmr/m/n/10 There are 2 merits of LNO in the context of
+ []
+
+
+Underfull \hbox (badness 2165) in paragraph at lines 636--637
+\T1/cmr/m/n/10 AFQMC/pt2CCSD: (1) compared to the canonical
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 709--714
 []\T1/cmr/m/n/10 In this section we present numerical results
  []
 
 
-Underfull \hbox (badness 1527) in paragraph at lines 1016--1029
-\T1/cmr/m/n/10 used as the localization scheme throughout. The
+Underfull \hbox (badness 1596) in paragraph at lines 709--714
+\T1/cmr/m/n/10 CCSD calculations were performed with \T1/cmr/m/sc/10 PySCF\T1/cmr/m/n/10 .$[]$
  []
 
 
-Underfull \hbox (badness 5231) in paragraph at lines 1016--1029
-\T1/cmr/m/n/10 correlation-consistent basis sets of Dunning$[]$ are
+Underfull \hbox (badness 1694) in paragraph at lines 709--714
+\T1/cmr/m/n/10 The LNO-CCSD calculations were performed using
  []
 
+<lno_conv_benzene2pd_dz.png, id=307, 336.0555pt x 385.1991pt>
+File: lno_conv_benzene2pd_dz.png Graphic file (type png)
+<use lno_conv_benzene2pd_dz.png>
+Package pdftex.def Info: lno_conv_benzene2pd_dz.png  used on input line 724.
+(pdftex.def)             Requested size: 244.79782pt x 280.59935pt.
 
-Underfull \hbox (badness 1320) in paragraph at lines 1038--1039
-[]\T1/cmr/m/n/10 Fig. []1[] shows the LNO-AFQMC/pt2CCSD results
- []
+LaTeX Warning: `h' float specifier changed to `ht'.
 
+[7]
 
-Underfull \hbox (badness 2735) in paragraph at lines 1038--1039
-\T1/cmr/m/n/10 cc-pVDZ (top) and cc-pVTZ (bottom) basis sets.
- []
-
-<lno_combined_dz_tz.png, id=306, 1156.68135pt x 785.93625pt>
-File: lno_combined_dz_tz.png Graphic file (type png)
-<use lno_combined_dz_tz.png>
-Package pdftex.def Info: lno_combined_dz_tz.png  used on input line 1042.
-(pdftex.def)             Requested size: 244.79782pt x 166.33467pt.
-
-Underfull \hbox (badness 1163) in paragraph at lines 1043--1043
-\T1/cmr/m/n/9 the canonical AFQMC/pt2CCSD energies. The purple
- []
+LaTeX Warning: A float is stuck (cannot be placed) on input line 730.
 
 
-Underfull \hbox (badness 3229) in paragraph at lines 1055--1056
-[]\T1/cmr/m/n/10 In the cc-pVDZ basis, the benzene dimer has
- []
+LaTeX Warning: A float is stuck (cannot be placed) on input line 730.
 
 
-Underfull \hbox (badness 1577) in paragraph at lines 1055--1056
-\T1/cmr/m/n/10 216 orbitals (12 frozen cores). The LNO energy
- []
+Class revtex4-1 Warning: Deferred float stuck during \clearpage processing.
 
 
-Underfull \hbox (badness 1014) in paragraph at lines 1057--1058
-\T1/cmr/m/n/10 AFQMC/pt2CCSD converges somewhat more slowly
- []
-
-
-LaTeX Warning: Reference `fig:benzene2pd_ext' on page 7 undefined on input line 1059.
-
-[7 <./lno_combined_dz_tz.png>]
-Underfull \hbox (badness 4621) in paragraph at lines 1061--1062
+Underfull \hbox (badness 4621) in paragraph at lines 733--734
 []\T1/cmr/m/n/10 The dimerization energy, $\OT1/cmr/m/n/10 ^^A\OML/cmm/m/it/10 E \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 E\OT1/cmr/m/n/10 ([]) \OMS/cmsy/m/n/10 ^^@
  []
 
 
-LaTeX Warning: Reference `fig:benzene2pd_ext' on page 8 undefined on input line 1099.
-
-
-LaTeX Warning: Reference `fig:benzene2pd_ext' on page 8 undefined on input line 1099.
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 758.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1124.
+(hyperref)                removing `subscript' on input line 758.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 1124.
+(hyperref)                removing `math shift' on input line 758.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1124.
+(hyperref)                removing `math shift' on input line 758.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1124.
+(hyperref)                removing `subscript' on input line 758.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 1124.
+(hyperref)                removing `superscript' on input line 758.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 1124.
+(hyperref)                removing `math shift' on input line 758.
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1124.
-
-<lno_conv_fehydro.png, id=329, 1156.68135pt x 787.38165pt>
-File: lno_conv_fehydro.png Graphic file (type png)
-<use lno_conv_fehydro.png>
-Package pdftex.def Info: lno_conv_fehydro.png  used on input line 1136.
-(pdftex.def)             Requested size: 244.79782pt x 166.64056pt.
-
-Underfull \hbox (badness 1331) in paragraph at lines 1137--1137
-\T1/cmr/m/n/9 between the LNO-AFQMC/pt2CCSD and the canonical
+Underfull \hbox (badness 10000) in paragraph at lines 763--764
+[]\T1/cmr/m/n/10 Here, we take the hexaaquairon(II) complex
  []
 
 
-Underfull \hbox (badness 1168) in paragraph at lines 1137--1137
-\T1/cmr/m/n/9 AFQMC/pt2CCSD energies. The purple region is the
+Underfull \hbox (badness 10000) in paragraph at lines 765--766
+[]\T1/cmr/m/n/10 Fig. []2[] shows the error of the LNO-
  []
 
 
-Underfull \hbox (badness 1655) in paragraph at lines 1137--1137
-\T1/cmr/m/n/9 dotted lines indicate chemical accuracy relative to the
+Underfull \hbox (badness 1117) in paragraph at lines 765--766
+\T1/cmr/m/n/10 the uncorrected LNO-AFQMC/pt2CCSD splitting is
+ []
+
+[8 <./lno_conv_benzene2pd_dz.png>]
+<lno_gap_fehydro_tdz.png, id=351, 350.14815pt x 294.1389pt>
+File: lno_gap_fehydro_tdz.png Graphic file (type png)
+<use lno_gap_fehydro_tdz.png>
+Package pdftex.def Info: lno_gap_fehydro_tdz.png  used on input line 769.
+(pdftex.def)             Requested size: 244.79782pt x 205.63998pt.
+
+Underfull \hbox (badness 2035) in paragraph at lines 770--770
+\OT1/cmr/m/n/9 ^^A\OML/cmm/m/it/9 E[] \OT1/cmr/m/n/9 = \OML/cmm/m/it/9 E\OT1/cmr/m/n/9 (\OML/cmm/m/it/9 S \OT1/cmr/m/n/9 = 0) \OMS/cmsy/m/n/9 ^^@ \OML/cmm/m/it/9 E\OT1/cmr/m/n/9 (\OML/cmm/m/it/9 S \OT1/cmr/m/n/9 = 2)$ \T1/cmr/m/n/9 as a function
+ []
+
+
+Underfull \hbox (badness 1622) in paragraph at lines 770--770
+\T1/cmr/m/n/9 of the LNO threshold. The $\OML/cmm/m/it/9 y$ \T1/cmr/m/n/9 axis is the difference
+ []
+
+
+Underfull \hbox (badness 2426) in paragraph at lines 770--770
+\T1/cmr/m/n/9 between the LNO-AFQMC/pt2CCSD splitting and the
+ []
+
+
+Underfull \hbox (badness 2460) in paragraph at lines 814--815
+[]\T1/cmr/m/n/10 As the final application, we turn to a system
+ []
+
+
+Underfull \hbox (badness 2717) in paragraph at lines 814--815
+\T1/cmr/m/n/10 for which no canonical reference is available and
+ []
+
+
+Underfull \hbox (badness 1881) in paragraph at lines 814--815
+\T1/cmr/m/n/10 for which the experimental assignment is at odds
+ []
+
+
+Underfull \hbox (badness 1325) in paragraph at lines 814--815
+\T1/cmr/m/n/10 although DFT itself places the quintet 2 kcal/mol
+ []
+
+
+Underfull \hbox (badness 1168) in paragraph at lines 814--815
+\T1/cmr/m/n/10 pwCVTZ-DK basis on Fe and cc-pVDZ-DK on all
+ []
+
+<lno_ext_mol5a_total.png, id=357, 393.1488pt x 321.24014pt>
+File: lno_ext_mol5a_total.png Graphic file (type png)
+<use lno_ext_mol5a_total.png>
+Package pdftex.def Info: lno_ext_mol5a_total.png  used on input line 820.
+(pdftex.def)             Requested size: 244.79782pt x 200.02463pt.
+
+Underfull \hbox (badness 3780) in paragraph at lines 825--826
+\T1/cmr/m/n/10 energy extrapolated against $\OT1/cmr/m/n/10 ^^A[]$\T1/cmr/m/n/10 , the procedure
+ []
+
+[9 <./lno_gap_fehydro_tdz.png> <./lno_ext_mol5a_total.png>]
+Underfull \hbox (badness 1688) in paragraph at lines 852--853
+[][]\T1/cmr/m/n/10 The final results are collected in Tab. []III[]. The
+ []
+
+
+Underfull \hbox (badness 3128) in paragraph at lines 852--853
+\T1/cmr/m/n/10 for the quintet given by DLPNO-CCSD(T). This
+ []
+
+
+Underfull \hbox (badness 1874) in paragraph at lines 852--853
+\T1/cmr/m/n/10 not repair, and that AFQMC with the pt2CCSD
  []
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-
-Underfull \hbox (badness 2662) in paragraph at lines 1143--1149
-\T1/cmr/m/n/10 test of an LNO-based method: the two isomers
- []
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-(./main.bbl [8 <./lno_conv_fehydro.png>]
+(./main.bbl [10]
 Underfull \hbox (badness 1496) in paragraph at lines 126--127
  []\T1/cmr/m/n/9 S. Saebo and P. Pulay, Annual Review of Physical
  []
 
-[9]
-Underfull \hbox (badness 2951) in paragraph at lines 213--214
- []\T1/cmr/m/n/9 R. Huenerbein, B. Schirmer, J. Moellmann,  and
- []
-
-) [10] (./main.aux)
+) [11] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 42728B7CCA5AF1470DC16FAB005BBC84;3808.
+(rerunfilecheck)             Checksum: C93BA916836E68593C4B0B7BFC71057F;3532.
  ) 
 Here is how much of TeX's memory you used:
- 14408 strings out of 474222
- 215386 string characters out of 5748733
+ 24511 strings out of 474222
+ 436575 string characters out of 5748733
  1983975 words of memory out of 5000000
- 36336 multiletter control sequences out of 15000+600000
- 571255 words of font info for 68 fonts, out of 8000000 for 9000
+ 46225 multiletter control sequences out of 15000+600000
+ 574248 words of font info for 76 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 79i,23n,93p,1102b,736s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfcc1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0600.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0700.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti0900.pfb>
-Output written on main.pdf (10 pages, 1164356 bytes).
+ 102i,23n,107p,1428b,764s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfcc1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0600.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0700.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1000.pfb>
+Output written on main.pdf (11 pages, 718083 bytes).
 PDF statistics:
- 506 PDF objects out of 1000 (max. 8388607)
- 433 compressed objects within 5 object streams
- 149 named destinations out of 1000 (max. 500000)
- 171 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 547 PDF objects out of 1000 (max. 8388607)
+ 465 compressed objects within 5 object streams
+ 154 named destinations out of 1000 (max. 500000)
+ 180 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -20,7 +20,7 @@
 \citation{thouless1960stability,thouless1961vibrational}
 \citation{zhang2026size}
 \newlabel{FirstPage}{{}{1}{}{section*.1}{}}
-\@writefile{toc}{\contentsline {title}{Exploiting the Locality of Electron Correlation in Auxiliary-Field Quantum Monte Carlo with Perturbative Coupled-Cluster Trial Wavefunctions}{1}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {title}{Exploiting Local Correlation in Auxiliary-Field Quantum Monte Carlo with Perturbative Coupled-Cluster Trial Wavefunctions}{1}{section*.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {abstract}{Abstract}{1}{section*.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section*.3}\protected@file@percent }
 \newlabel{eq:e_afqmc}{{1}{1}{}{equation.1.1}{}}
@@ -75,36 +75,48 @@
 \citation{knizia2013intrinsic}
 \citation{dunning1989gaussian}
 \citation{sun2020recent}
+\citation{ye2024periodic}
+\citation{ye2024periodic}
 \citation{jurecka2006benchmark}
-\citation{holmes2016heat,sharma2017semistochastic}
 \@writefile{toc}{\contentsline {subsection}{\numberline {E}Discussion}{7}{section*.11}\protected@file@percent }
 \newlabel{sec:disc}{{II\,E}{7}{}{section*.11}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {III}Numerical Results}{7}{section*.12}\protected@file@percent }
 \newlabel{sec:result}{{III}{7}{}{section*.12}{}}
-\newlabel{eq:dmp2}{{53}{7}{}{equation.3.53}{}}
+\newlabel{eq:dmp2}{{56}{7}{}{equation.3.56}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {A}Parallel Displaced Benzene Dimer}{7}{section*.13}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Benzene dimer (PD) in the cc-pVDZ (top) and cc-pVTZ (bottom) basis sets: error of the ground-state energy. The $x$ axis is the LNO threshold; the $y$ axis is the difference between the LNO-AFQMC/pt2CCSD and the canonical AFQMC/pt2CCSD energies. The purple region is the reference energy and the red region is the LNO-extrapolated energy. Blue triangles are the LNO-AFQMC/pt2CCSD energies and blue circles are the LNO-AFQMC/pt2CCSD energies including the $\Delta _{\text  {MP2}}$ correction. The two horizontal dotted lines indicate chemical accuracy relative to the reference. Error bars are two standard deviations.}}{7}{figure.1}\protected@file@percent }
-\newlabel{fig:benzene2pd}{{1}{7}{Benzene dimer (PD) in the cc-pVDZ (top) and cc-pVTZ (bottom) basis sets: error of the ground-state energy. The $x$ axis is the LNO threshold; the $y$ axis is the difference between the LNO-AFQMC/pt2CCSD and the canonical AFQMC/pt2CCSD energies. The purple region is the reference energy and the red region is the LNO-extrapolated energy. Blue triangles are the LNO-AFQMC/pt2CCSD energies and blue circles are the LNO-AFQMC/pt2CCSD energies including the $\Delta _{\text {MP2}}$ correction. The two horizontal dotted lines indicate chemical accuracy relative to the reference. Error bars are two standard deviations}{figure.1}{}}
-\citation{miliordos2014benchmark}
-\citation{shee2019achieving}
-\citation{huenerbein2010effects}
-\citation{huenerbein2010effects}
-\citation{huenerbein2010effects}
+\citation{holmes2016heat,sharma2017semistochastic}
+\citation{shee2019achieving,zhang2026size}
+\citation{dyall2001interfacing}
+\citation{balabanov2005systematically}
+\citation{deJong2001parallel}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Benzene dimer (PD) in the cc-pVDZ basis set: error of the ground-state energy. The $x$ axis is the LNO threshold; the $y$ axis is the difference between the LNO-AFQMC/pt2CCSD and the canonical AFQMC/pt2CCSD energies. The purple region is the reference energy and the red region is the LNO-extrapolated energy. Blue triangles are the LNO-AFQMC/pt2CCSD energies and orange circles are the LNO-AFQMC/pt2CCSD energies including the $\Delta _{\text  {MP2}}$ correction. The two horizontal dotted lines indicate chemical accuracy relative to the reference. The top axis gives the size of the largest LAS at each threshold, and the lower panel is a magnification of the same data. Error bars are two standard deviations. The corresponding cc-pVTZ figure is Fig.~S2 of the SI.}}{8}{figure.1}\protected@file@percent }
+\newlabel{fig:benzene2pd}{{1}{8}{Benzene dimer (PD) in the cc-pVDZ basis set: error of the ground-state energy. The $x$ axis is the LNO threshold; the $y$ axis is the difference between the LNO-AFQMC/pt2CCSD and the canonical AFQMC/pt2CCSD energies. The purple region is the reference energy and the red region is the LNO-extrapolated energy. Blue triangles are the LNO-AFQMC/pt2CCSD energies and orange circles are the LNO-AFQMC/pt2CCSD energies including the $\Delta _{\text {MP2}}$ correction. The two horizontal dotted lines indicate chemical accuracy relative to the reference. The top axis gives the size of the largest LAS at each threshold, and the lower panel is a magnification of the same data. Error bars are two standard deviations. The corresponding cc-pVTZ figure is Fig.~S2 of the SI}{figure.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Dimerization energy of the PD benzene dimer. Numbers in parentheses are one standard deviation of the stochastic error on the last digit. EXT denotes the energy obtained by linear extrapolation against $\Delta _{\text  {MP2}}$ (Sec.~S1.2 of the SI); the LNO rows use $\xi = 10^{-6}$ with the $\Delta _{\text  {MP2}}$ correction.}}{8}{table.2}\protected@file@percent }
+\newlabel{tab:benzene2pd}{{II}{8}{Dimerization energy of the PD benzene dimer. Numbers in parentheses are one standard deviation of the stochastic error on the last digit. EXT denotes the energy obtained by linear extrapolation against $\Delta _{\text {MP2}}$ (Sec.~S1.2 of the SI); the LNO rows use $\xi = 10^{-6}$ with the $\Delta _{\text {MP2}}$ correction}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Spin Splitting of Fe(H$_2$O)$_6^{2+}$}{8}{section*.14}\protected@file@percent }
+\newlabel{sec:fehydro-main}{{III\,B}{8}{}{section*.14}{}}
+\citation{bhutto2023mechanism}
+\citation{bhutto2023mechanism}
+\citation{riplinger2013efficient}
+\citation{bhutto2023mechanism}
+\citation{dyall2001interfacing}
+\citation{bhutto2023mechanism}
+\citation{bhutto2023mechanism}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Fe(H$_2$O)$_6^{2+}$: error of the singlet--quintet splitting $\Delta E_{S-Q} = E(S=0) - E(S=2)$ as a function of the LNO threshold. The $y$ axis is the difference between the LNO-AFQMC/pt2CCSD splitting and the canonical AFQMC/pt2CCSD splitting, whose own stochastic error is the purple band. Blue triangles are the LNO-AFQMC/pt2CCSD splittings and orange circles include the $\Delta _{\text  {MP2}}$ correction; the red band is obtained by extrapolating each spin state against $\Delta _{\text  {MP2}}$ (Fig.~S6 of the SI). The two dotted lines indicate chemical accuracy. The top axis gives the size of the largest LAS for the quintet and the singlet, out of 235 correlated orbitals. Error bars and band widths are two standard deviations. The two spin states are shown eparately in Fig.~S5 of the SI.}}{9}{figure.2}\protected@file@percent }
+\newlabel{fig:fehydro}{{2}{9}{Fe(H$_2$O)$_6^{2+}$: error of the singlet--quintet splitting $\Delta E_{S-Q} = E(S=0) - E(S=2)$ as a function of the LNO threshold. The $y$ axis is the difference between the LNO-AFQMC/pt2CCSD splitting and the canonical AFQMC/pt2CCSD splitting, whose own stochastic error is the purple band. Blue triangles are the LNO-AFQMC/pt2CCSD splittings and orange circles include the $\Delta _{\text {MP2}}$ correction; the red band is obtained by extrapolating each spin state against $\Delta _{\text {MP2}}$ (Fig.~S6 of the SI). The two dotted lines indicate chemical accuracy. The top axis gives the size of the largest LAS for the quintet and the singlet, out of 235 correlated orbitals. Error bars and band widths are two standard deviations. The two spin states are shown eparately in Fig.~S5 of the SI}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}Molecule 5a of Bhutto and Co-workers' Experiment}{9}{section*.15}\protected@file@percent }
+\newlabel{sec:mol5a-main}{{III\,C}{9}{}{section*.15}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Extrapolation of the LNO-AFQMC/pt2CCSD energy of the triplet (green triangles) and the quintet (purple stars) state of molecule \textbf  {5a} of Bhutto and co-workers~\cite  {bhutto2023mechanism} against the $\Delta _{\text  {MP2}}$ correction. Each point is labelled with its LNO threshold. The lines are weighted linear fits and the crosses are their intercepts at $\Delta _{\text  {MP2}} = 0$, i.e.\ the extrapolated energies. All energies are given relative to the extrapolated triplet energy. The inset magnifies the region around $\Delta _{\text  {MP2}} = 0$, where the shaded bands are the uncertainties of the two intercepts. The LNO energy as a function of the LNO threshold is shown in Fig.~S7 of the SI, and in Tab.~S14.}}{9}{figure.3}\protected@file@percent }
+\newlabel{fig:mol5a}{{3}{9}{Extrapolation of the LNO-AFQMC/pt2CCSD energy of the triplet (green triangles) and the quintet (purple stars) state of molecule \textbf {5a} of Bhutto and co-workers~\cite {bhutto2023mechanism} against the $\Delta _{\text {MP2}}$ correction. Each point is labelled with its LNO threshold. The lines are weighted linear fits and the crosses are their intercepts at $\Delta _{\text {MP2}} = 0$, i.e.\ the extrapolated energies. All energies are given relative to the extrapolated triplet energy. The inset magnifies the region around $\Delta _{\text {MP2}} = 0$, where the shaded bands are the uncertainties of the two intercepts. The LNO energy as a function of the LNO threshold is shown in Fig.~S7 of the SI, and in Tab.~S14}{figure.3}{}}
+\citation{bhutto2023mechanism}
+\citation{bhutto2023mechanism}
+\citation{bhutto2023mechanism}
+\citation{bhutto2023mechanism}
+\citation{bhutto2023mechanism}
+\citation{bhutto2023mechanism}
 \bibdata{mainNotes,ref}
 \bibcite{motta2018ab}{{1}{2018}{{Motta\ and\ Zhang}}{{}}}
 \bibcite{lee2022twenty}{{2}{2022}{{Lee\ \emph {et~al.}}}{{Lee, Pham,\ and\ Reichman}}}
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Dimerization energy of the PD benzene dimer. Numbers in parentheses are one standard deviation of the stochastic error on the last digit. EXT denotes the energy obtained by linear extrapolation against $\Delta _{\text  {MP2}}$ (Fig.~\ref {fig:benzene2pd_ext}).}}{8}{table.2}\protected@file@percent }
-\newlabel{tab:benzene2pd}{{II}{8}{Dimerization energy of the PD benzene dimer. Numbers in parentheses are one standard deviation of the stochastic error on the last digit. EXT denotes the energy obtained by linear extrapolation against $\Delta _{\text {MP2}}$ (Fig.~\ref {fig:benzene2pd_ext})}{table.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {B}Spin Splitting of Fe(H$_2$O)$_6^{2+}$}{8}{section*.14}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {C}A Subset of the ISOL24 Data Set}{8}{section*.15}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Fe(H$_2$O)$_6^{2+}$: error of the ground-state energy. The $x$ axis is the LNO threshold; the $y$ axis is the difference between the LNO-AFQMC/pt2CCSD and the canonical AFQMC/pt2CCSD energies. The purple region is the reference energy and the red region is the LNO-extrapolated energy. Blue triangles are the LNO-AFQMC/pt2CCSD energies and blue circles are the LNO-AFQMC/pt2CCSD energies including the $\Delta _{\text  {MP2}}$ correction. The two horizontal dotted lines indicate chemical accuracy relative to the reference. Error bars are two standard deviations. (a) Quintet state in the mixed cc-pVTZ/cc-pVDZ basis. (b) Quintet state in the cc-pVTZ basis. (c) Singlet state in the mixed cc-pVTZ/cc-pVDZ basis. (d) Singlet state in the cc-pVTZ basis.}}{8}{figure.2}\protected@file@percent }
-\newlabel{fig:fehydro}{{2}{8}{Fe(H$_2$O)$_6^{2+}$: error of the ground-state energy. The $x$ axis is the LNO threshold; the $y$ axis is the difference between the LNO-AFQMC/pt2CCSD and the canonical AFQMC/pt2CCSD energies. The purple region is the reference energy and the red region is the LNO-extrapolated energy. Blue triangles are the LNO-AFQMC/pt2CCSD energies and blue circles are the LNO-AFQMC/pt2CCSD energies including the $\Delta _{\text {MP2}}$ correction. The two horizontal dotted lines indicate chemical accuracy relative to the reference. Error bars are two standard deviations. (a) Quintet state in the mixed cc-pVTZ/cc-pVDZ basis. (b) Quintet state in the cc-pVTZ basis. (c) Singlet state in the mixed cc-pVTZ/cc-pVDZ basis. (d) Singlet state in the cc-pVTZ basis}{figure.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {D}Molecule 5a of Holland and Co-workers}{8}{section*.16}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Conclusion}{8}{section*.17}\protected@file@percent }
-\newlabel{sec:conclusion}{{IV}{8}{}{section*.17}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {V}Data Availability}{8}{section*.18}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Acknowledgements}{8}{section*.19}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {}References}{8}{section*.20}\protected@file@percent }
 \bibcite{blankenbecler1981monte}{{3}{1981}{{Blankenbecler\ \emph {et~al.}}}{{Blankenbecler, Scalapino,\ and\ Sugar}}}
 \bibcite{sugiyama1986auxiliary}{{4}{1986}{{Sugiyama\ and\ Koonin}}{{}}}
 \bibcite{hubbard1959calculation}{{5}{1959}{{Hubbard}}{{}}}
@@ -124,6 +136,13 @@
 \bibcite{cizek1966correlation}{{19}{1966}{{{\v {C}}{\'\i }{\v {z}}ek}}{{}}}
 \bibcite{purvis1982full}{{20}{1982}{{Purvis~III\ and\ Bartlett}}{{}}}
 \bibcite{zhang2026size}{{21}{2026}{{Zhang\ \emph {et~al.}}}{{Zhang, Mahajan, Damour,\ and\ Sharma}}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Conclusion}{10}{section*.16}\protected@file@percent }
+\newlabel{sec:conclusion}{{IV}{10}{}{section*.16}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Data Availability}{10}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Acknowledgements}{10}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {}References}{10}{section*.19}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Quintet--triplet splitting $\Delta E = E(S=2) - E(S=1)$ of molecule \textbf  {5a} in kcal/mol; a positive value corresponds to the triplet ground state indicated by the crystallographic and M\"ossbauer data of Ref.~\citenum  {bhutto2023mechanism}. All values from this work use the X2C Hamiltonian with cc-pwCVTZ-DK on Fe and cc-pVDZ-DK elsewhere; the LNO entries are taken at $\xi = 6\times 10^{-6}$, and EXT denotes the extrapolation against $\Delta _{\text  {MP2}}$. The DLPNO-CCSD(T) value is the def2-TZVPP result of Ref.~\citenum  {bhutto2023mechanism}. Numbers in parentheses are one standard deviation of the stochastic error on the last digit.}}{10}{table.3}\protected@file@percent }
+\newlabel{tab:mol5a}{{III}{10}{Quintet--triplet splitting $\Delta E = E(S=2) - E(S=1)$ of molecule \textbf {5a} in kcal/mol; a positive value corresponds to the triplet ground state indicated by the crystallographic and M\"ossbauer data of Ref.~\citenum {bhutto2023mechanism}. All values from this work use the X2C Hamiltonian with cc-pwCVTZ-DK on Fe and cc-pVDZ-DK elsewhere; the LNO entries are taken at $\xi = 6\times 10^{-6}$, and EXT denotes the extrapolation against $\Delta _{\text {MP2}}$. The DLPNO-CCSD(T) value is the def2-TZVPP result of Ref.~\citenum {bhutto2023mechanism}. Numbers in parentheses are one standard deviation of the stochastic error on the last digit}{table.3}{}}
 \bibcite{thouless1960stability}{{22}{1960}{{Thouless}}{{}}}
 \bibcite{thouless1961vibrational}{{23}{1961}{{Thouless}}{{}}}
 \bibcite{pulay1983localizability}{{24}{1983}{{Pulay}}{{}}}
@@ -150,20 +169,18 @@
 \bibcite{whitten1973coulombic}{{45}{1973}{{Whitten}}{{}}}
 \bibcite{weigend2002fully}{{46}{2002}{{Weigend}}{{}}}
 \bibcite{dunning1989gaussian}{{47}{1989}{{Dunning~Jr}}{{}}}
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Isomerization energies $\Delta E = E(\mathrm  {product}) - E(\mathrm  {educt})$ in kcal\,mol$^{-1}$ for reactions 03, 09 and 13 of the ISOL24 set~\cite  {huenerbein2010effects} (cc-pVDZ, frozen core). Canonical AFQMC/pt2CCSD is compared with LNO-AFQMC/pt2CCSD and with the MP2-corrected LNO result, $\Delta E(\mathrm  {LNO}{+}\Delta _{\mathrm  {MP2}}) = \Delta E(\mathrm  {LNO\text  {-}AFQMC}) + \Delta [E(\mathrm  {MP2}) - E(\mathrm  {LNO\text  {-}MP2})]$. Values are quoted to the precision of the stochastic noise; the digits in parentheses are the one-standard-deviation error on the last two digits, propagated from the two total energies and rounded up. The last two columns give the deviation from canonical AFQMC/pt2CCSD.}}{9}{table.3}\protected@file@percent }
-\newlabel{tab:lno-afqmc-isomerization}{{III}{9}{Isomerization energies $\Delta E = E(\mathrm {product}) - E(\mathrm {educt})$ in kcal\,mol$^{-1}$ for reactions 03, 09 and 13 of the ISOL24 set~\cite {huenerbein2010effects} (cc-pVDZ, frozen core). Canonical AFQMC/pt2CCSD is compared with LNO-AFQMC/pt2CCSD and with the MP2-corrected LNO result, $\Delta E(\mathrm {LNO}{+}\Delta _{\mathrm {MP2}}) = \Delta E(\mathrm {LNO\text {-}AFQMC}) + \Delta [E(\mathrm {MP2}) - E(\mathrm {LNO\text {-}MP2})]$. Values are quoted to the precision of the stochastic noise; the digits in parentheses are the one-standard-deviation error on the last two digits, propagated from the two total energies and rounded up. The last two columns give the deviation from canonical AFQMC/pt2CCSD}{table.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Mol5a}}{9}{table.4}\protected@file@percent }
-\newlabel{tab:mol5a}{{IV}{9}{Mol5a}{table.4}{}}
 \bibcite{sun2020recent}{{48}{2020}{{Sun\ \emph {et~al.}}}{{Sun, Zhang, Banerjee, Bao, Barbry, Blunt, Bogdanov, Booth, Chen, Cui \emph {et~al.}}}}
 \bibcite{jurecka2006benchmark}{{49}{2006}{{Jure{\v {c}}ka\ \emph {et~al.}}}{{Jure{\v {c}}ka, {\v {S}}poner, {\v {C}}ern{\`y},\ and\ Hobza}}}
 \bibcite{holmes2016heat}{{50}{2016}{{Holmes\ \emph {et~al.}}}{{Holmes, Tubman,\ and\ Umrigar}}}
 \bibcite{sharma2017semistochastic}{{51}{2017}{{Sharma\ \emph {et~al.}}}{{Sharma, Holmes, Jeanmairet, Alavi,\ and\ Umrigar}}}
-\bibcite{miliordos2014benchmark}{{52}{2014}{{Miliordos\ \emph {et~al.}}}{{Miliordos, Apr{\`a},\ and\ Xantheas}}}
-\bibcite{shee2019achieving}{{53}{2019}{{Shee\ \emph {et~al.}}}{{Shee, Rudshteyn, Arthur, Zhang, Reichman,\ and\ Friesner}}}
-\bibcite{huenerbein2010effects}{{54}{2010}{{Huenerbein\ \emph {et~al.}}}{{Huenerbein, Schirmer, Moellmann,\ and\ Grimme}}}
+\bibcite{shee2019achieving}{{52}{2019}{{Shee\ \emph {et~al.}}}{{Shee, Rudshteyn, Arthur, Zhang, Reichman,\ and\ Friesner}}}
+\bibcite{dyall2001interfacing}{{53}{2001}{{Dyall}}{{}}}
+\bibcite{balabanov2005systematically}{{54}{2005}{{Balabanov\ and\ Peterson}}{{}}}
+\bibcite{deJong2001parallel}{{55}{2001}{{de~Jong\ \emph {et~al.}}}{{de~Jong, Harrison,\ and\ Dixon}}}
+\bibcite{bhutto2023mechanism}{{56}{2023}{{Bhutto\ \emph {et~al.}}}{{Bhutto, Hooper, Mercado,\ and\ Holland}}}
 \bibstyle{apsrev4-1}
 \citation{REVTEX41Control}
 \citation{apsrev41Control}
-\newlabel{LastBibItem}{{54}{10}{}{section*.20}{}}
-\newlabel{LastPage}{{}{10}{}{}{}}
-\gdef \@abspage@last{10}
+\newlabel{LastBibItem}{{56}{11}{}{section*.19}{}}
+\newlabel{LastPage}{{}{11}{}{}{}}
+\gdef \@abspage@last{11}
