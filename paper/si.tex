@@ -3,6 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb}
+\usepackage{braket}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{xcolor}
@@ -39,10 +40,126 @@ $^{\dagger}$\href{mailto:sanshar@gmail.com}{sanshar@gmail.com}
 
 \vspace{1em}
 
+\section{Similarity-transformed AFQMC/pt2CCSD}
+\label{sec:si-st}
+
+This section derives the similarity-transformed form of the AFQMC/pt2CCSD energy that is used
+as the starting point of the local fragment partitioning in the main text. Throughout,
+$\Psi_0$ denotes the Hartree--Fock (HF) determinant, $\phi$ an AFQMC walker with weight
+$w_\phi$, and $T_1$ and $T_2$ the CCSD singles and doubles operators, as in the main text.
+The energy of canonical AFQMC/pt2CCSD is
+\begin{equation}
+\begin{split}
+    E = & \tilde{E}^{[0]} + \tilde{E}^{[1]} \label{eq:si-ept2-tilde}
+\end{split}
+\end{equation}
+where the zeroth- and first-order terms are
+\begin{equation}
+\begin{split}
+    \tilde{E}^{[0]} = & \frac{\sum_{\phi} w_{\phi} \tilde{E}^{0,1}_L(\phi)}{\sum_{\phi }w_{\phi}}\\
+    \tilde{E}^{[1]} = & \frac{\sum_{\phi} w_{\phi} \tilde{E}^{1,1}_L(\phi)}{\sum_{\phi }w_{\phi}} - \frac{\sum_{\phi }w_{\phi} \tilde{E}^{1,0}_L(\phi)}{\sum_{\phi }w_{\phi}}\frac{\sum_{\phi }w_{\phi} \tilde{E}^{0,1}_L(\phi)}{\sum_{\phi }w_{\phi}}
+\end{split}
+\end{equation}
+and $\tilde{E}^{m,n}_L(\phi)$ is defined as
+\begin{equation}
+\begin{split}
+    \tilde{E}^{m,n}_L(\phi) = \frac{\braket{\tilde{\Psi}_0|(T_2^{\dagger})^m H^n|\phi}}{\braket{\tilde{\Psi}_0|\phi}}
+\end{split}
+\end{equation}
+Here, $\tilde{\Psi}_0 = e^{T_1}\Psi_0$ is the single determinant obtained
+by absorbing the CCSD singles operator into the HF reference, and $T_2$ is the CCSD doubles
+operator; $T_2^{\dagger}$ appears because the doubles part of the trial contributes to the
+bra as a de-excitation operator. However, for reasons that will
+become clear in the course of the derivation, the expression in Eq.~\ref{eq:si-ept2-tilde} is not
+ideal for adapting LNO theory. We therefore introduce a modified but exactly equivalent energy
+expression for AFQMC/pt2CCSD that simplifies its LNO partitioning. Inserting the identity
+$e^{-T^\dagger_1}e^{T^\dagger_1}$ between the operators and the walker, the zeroth-order term
+in Eq.~\ref{eq:si-ept2-tilde} can be rewritten as
+\begin{equation}
+\begin{split}
+    \tilde{E}^{0,1}_L = & \frac{\braket{\Psi_0|\bar{H}|\bar{\phi}}}{\braket{\Psi_0|\bar{\phi}}}
+\end{split}
+\end{equation}
+where $\bar{H}$ and $\bar{\phi}$ are the similarity-transformed Hamiltonian and QMC walker,
+\begin{equation}
+\begin{split}
+    & \bar{H} = e^{\hat{T}^\dagger_1} H e^{-\hat{T}^\dagger_1} \\
+    & \ket{\bar{\phi}} = e^{\hat{T}^\dagger_1} \ket{\phi}
+\end{split}
+\end{equation}
+$\bar{\phi}$ can be obtained via the Thouless theorem, and $\bar{H}$ can be
+evaluated using the commutators $[a^\dagger_r a_s,a^\dagger_p] = \delta_{ps}a^\dagger_r$ and
+$[a^\dagger_r a_s,a_p] = -\delta_{pr}a_s$. We define
+\begin{equation}
+\begin{split}
+    & a^\dagger_p(\theta) = e^{\theta T^\dagger_1} a^\dagger_p e^{-\theta T^\dagger_1} \\
+   % & a_p(\theta) = e^{\theta T^\dagger_1} a_p e^{-\theta T^\dagger_1}
+\end{split}
+\end{equation}
+Taking the derivative of $a^\dagger_p(\theta)$ with respect to $\theta$,
+\begin{equation}
+\begin{split}
+    \partial_\theta a^\dagger_p(\theta) = & [T^\dagger_1, a^\dagger_p(\theta)] \\
+    = & e^{\theta\hat{T}^\dagger_1}\sum_{rs} t^*_{rs}[a^\dagger_r a_s, a^\dagger_p] e^{-\theta\hat{T}^\dagger_1} \\
+    = & \sum_r t^*_{rp} a^\dagger_r(\theta)
+\end{split}
+\end{equation}
+where $t_{rp}$ is the full $T_1$ amplitude matrix, whose occupied--virtual block equals
+$t_{ia}$ and which is zero elsewhere. Solving the equation above with the boundary condition
+$a^\dagger_p(\theta=0) = a^\dagger_p$ and setting $\theta=1$ leads to
+\begin{equation}
+\begin{split}
+    e^{T^\dagger_1} a^\dagger_p e^{-T^\dagger_1} = \sum_r \left[e^{t^*}\right]_{rp} a^\dagger_r
+\end{split}
+\end{equation}
+Similarly, $a_p$ transforms as
+\begin{equation}
+\begin{split}
+    e^{T^\dagger_1} a_p e^{-T^\dagger_1} = \sum_r \left[e^{-t^*}\right]_{pr} a_r
+\end{split}
+\end{equation}
+where $[e^{\pm t^*}]$ denotes the matrix exponential of $\pm t^*$. If one interprets
+$T^\dagger_1$ as an effective Hamiltonian, the equations we have just solved
+are simply Heisenberg's equations of motion in imaginary time $\theta$.
+
+Consequently, the one- and two-electron integrals transform as
+\begin{equation}
+\begin{split}
+    \bar{h}_{pq} = & \sum_{p'q'} \left[e^{t^*}\right]_{pp'} h_{p'q'} \left[e^{-t^*}\right]_{q'q} \\
+    \bar{v}_{pqrs} = & \sum_{p'q'r's'} \left[e^{t^*}\right]_{pp'}\left[e^{t^*}\right]_{qq'} v_{p'q'r's'} \left[e^{-t^*}\right]_{r'r}\left[e^{-t^*}\right]_{s's}
+\end{split}
+\end{equation}
+The de-excitation operators $T^\dagger_1$ and $T^\dagger_2$ commute,
+$[T^\dagger_1,T^\dagger_2] = 0$, so $T^\dagger_2$ is invariant under the similarity
+transformation. Finally, the energy expression of AFQMC/pt2CCSD in Eq.~\ref{eq:si-ept2-tilde}
+can be reformulated as
+\begin{equation}
+\begin{split}
+    E = & \bar{E}^{[0]} + \bar{E}^{[1]} \label{eq:si-ept2-bar}
+\end{split}
+\end{equation}
+where we have replaced the tilde with a bar to distinguish this transformation, and the terms
+are
+\begin{equation}
+\begin{split}
+    \bar{E}^{[0]} = & \frac{\sum_{\phi} w_{\phi} \bar{E}^{0,1}_L(\phi)}{\sum_{\phi }w_{\phi}}\\
+    \bar{E}^{[1]} = & \frac{\sum_{\phi} w_{\phi} \bar{E}^{1,1}_L(\phi)}{\sum_{\phi }w_{\phi}} \\
+    & - \frac{\sum_{\phi }w_{\phi} \bar{E}^{1,0}_L(\phi)}{\sum_{\phi }w_{\phi}}\frac{\sum_{\phi }w_{\phi} \bar{E}^{0,1}_L(\phi)}{\sum_{\phi }w_{\phi}}
+\end{split}
+\end{equation}
+where $\bar{E}^{m,n}_L(\phi)$ is defined as
+\begin{equation}
+\begin{split}
+    \bar{E}^{m,n}_L(\phi) = \frac{\braket{\Psi_0|(T_2^{\dagger})^m \bar{H}^n|\bar{\phi}}}{\braket{\Psi_0|\bar{\phi}}}
+\end{split}
+\end{equation}
+Eq.~\ref{eq:si-ept2-bar} is the expression quoted in the main text, from which the local
+fragment partitioning of LNO-AFQMC/pt2CCSD proceeds.
+
 \section{Parallel-displaced benzene dimer}
 \label{sec:bz}
 
-This section collects the raw energies behind Fig.~1 of the main text, together with
+This section collects the raw energies behind Fig.~2 of the main text, together with
 the cc-pVTZ results for the dimer and the monomer and the $\dmp$ extrapolations for
 both basis sets.
 
@@ -54,7 +171,7 @@ are frozen in every post-HF calculation: 6 orbitals for the monomer (C$_6$H$_6$,
 electrons, 30 correlated) and 12 for the dimer (84 electrons, 60 correlated).  The
 cc-pVDZ basis gives 108 orbitals for the monomer and 216 for the dimer; cc-pVTZ gives
 258 and 516.  Intrinsic atomic orbitals are used for the localization.  The LNO
-threshold $\xi$ refers to the virtual local active space (LAS); the occupied threshold
+threshold $\xi$ refers to the virtual local correlation space (LCS); the occupied threshold
 is $10\xi$.  For the dimer, the canonical AFQMC/pt2CCSD calculation is affordable in
 both basis sets and is used as the reference throughout.  The monomer is small enough
 that the LNO decomposition brings no saving, and in the cc-pVDZ basis the canonical
@@ -65,7 +182,7 @@ also be formed from two LNO energies at a common threshold
 (Sec.~\ref{sec:bz-de}).  In the cc-pVTZ basis the thresholds run from
 $\xi = 3\times10^{-5}$ to $10^{-6}$ for both species.
 
-The $\dmp$ correction of Eq.~(53) of the main text is
+The $\dmp$ correction of Eq.~(48) of the main text is
 \begin{equation}
   \dmp(\xi) = E_{\text{MP2}} - E_{\text{LNO-MP2}}(\xi),
   \label{eq:si-dmp2}
@@ -78,7 +195,7 @@ the same threshold.  Chemical accuracy is taken as $1.594$ m$E_h$ (1 kcal/mol).
 
 Tabs.~\ref{tab:bz-dz} and \ref{tab:bz-tz} give the dimer total energies at every LNO
 threshold, together with the canonical values and the extrapolation of
-Sec.~\ref{sec:bz-ext}.  ``LAS'' is the number of orbitals in the largest local active
+Sec.~\ref{sec:bz-ext}.  ``LCS'' is the number of orbitals in the largest local active
 space at that threshold.  The last two columns are the deviations of the
 LNO-AFQMC/pt2CCSD energy, with and without the $\dmp$ correction, from the canonical
 AFQMC/pt2CCSD energy in the same basis.
@@ -93,7 +210,7 @@ energy is $-461.436899$~$E_h$.}
 \setlength{\tabcolsep}{3pt}\scriptsize
 \begin{tabular}{lrrrrrrrr}
 \toprule
-$\xi$ & LAS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$
+$\xi$ & LCS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$
  & $\delta$ & $\delta_{+\dmp}$ \\
 \midrule
 $1\times10^{-4}$ &  65 & $-0.05096$ & $-462.964008$ & $-463.051721$ & $-463.11576(47)$ & $-463.16672(47)$ & $+51.88$ & $+0.92$ \\
@@ -116,7 +233,7 @@ energy is $-461.550951$~$E_h$.}
 \setlength{\tabcolsep}{3pt}\scriptsize
 \begin{tabular}{lrrrrrrrr}
 \toprule
-$\xi$ & LAS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$
+$\xi$ & LCS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$
  & $\delta$ & $\delta_{+\dmp}$ \\
 \midrule
 $3\times10^{-5}$ & 129 & $-0.03970$ & $-463.427065$ & $-463.483109$ & $-463.58530(56)$ & $-463.62500(56)$ & $+37.49$ & $-2.21$ \\
@@ -141,7 +258,7 @@ are given in Tab.~\ref{tab:bz-mm-tz} of Sec.~\ref{sec:bz-mm}.
 \subsection{Extrapolation against \texorpdfstring{$\dmp$}{DMP2}}
 \label{sec:bz-ext}
 
-Truncating the local active space removes correlation, so an LNO energy at a finite
+Truncating the local correlation space removes correlation, so an LNO energy at a finite
 threshold is always above the untruncated one, and the amount removed shrinks as $\xi$
 is tightened.  The quantity $\dmp(\xi)$ of Eq.~\eqref{eq:si-dmp2} measures exactly that
 missing piece \emph{at the MP2 level}, and it costs nothing extra to evaluate, since
@@ -218,12 +335,12 @@ magnify the converged corner.  Error bars are two standard deviations.}
 \subsection{Convergence in the cc-pVTZ basis}
 \label{sec:bz-tzconv}
 
-Fig.~\ref{fig:bz-tz} is the cc-pVTZ counterpart of Fig.~1 of the main text.  The
+Fig.~\ref{fig:bz-tz} is the cc-pVTZ counterpart of Fig.~2 of the main text.  The
 uncorrected LNO-AFQMC/pt2CCSD energy converges more slowly than in the cc-pVDZ basis:
-at the tightest threshold, $\xi = 10^{-6}$, the largest LAS contains 269 of the
+at the tightest threshold, $\xi = 10^{-6}$, the largest LCS contains 269 of the
 516 orbitals and the residual error is $2.8$~m$E_h$, still above chemical accuracy.
 With the $\dmp$ correction the error falls to $1.1$~m$E_h$ at $\xi = 10^{-5}$, where
-the largest LAS is 176 orbitals, and it stays within chemical accuracy at the two
+the largest LCS is 176 orbitals, and it stays within chemical accuracy at the two
 tighter thresholds ($-0.05$ and $+1.2$~m$E_h$), a scatter comparable to the $2\sigma$
 stochastic error of $\approx 1.1$~m$E_h$ on each point.  The extrapolated energy lands
 $1.2$~m$E_h$ from the canonical result.
@@ -236,7 +353,7 @@ energy from the canonical AFQMC/pt2CCSD energy as a function of the LNO threshol
 Blue triangles are the uncorrected LNO energies, orange circles include the $\dmp$
 correction.  The purple band is the stochastic error of the canonical reference and the
 red band the extrapolated energy of Sec.~\ref{sec:bz-ext}; the dotted lines mark
-chemical accuracy.  The top axis gives the size of the largest LAS at each threshold.
+chemical accuracy.  The top axis gives the size of the largest LCS at each threshold.
 The lower panel is a magnification of the same data.  Error bars and band widths are
 two standard deviations.}
 \label{fig:bz-tz}
@@ -249,7 +366,7 @@ two standard deviations.}
 Tab.~\ref{tab:bz-mm-tz} and Fig.~\ref{fig:bz-mm-tz} give the LNO-AFQMC/pt2CCSD energies
 of the benzene monomer in the cc-pVTZ basis at the same four thresholds as the dimer.
 The monomer converges faster than the dimer at a given threshold: the uncorrected error
-is $1.2$~m$E_h$ at $\xi = 10^{-6}$, where the largest LAS holds 208 of the 258
+is $1.2$~m$E_h$ at $\xi = 10^{-6}$, where the largest LCS holds 208 of the 258
 orbitals, and the $\dmp$-corrected energy is within chemical accuracy of the canonical
 result at every threshold, the deviation being $+1.3$~m$E_h$ at
 $\xi = 3\times10^{-5}$ and $+0.6$ to $+0.7$~m$E_h$ beyond.  The LNO energies are again
@@ -268,7 +385,7 @@ energy is $-230.779374$~$E_h$.}
 \setlength{\tabcolsep}{3pt}\scriptsize
 \begin{tabular}{lrrrrrrrr}
 \toprule
-$\xi$ & LAS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$
+$\xi$ & LCS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$
  & $\delta$ & $\delta_{+\dmp}$ \\
 \midrule
 $3\times10^{-5}$ & 114 & $-0.01572$ & $-231.713515$ & $-231.742642$ & $-231.79230(32)$ & $-231.80802(32)$ & $+17.01$ & $+1.29$ \\
@@ -288,7 +405,7 @@ extrapolated & & $0$ & & & \multicolumn{2}{c}{$-231.80879(22)$} & $+0.52$ & \\
 \caption{Benzene monomer in the cc-pVTZ basis.  (a) Deviation of the LNO-AFQMC/pt2CCSD
 energy from the canonical AFQMC/pt2CCSD energy as a function of the LNO threshold, with
 (orange circles) and without (blue triangles) the $\dmp$ correction; the lower panel is
-a magnification of the same data and the top axis gives the size of the largest LAS.
+a magnification of the same data and the top axis gives the size of the largest LCS.
 (b) Extrapolation of the same energies against $\dmp$; the blue line is the weighted
 linear fit of Eq.~\eqref{eq:si-fit}, the red cross its intercept, and the inset
 magnifies the converged corner.  In both panels the purple band is the stochastic error
@@ -373,7 +490,7 @@ one.
 \centering
 \caption{Dimerization energy of the PD benzene dimer in the cc-pVTZ basis, in kcal/mol,
 with the dimer and the monomer both treated at the LNO level at the same threshold.
-``LAS'' gives the size of the largest LAS of the dimer and of the monomer.
+``LCS'' gives the size of the largest LCS of the dimer and of the monomer.
 $\delta$ and $\delta_{+\dmp}$ are the deviations from the canonical AFQMC/pt2CCSD value,
 $-2.6(7)$~kcal/mol.  The LNO-MP2 and LNO-CCSD columns are formed in the same way; the
 canonical values are $-5.21$ and $-1.51$~kcal/mol.  Numbers in parentheses are one
@@ -382,7 +499,7 @@ standard deviation on the last digit.}
 \setlength{\tabcolsep}{5pt}\small
 \begin{tabular}{lcrrrrrr}
 \toprule
-$\xi$ & LAS & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & $+\dmp$ & $\delta$ & $\delta_{+\dmp}$ \\
+$\xi$ & LCS & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & $+\dmp$ & $\delta$ & $\delta_{+\dmp}$ \\
 \midrule
 $3\times10^{-5}$ & 129/114 & $-0.02$ & $+1.37$ & $-0.4(5)$ & $-5.6(5)$ & $+2.2$ & $-3.0$ \\
 $1\times10^{-5}$ & 176/145 & $-2.63$ & $-0.15$ & $-0.1(5)$ & $-2.7(5)$ & $+2.5$ & $-0.1$ \\
@@ -403,7 +520,7 @@ from the canonical AFQMC/pt2CCSD dimerization energy.  Blue triangles are the
 uncorrected LNO values, orange circles include the $\dmp$ correction for both species.
 The purple band is the stochastic error of the canonical value and the red band the
 value obtained from the extrapolated dimer and monomer energies; the dotted lines mark
-chemical accuracy.  The top axis gives the size of the largest LAS of the dimer and of
+chemical accuracy.  The top axis gives the size of the largest LCS of the dimer and of
 the monomer.  Error bars and band widths are two standard deviations.}
 \label{fig:bz-de-lno}
 \end{figure}
@@ -413,7 +530,7 @@ the monomer.  Error bars and band widths are two standard deviations.}
 \section{Spin splitting of [Fe(H$_2$O)$_6$]$^{2+}$}
 \label{sec:fe}
 
-This section collects the raw energies behind Fig.~2 of the main text, the convergence
+This section collects the raw energies behind Fig.~3 of the main text, the convergence
 of each spin state separately, and the $\dmp$ extrapolations.
 
 \paragraph{Computational details.}
@@ -423,7 +540,7 @@ orbitals for the 84-electron complex; the 11 chemical-core orbitals (Fe $1s2s2p$
 one per O) are frozen in every post-Hartree--Fock step, leaving 62 correlated
 electrons in 235 orbitals.  Both spin states use unrestricted Hartree--Fock reference
 determinants and density fitting.  Intrinsic atomic orbitals are used for the
-localization; the LNO threshold $\xi$ refers to the virtual local active space (LAS)
+localization; the LNO threshold $\xi$ refers to the virtual local correlation space (LCS)
 and the occupied threshold is $10\xi$.  The complex is small enough that a canonical
 AFQMC/pt2CCSD calculation is affordable for both states, so, as for the benzene dimer,
 a genuine reference is available.
@@ -460,7 +577,7 @@ two digits.}
 \setlength{\tabcolsep}{3pt}\scriptsize
 \begin{tabular}{lrrrrrrrr}
 \toprule
-$\xi$ & LAS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$
+$\xi$ & LCS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$
  & $\delta$ & $\delta_{+\dmp}$ \\
 \midrule
 $3\times10^{-5}$ & 103 & $-0.03792$ & $-1.799801$ & $-1.837735$ & $-1.87294(40)$ & $-1.91086(40)$ & $+41.02$ & $+3.10$ \\
@@ -482,7 +599,7 @@ Tab.~\ref{tab:fe-hs}.}
 \setlength{\tabcolsep}{3pt}\scriptsize
 \begin{tabular}{lrrrrrrrr}
 \toprule
-$\xi$ & LAS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$
+$\xi$ & LCS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$
  & $\delta$ & $\delta_{+\dmp}$ \\
 \midrule
 $3\times10^{-5}$ & 108 & $-0.04411$ & $-1.827263$ & $-1.875899$ & $-1.91756(44)$ & $-1.96167(44)$ & $+51.30$ & $+7.18$ \\
@@ -504,9 +621,9 @@ identically: the uncorrected LNO error falls from about $40$--$50$~m$E_h$ at
 $\xi = 3\times10^{-5}$ to $1.9$~m$E_h$ at $\xi = 10^{-6}$ for both, and the
 $\dmp$-corrected energy is inside chemical accuracy from $\xi = 10^{-5}$ onward in both
 cases.  Neither state is fully converged at the tightest threshold on its own --- a
-$1.9$~m$E_h$ residual is $1.2$~kcal/mol --- and the largest LAS is still only $176$
+$1.9$~m$E_h$ residual is $1.2$~kcal/mol --- and the largest LCS is still only $176$
 (quintet) and $186$ (singlet) of the $235$ correlated orbitals, the metal-centred
-fragment being much the largest.  That the spin gap of Fig.~2 of the main text is
+fragment being much the largest.  That the spin gap of Fig.~3 of the main text is
 nevertheless converged to $0.03$~kcal/mol at that threshold
 (Tab.~\ref{tab:fe-gap}) is due to the near-exact cancellation of these two
 almost equal residuals, which is the behaviour one wants from a local method applied to
@@ -521,7 +638,7 @@ energy from the canonical AFQMC/pt2CCSD correlation energy, for (a) the quintet 
 include the $\dmp$ correction.  The purple band is the stochastic error of the
 canonical reference and the red band the extrapolated energy of
 Sec.~\ref{sec:fe-ext}; the dotted lines mark chemical accuracy.  The top axis gives the
-size of the largest LAS at each threshold.  Error bars and band widths are two standard
+size of the largest LCS at each threshold.  Error bars and band widths are two standard
 deviations.}
 \label{fig:fe-conv}
 \end{figure}
@@ -616,7 +733,7 @@ AFQMC/pt2CCSD $38.02(61)$} \\
 \section{Spin-state energetics of molecule 5a of Holland and co-workers}
 \label{sec:mol5a}
 
-This section collects the raw energies behind Fig.~3 of the main text: the
+This section collects the raw energies behind Fig.~4 of the main text: the
 quintet--triplet splitting of the formally iron(IV) disilylhydrazido complex
 LFe(Ph)[NN(SiMe$_3$)$_2$] (compound \textbf{5a} of Bhutto \textit{et al.}, J.~Am.\
 Chem.\ Soc.\ \textbf{145}, 4626 (2023)).
@@ -631,7 +748,7 @@ orbitals) are frozen in the correlated calculations, leaving 272 correlated
 electrons.  Density fitting is used throughout.  The reference determinant for both
 states is an unrestricted Hartree--Fock (UHF) determinant converged from a B3LYP
 guess.  Intrinsic atomic orbitals are used for the localization.  The LNO threshold
-$\xi$ refers to the virtual local active space (LAS); the occupied threshold is
+$\xi$ refers to the virtual local correlation space (LCS); the occupied threshold is
 $10\xi$.
 
 The mean-field and canonical MP2 energies are collected in Tab.~\ref{tab:mol5a-mf}.
@@ -666,8 +783,8 @@ Quintet ($S=2$) & $-3673.772263$ & $-3658.988200$ & $8.1551$ & $-7.092875$ & $-3
 \subsection{Energies at each LNO threshold}
 
 Tabs.~\ref{tab:mol5a-triplet} and \ref{tab:mol5a-quintet} give the total energies of
-the triplet and the quintet at every LNO threshold used.  ``LAS'' is the number of
-orbitals in the largest local active space encountered at that threshold.  All
+the triplet and the quintet at every LNO threshold used.  ``LCS'' is the number of
+orbitals in the largest local correlation space encountered at that threshold.  All
 energies are total energies in $E_h$, obtained by adding the UHF energy of
 Tab.~\ref{tab:mol5a-mf} to the corresponding correlation energy.  Numbers in
 parentheses are one standard deviation of the stochastic error on the last two
@@ -681,7 +798,7 @@ digits.  The last row of each table is the value extrapolated to $\dmp = 0$
 \setlength{\tabcolsep}{4pt}\footnotesize
 \begin{tabular}{lrrrrrr}
 \toprule
-$\xi$ & LAS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$ \\
+$\xi$ & LCS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$ \\
 \midrule
 $6.0\times10^{-5}$ & 129 & $-0.31886$ & $-3665.750210$ & $-3666.263425$ & $-3666.553483(75)$ & $-3666.872341(75)$ \\
 $3.0\times10^{-5}$ & 170 & $-0.19624$ & $-3665.872823$ & $-3666.368116$ & $-3666.690063(89)$ & $-3666.886308(89)$ \\
@@ -701,7 +818,7 @@ extrapolated & & $0$ & $-3666.069067$ & & \multicolumn{2}{c}{$-3666.906487(85)$}
 \setlength{\tabcolsep}{4pt}\footnotesize
 \begin{tabular}{lrrrrrr}
 \toprule
-$\xi$ & LAS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$ \\
+$\xi$ & LCS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$ \\
 \midrule
 $6.0\times10^{-5}$ & 134 & $-0.31306$ & $-3665.768020$ & $-3666.295185$ & $-3666.577580(85)$ & $-3666.890636(85)$ \\
 $3.0\times10^{-5}$ & 183 & $-0.19359$ & $-3665.887490$ & $-3666.395849$ & $-3666.702260(88)$ & $-3666.895847(88)$ \\
@@ -746,7 +863,7 @@ extrapolated & & \multicolumn{2}{c}{$+0.45(78)$} \\
 values correspond to the triplet ground state favored by experiment.  Blue triangles
 are LNO-AFQMC/pt2CCSD and orange circles include the $\dmp$ correction; the red band is
 the splitting obtained from the two extrapolated energies of Tab.~\ref{tab:mol5a-fit}.
-The top axis gives the size of the largest LAS for the triplet and the quintet.  Error
+The top axis gives the size of the largest LCS for the triplet and the quintet.  Error
 bars and the width of the band are two standard deviations.}
 \label{fig:mol5a-gap}
 \end{figure}
@@ -763,7 +880,7 @@ for the total energy; here it is applied to the correlation energy instead.  The
 differ by the constant $E_{\text{UHF}}$, so the slope is identical and the intercept
 shifts by that constant.)  All five thresholds of
 Tabs.~\ref{tab:mol5a-triplet} and \ref{tab:mol5a-quintet} are included.  The two fits
-are shown in Fig.~3 of the main text, where they are plotted as total energies on a
+are shown in Fig.~4 of the main text, where they are plotted as total energies on a
 common axis, and the fit parameters are collected in
 Tab.~\ref{tab:mol5a-fit}.  Both states are linear in $\dmp$ over the whole range
 sampled, a span of $0.26\ E_h$ in $\dmp$ and roughly $0.28\ E_h$ in correlation

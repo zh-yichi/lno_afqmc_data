@@ -1,0 +1,55 @@
+# ---------------------------------------------------------------------------
+# LaTeX build artifacts (scoped to paper/ so calculation outputs such as
+# mol5a/*.out and any *.log files elsewhere in the repo are still tracked)
+# ---------------------------------------------------------------------------
+
+# Core auxiliary files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.lof
+paper/*.lot
+paper/*.lol
+paper/*.idx
+paper/*.ilg
+paper/*.ind
+paper/*.glo
+paper/*.gls
+paper/*.glg
+paper/*.nav
+paper/*.snm
+paper/*.vrb
+paper/*.xdv
+paper/*.dvi
+
+# Bibliography (bibtex / biber)
+paper/*.bbl
+paper/*.blg
+paper/*.bcf
+paper/*.run.xml
+# revtex4 auto-generates <jobname>Notes.bib for footnote-style citations
+paper/*Notes.bib
+
+# latexmk / build tooling
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.synctex.gz
+paper/*.synctex(busy)
+paper/*.synctex
+
+# Compiled output (regenerated on Overleaf / by latexmk)
+paper/*.pdf
+
+# Editor backups
+paper/*.bak
+paper/*~
+paper/.*.swp
+
+# ---------------------------------------------------------------------------
+# Python / misc
+# ---------------------------------------------------------------------------
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
