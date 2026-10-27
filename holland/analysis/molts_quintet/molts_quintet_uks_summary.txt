@@ -1,0 +1,7 @@
+molts_quintet uks: nao 1088  nelec (198, 194)  <S^2> = 6.0514
+  charges / spins (IAO, mL, Mulliken): Fe q +1.18/+1.01/+0.59 rho +3.50/+3.49/+3.54  N_a q -0.52/-0.48/-0.30 rho +0.28/+0.28/+0.28  N_b q -0.67/-0.48/-0.42 rho +0.03/+0.03/+0.02  C_ipso q -0.18/-0.16/-0.27 rho -0.00/-0.00/-0.02
+  NOs: 191 with n > 1.999, 10 fractional; effectively unpaired electrons (Head-Gordon) 4.05
+  Fe 3d NOs (IAO weight > 0.25): 191 (n = 1.998, w3d IAO 0.25 / mL 0.26), 192 (n = 1.998, w3d IAO 0.25 / mL 0.25), 193 (n = 1.980, w3d IAO 0.78 / mL 0.79), 194 (n = 1.000, w3d IAO 0.97 / mL 0.97), 195 (n = 1.000, w3d IAO 0.91 / mL 0.90), 196 (n = 1.000, w3d IAO 0.78 / mL 0.77), 197 (n = 1.000, w3d IAO 0.72 / mL 0.71), 198 (n = 0.020, w3d IAO 0.78 / mL 0.11)
+  Wiberg bond orders (IAO / mL): Fe-C 0.26/0.29  N-C 0.60/0.59  Fe-N 0.73/0.78  N-N 1.19/1.21
+  bond orbitals (iao): FeC bond a n=0.96 wA=0.93  FeC anti a n=0.56 wA=0.07  FeC bond b n=0.75 wA=0.25  FeC anti b n=0.18 wA=0.75  NC bond a n=0.92 wA=0.50  NC anti a n=0.19 wA=0.50  NC bond b n=0.83 wA=0.45  NC anti b n=0.21 wA=0.55
+  bond orbitals (ml): FeC bond a n=0.79 wA=0.57  FeC anti a n=0.45 wA=0.43  FeC bond b n=0.83 wA=0.32  FeC anti b n=0.16 wA=0.68  NC bond a n=0.95 wA=0.48  NC anti a n=0.14 wA=0.52  NC bond b n=0.86 wA=0.45  NC anti b n=0.17 wA=0.55

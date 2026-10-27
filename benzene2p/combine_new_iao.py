@@ -4,10 +4,10 @@ Data taken verbatim from benzene2p/dz_new_iao.ipynb and benzene2p/tz_new_iao.ipy
 
 Produces
     paper/lno_conv_benzene2pd_dz.png   convergence vs LNO threshold, cc-pVDZ (main text)
-    paper/lno_conv_benzene2pd_tz.png   convergence vs LNO threshold, cc-pVTZ (SI)
-    paper/lno_ext_benzene2pd.png       dMP2 extrapolation, both bases (SI)
-    paper/lno_benzene_mm_tz.png        cc-pVTZ monomer: convergence + extrapolation (SI)
-    paper/lno_de_benzene2pd_tz.png     cc-pVTZ dimerization energy, LNO monomer (SI)
+    paper/supplementary/lno_conv_benzene2pd_tz.png   convergence vs LNO threshold, cc-pVTZ (SI)
+    paper/supplementary/lno_ext_benzene2pd.png       dMP2 extrapolation, both bases (SI)
+    paper/supplementary/lno_benzene_mm_tz.png        cc-pVTZ monomer: convergence + extrapolation (SI)
+    paper/supplementary/lno_de_benzene2pd_tz.png     cc-pVTZ dimerization energy, LNO monomer (SI)
 and prints the LaTeX rows for the SI tables.
 """
 import os
@@ -121,7 +121,8 @@ tz_mm = dict(hf=-230.779373601903, ref_mp2=-0.949859627960895,
 #        MP2  E_corr = -1.91581292006509
 #        RCCSD E_corr = -1.961252854081832
 #        Final AFQMC/pt2CCSD energy: -463.62279 +/- 0.00076
-# the 1e-4 point is left out of the cc-pVTZ analysis, as in tz_new_iao.ipynb
+# the 1e-4 point is listed in tz_new_iao.ipynb but is left out of the cc-pVTZ
+# figures and fits in the paper (dimer and monomer)
 tz = build(
     hf=-461.550950884596,
     ref_mp2=-1.91581292006509,
@@ -152,11 +153,11 @@ tz_mm_lno = build(
 #  3.00e-07   237  -0.94975920  -0.97545611   -1.02993    0.00028    425.92     845.26
 ''')
 
-sigma = 2
+sigma = 1        # one standard deviation for error bars and bands in every figure
 
 
 # ---------------------------------------------------- convergence panels
-def conv_series(ax, r, legend=False, legend_fs=8):
+def conv_series(ax, r, legend=False, legend_fs=8, sigma=sigma):
     """Draw one convergence panel; y is the error against the canonical AFQMC."""
     ref = r['ref_afqmc']
     ax.axhspan(-r['ref_afqmc_err'] * sigma, r['ref_afqmc_err'] * sigma,
@@ -194,20 +195,20 @@ def size_axis(ax, thresh, sizes, label):
     axt.set_xlabel(label)
 
 
-def conv_fig(r, out, figsize=(4.7, 5.6), zoom=0.004, legend_fs=9):
+def conv_fig(r, out, figsize=(4.7, 5.6), zoom=0.004, legend_fs=9, sigma=sigma):
     """Full range on top, zoom on the converged region below."""
     fig, (ax, axz) = plt.subplots(2, 1, figsize=figsize, sharex=True,
                                   gridspec_kw=dict(height_ratios=[1.35, 1],
                                                    hspace=0.10))
-    conv_series(ax, r, legend=True, legend_fs=legend_fs)
-    conv_series(axz, r)
+    conv_series(ax, r, legend=True, legend_fs=legend_fs, sigma=sigma)
+    conv_series(axz, r, sigma=sigma)
     axz.set_ylim(-zoom, zoom)
     axz.set_xlabel('LNO-threshold')
     ax.set_ylabel('Error (Ha), full range')
     axz.set_ylabel('Error (Ha), zoom')
 
     size_axis(ax, r['thresh'], r['size'],
-              f"Largest LAS size (canonical: {r['nao_ref']})")
+              f"Largest LCS size (canonical: {r['nao_ref']})")
 
     fig.tight_layout()
     path = os.path.join(PAPER, out)
@@ -217,7 +218,7 @@ def conv_fig(r, out, figsize=(4.7, 5.6), zoom=0.004, legend_fs=9):
 
 
 conv_fig(dz, 'lno_conv_benzene2pd_dz.png')
-conv_fig(tz, 'lno_conv_benzene2pd_tz.png', figsize=(7.0, 6.4), zoom=0.009,
+conv_fig(tz, 'supplementary/lno_conv_benzene2pd_tz.png', figsize=(7.0, 6.4), zoom=0.009,
          legend_fs=10)
 
 # ---------------------------------------------------- extrapolation panels
@@ -270,7 +271,7 @@ for ax, r, title, tag, zx, zy, ann, annz, box in (
              color='dimgrey', va='bottom', ha='left')
 
 fig.tight_layout()
-path = os.path.join(PAPER, 'lno_ext_benzene2pd.png')
+path = os.path.join(PAPER, 'supplementary', 'lno_ext_benzene2pd.png')
 fig.savefig(path, dpi=200, bbox_inches='tight')
 plt.close(fig)
 print('saved', path)
@@ -291,7 +292,7 @@ axz.set_xlabel('LNO-threshold')
 ax.set_ylabel('Error (Ha), full range')
 axz.set_ylabel('Error (Ha), zoom')
 size_axis(ax, r['thresh'], r['size'],
-          f"Largest LAS size (canonical: {r['nao_ref']})")
+          f"Largest LCS size (canonical: {r['nao_ref']})")
 ext_series(axe, r, annotate=(0, 1))
 axe.set_xlabel(r'$\Delta_{\mathrm{MP2}}$ (Ha)')
 axe.set_ylabel('Error (Ha)')
@@ -310,7 +311,7 @@ axi.text(0.03, 0.05, 'zoom', transform=axi.transAxes, fontsize=8,
 for a, tag in ((ax, '(a)'), (axe, '(b)')):
     a.text(-0.14, 1.04, tag, transform=a.transAxes, fontsize=14,
            fontweight='bold', va='bottom', ha='right')
-path = os.path.join(PAPER, 'lno_benzene_mm_tz.png')
+path = os.path.join(PAPER, 'supplementary', 'lno_benzene_mm_tz.png')
 fig.savefig(path, dpi=200, bbox_inches='tight')
 plt.close(fig)
 print('saved', path)
@@ -321,7 +322,7 @@ def si_rows(r, name):
     ref = r['ref_afqmc']
     print(f'\n--- {name} dimer: E_HF = {r["hf"]:.9f}, canonical orbitals = '
           f'{r["nao_ref"]}')
-    print('xi & LAS & dMP2 & LNO-MP2 & LNO-CCSD & LNO-AFQMC & +dMP2 & err & err+dMP2')
+    print('xi & LCS & dMP2 & LNO-MP2 & LNO-CCSD & LNO-AFQMC & +dMP2 & err & err+dMP2')
     for i in range(len(r['thresh'])):
         print(f'${fmt_thresh(r["thresh"][i])}$ & {r["size"][i]} & '
               f'{r["mp2cr"][i]:.5f} & {r["mp2"][i]:.6f} & {r["ccsd"][i]:.6f} & '
@@ -387,7 +388,7 @@ de_ext, de_ext_err = de(tz['ext'], tz['ext_err'], m['ext'], m['ext_err'])
 print('--- cc-pVTZ, LNO monomer at the same threshold as the dimer')
 print(f'  LNO-MP2 / LNO-CCSD dimerization at each xi:')
 for i in range(len(tz['thresh'])):
-    print(f'  xi={fmt_thresh(tz["thresh"][i]):>7s}  LAS {tz["size"][i]}/{m["size"][i]}'
+    print(f'  xi={fmt_thresh(tz["thresh"][i]):>7s}  LCS {tz["size"][i]}/{m["size"][i]}'
           f'  MP2 = {(tz["mp2"][i]-2*m["mp2"][i])*HA2KCAL:6.2f}'
           f'  CCSD = {(tz["ccsd"][i]-2*m["ccsd"][i])*HA2KCAL:6.2f}'
           f'  LNO = {de_lno[i]:6.2f}({de_lno_err[i]*10:.0f})'
@@ -419,8 +420,8 @@ ax.legend(loc='lower right', framealpha=0.95, handlelength=1.6, borderpad=0.35,
 ax.set_xlabel('LNO-threshold')
 ax.set_ylabel('Error (kcal/mol)')
 size_axis(ax, tz['thresh'], [f'{d}/{k}' for d, k in zip(tz['size'], m['size'])],
-          'Largest LAS size, dimer/monomer (canonical: 516/258)')
-path = os.path.join(PAPER, 'lno_de_benzene2pd_tz.png')
+          'Largest LCS size, dimer/monomer (canonical: 516/258)')
+path = os.path.join(PAPER, 'supplementary', 'lno_de_benzene2pd_tz.png')
 fig.savefig(path, dpi=200, bbox_inches='tight')
 plt.close(fig)
 print('saved', path)

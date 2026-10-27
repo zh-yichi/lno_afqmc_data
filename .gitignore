@@ -53,3 +53,11 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
+
+cubes/
+cuves_view/
+.cube
+.vesta
+
+chkfile/
+.chk

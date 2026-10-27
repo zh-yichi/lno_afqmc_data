@@ -5,8 +5,8 @@ Data taken verbatim from fehydro/fehydro_tdz_new.ipynb.
 
 Produces
     paper/lno_gap_fehydro_tdz.png    singlet-quintet gap vs LNO threshold (main text)
-    paper/lno_conv_fehydro_tdz.png   per-state convergence vs LNO threshold (SI)
-    paper/lno_ext_fehydro_tdz.png    dMP2 extrapolation of each state (SI)
+    paper/supplementary/lno_conv_fehydro_tdz.png   per-state convergence vs LNO threshold (SI)
+    paper/supplementary/lno_ext_fehydro_tdz.png    dMP2 extrapolation of each state (SI)
 and prints the LaTeX rows for the SI tables.
 """
 import os
@@ -83,13 +83,13 @@ def build(mf, dfmf, ref_mp2, ref_ccsd, ref_afqmc_tot, ref_afqmc_err, nao_ref, da
 hs = build(
     mf=-1727.543941840376, dfmf=-1727.54381146112,
     ref_mp2=-1.83772516, ref_ccsd=-1.87275332338343,
-    ref_afqmc_tot=-1729.457902, ref_afqmc_err=0.00048, nao_ref=236,
+    ref_afqmc_tot=-1729.457902, ref_afqmc_err=0.00048, nao_ref=235,
     data='''
 #  thresh  size      MP2          CCSD        AFQMC/pt2CCSD        time
-   3e-5    103  -1.79980061  -1.83773485   -1.87294    0.00040     755.54
-   1e-5    141  -1.82280282  -1.85914636   -1.89823    0.00043    1241.19
-   3e-6    165  -1.83236731  -1.86801745   -1.90798    0.00047    2334.17
-   1e-6    176  -1.83527129  -1.87058093   -1.91205    0.00044    5812.14
+   3e-5    107  -1.79647773  -1.83423352   -1.87042    0.00024    1378.39
+   1e-5    141  -1.82085906  -1.85720311   -1.89653    0.00030    2322.99
+   3e-6    161  -1.83154497  -1.86720977   -1.90828    0.00035    3921.01
+   1e-6    179  -1.83515736  -1.87042788   -1.91108    0.00039    7001.90
 ''')
 
 # ------------------------------------------------ singlet (S = 0, low spin)
@@ -102,13 +102,13 @@ ls = build(
     ref_afqmc_tot=-1729.39731, ref_afqmc_err=0.00085, nao_ref=235,
     data='''
 #  thresh  size      MP2          CCSD        AFQMC/pt2CCSD        time
-   3e-5    108  -1.82726319  -1.87589922   -1.91756    0.00044    1120.45
-   1e-5    150  -1.85380052  -1.90114289   -1.95177    0.00048    2276.19
-   3e-6    167  -1.86476730  -1.91123076   -1.96171    0.00054    4151.49
-   1e-6    186  -1.86853707  -1.91501924   -1.96693    0.00054    8356.93
+   3e-5    104  -1.82281112  -1.87103636   -1.91309    0.00040    2217.48
+   1e-5    149  -1.85284629  -1.90025577   -1.95004    0.00043    3199.38
+   3e-6    168  -1.86474923  -1.91134480   -1.96182    0.00046    4334.25
+   1e-6    188  -1.86847277  -1.91517359   -1.96565    0.00059    5527.82
 ''')
 
-sigma = 2
+sigma = 1
 thresh = hs['thresh']
 dmf_lno = ls['dfmf'] - hs['dfmf']      # mean-field part of the gap, DF (LNO runs)
 dmf_ref = ls['mf'] - hs['mf']          # mean-field part of the gap, canonical
@@ -163,7 +163,7 @@ axt.set_xticklabels([f'{a}/{b}' for a, b in zip(hs['size'], ls['size'])],
                     fontsize=8)
 axt.xaxis.set_minor_formatter(NullFormatter())
 axt.minorticks_off()
-axt.set_xlabel('Largest LAS size (quintet/singlet)')
+axt.set_xlabel('Largest LCS size (quintet/singlet)')
 
 fig.tight_layout()
 path = os.path.join(PAPER, 'lno_gap_fehydro_tdz.png')
@@ -210,10 +210,10 @@ for ax, r, title, tag in (
     axt.set_xticklabels([str(sz) for sz in r['size']], fontsize=8)
     axt.xaxis.set_minor_formatter(NullFormatter())
     axt.minorticks_off()
-    axt.set_xlabel(f"Largest LAS size (canonical: {r['nao_ref']})")
+    axt.set_xlabel(f"Largest LCS size (canonical: {r['nao_ref']})")
 
 fig.tight_layout()
-path = os.path.join(PAPER, 'lno_conv_fehydro_tdz.png')
+path = os.path.join(PAPER, 'supplementary', 'lno_conv_fehydro_tdz.png')
 fig.savefig(path, dpi=200, bbox_inches='tight')
 plt.close(fig)
 print('saved', path)
@@ -250,7 +250,7 @@ for ax, r, title, tag in (
             fontweight='bold', va='bottom', ha='right')
 
 fig.tight_layout()
-path = os.path.join(PAPER, 'lno_ext_fehydro_tdz.png')
+path = os.path.join(PAPER, 'supplementary', 'lno_ext_fehydro_tdz.png')
 fig.savefig(path, dpi=200, bbox_inches='tight')
 plt.close(fig)
 print('saved', path)
@@ -260,7 +260,7 @@ print('saved', path)
 def si_rows(r, name):
     ref = r['ref_afqmc']
     print(f'\n--- {name}: E_HF = {r["mf"]:.9f}, DF-HF = {r["dfmf"]:.9f}')
-    print('xi & LAS & dMP2 & LNO-MP2 & LNO-CCSD & LNO-AFQMC & +dMP2 & err & err+dMP2'
+    print('xi & LCS & dMP2 & LNO-MP2 & LNO-CCSD & LNO-AFQMC & +dMP2 & err & err+dMP2'
           '   [correlation energies, mHa deviations]')
     for i in range(len(r['thresh'])):
         print(f'${fmt_thresh(r["thresh"][i])}$ & {r["size"][i]} & '

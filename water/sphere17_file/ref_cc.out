@@ -1,0 +1,368 @@
+#INFO: **** input file is /pscratch/sd/z/zhyichi/work/h2o_sphere/ref/run_cc_qmc.py ****
+import os, time
+
+os.environ["XLA_FLAGS"] = "--xla_gpu_enable_triton_gemm=false " + os.environ.get("XLA_FLAGS", "")
+
+from pyscf import gto, scf, cc, lib, mp
+import jax
+from trot.afqmc import AfqmcMixed
+from trot.sharding import make_data_mesh
+
+path2geo = './geo.xyz'
+path2chk = './mf.chk'
+path2qmc = './pt2_stage.h5'
+
+atoms = ''.join(open(path2geo).readlines()[2:])
+
+mol = gto.M(atom=atoms,
+            basis='ccpvdz',
+            verbose=4,
+            unit='A',
+            symmetry=0,
+            charge=0,
+            spin=0,
+            max_memory=250000,
+            )
+
+mf = scf.RHF(mol).density_fit()
+# mf.with_df._cderi_to_save = path2eri
+# mf.with_df._cderi = path2eri
+mf.chkfile = path2chk
+mf.init_guess = 'chk'
+mf.kernel()
+
+for _ in range(5):
+    mo_i, _, stable, _ = mf.stability(return_status=True)
+    if stable:
+        break
+    mf.kernel(dm0=mf.make_rdm1(mo_i, mf.mo_occ))
+print(f"RHF energy: {mf.e_tot:.10f}")
+
+# mmp = mp.MP2(mf).set_frozen()
+# mmp.kernel()
+
+mycc = cc.CCSD(mf).set_frozen()
+mycc.conv_tol = 1e-6
+mycc.conv_tol_normt = 1e-5
+mycc.verbose = 5
+mycc.kernel()
+
+# one "data" mesh axis over every visible GPU: the walkers are split evenly across the
+# devices (so n_walkers must be divisible by their number), the hamiltonian and the
+# trial are replicated on each, and the stochastic reconfiguration resamples from the
+# whole population. Restrict the devices with CUDA_VISIBLE_DEVICES if needed.
+n_gpu = jax.local_device_count()
+print(f"JAX sees {n_gpu} device(s): {jax.devices()}")
+mesh = make_data_mesh()
+n_walkers = 300
+assert n_walkers % n_gpu == 0, f"n_walkers={n_walkers} is not divisible by {n_gpu} devices"
+
+af = AfqmcMixed(
+    mycc,
+    guide="rhf",
+    trial="pt2ccsd_bar",
+    n_walkers=n_walkers,
+    n_blocks=2000,
+    tau_eql=50,
+    seed=7,
+    mixed_precision=True,
+    )
+
+path = af.save_staged(path2qmc)
+
+af.mixed_outlier = 'none'
+e_rhf, err_rhf = af.kernel(mesh=mesh)
+print(f"AFQMC/pt2CCSD (UHF guide)  energy: {e_rhf:.6f} +/- {err_rhf:.6f}")
+print(f"  guide energy: {af.guide_e_tot:.6f} +/- {af.guide_e_err:.6f}")
+#INFO: ******************** input file end ********************
+
+
+System: uname_result(system='Linux', node='nid008504', release='6.4.0-150600.23.135_15.0.44-cray_shasta_c', version='#1 SMP Fri 16 Oct 2026 11:20:28 PDT (4550ec0)', machine='x86_64')  Threads 64
+Python 3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]
+numpy 2.5.3  scipy 1.18.1  h5py 3.16.0
+Date: Sat Oct 24 13:50:32 2026
+PySCF version 2.14.0
+PySCF path  /global/homes/z/zhyichi/software/pyscf
+GIT HEAD (branch master) 34e5aa023afaf42157932b2b0e35e716f7af0b14
+
+[ENV] PYSCF_TMPDIR /tmp/pyscf_tmp/60222997
+[ENV] PYSCF_EXT_PATH /global/homes/z/zhyichi/software/pyscf-forge
+[CONFIG] conf_file None
+[INPUT] verbose = 4
+[INPUT] num. atoms = 51
+[INPUT] num. electrons = 170
+[INPUT] charge = 0
+[INPUT] spin (= nelec alpha-beta = 2S) = 0
+[INPUT] symmetry 0 subgroup None
+[INPUT] Mole.unit = A
+[INPUT] Symbol           X                Y                Z      unit          X                Y                Z       unit  Magmom
+[INPUT]  1 O     -0.014931030000  -0.115973990000   0.085047940000 AA   -0.028215557458  -0.219159078673   0.160717314058 Bohr   0.0
+[INPUT]  2 H     -0.548308270000  -0.796720510000   0.549240040000 AA   -1.036152462134  -1.505583561724   1.037913252245 Bohr   0.0
+[INPUT]  3 H      0.261422490000   0.500394370000   0.797999140000 AA    0.494016908902   0.945608313574   1.507999822238 Bohr   0.0
+[INPUT]  4 O     -1.406000790000  -2.024866370000   1.514491180000 AA   -2.656956424022  -3.826442878142   2.861973548269 Bohr   0.0
+[INPUT]  5 H     -1.977442780000  -2.382359750000   0.807837240000 AA   -3.736825281199  -4.502007457687   1.526591136825 Bohr   0.0
+[INPUT]  6 H     -0.702707400000  -2.690312040000   1.636192750000 AA   -1.327924531705  -5.083952945220   3.091956184499 Bohr   0.0
+[INPUT]  7 O      0.699955020000   1.485235120000   2.197780760000 AA    1.322723287314   2.806687607386   4.153203718238 Bohr   0.0
+[INPUT]  8 H      0.726680550000   2.390898500000   1.831965090000 AA    1.373227219548   4.518143356633   3.461912289864 Bohr   0.0
+[INPUT]  9 H      1.629723170000   1.189832240000   2.226976110000 AA    3.079730450158   2.248457067778   4.208374933849 Bohr   0.0
+[INPUT] 10 O      1.718826950000  -1.366747400000  -1.609382630000 AA    3.248112191021  -2.582778267461  -3.041292400332 Bohr   0.0
+[INPUT] 11 H      1.925597610000  -0.711000800000  -2.296990130000 AA    3.638852109017  -1.343596786347  -4.340682256529 Bohr   0.0
+[INPUT] 12 H      1.147421760000  -0.867782480000  -0.985747380000 AA    2.168312875766  -1.639871222896  -1.862792576208 Bohr   0.0
+[INPUT] 13 O     -0.828921330000   1.175976340000  -2.178154710000 AA   -1.566434292510   2.222273211568  -4.116115858831 Bohr   0.0
+[INPUT] 14 H     -0.537541940000   0.702306680000  -1.369633060000 AA   -1.015807047067   1.327167280653  -2.588231374550 Bohr   0.0
+[INPUT] 15 H     -0.025868490000   1.207906980000  -2.724990020000 AA   -0.048884361356   2.282613376150  -5.149484829973 Bohr   0.0
+[INPUT] 16 O     -2.624919520000  -2.630280760000  -0.890405530000 AA   -4.960378991825  -4.970510267113  -1.682622591498 Bohr   0.0
+[INPUT] 17 H     -3.366596240000  -3.182884460000  -1.153686480000 AA   -6.361944865591  -6.014779915534  -2.180151480814 Bohr   0.0
+[INPUT] 18 H     -2.875520440000  -1.703116410000  -1.155895150000 AA   -5.433946097189  -3.218423573152  -2.184325262213 Bohr   0.0
+[INPUT] 19 O      3.225684860000   0.515808340000   1.601846900000 AA    6.095660949556   0.974736495367   3.027051934484 Bohr   0.0
+[INPUT] 20 H      3.158873630000  -0.446556640000   1.354681370000 AA    5.969406022811  -0.843869748706   2.559976775351 Bohr   0.0
+[INPUT] 21 H      4.071477910000   0.604622480000   2.051022550000 AA    7.693978172117   1.142570895955   3.875870894807 Bohr   0.0
+[INPUT] 22 O      0.700245530000   3.770120310000   0.658756770000 AA    1.323272271651   7.124494842560   1.244869878003 Bohr   0.0
+[INPUT] 23 H     -0.179459860000   3.669700440000   0.193789590000 AA   -0.339129985753   6.934728790796   0.366209250892 Bohr   0.0
+[INPUT] 24 H      0.794325270000   4.706547860000   0.854641470000 AA    1.501057214121   8.894086447558   1.615038312996 Bohr   0.0
+[INPUT] 25 O     -3.278999020000   1.544716350000   0.807884800000 AA   -6.196410110517   2.919090841638   1.526681012199 Bohr   0.0
+[INPUT] 26 H     -2.786241260000   1.148711810000   1.575401520000 AA   -5.265232898363   2.170750716953   2.977077409024 Bohr   0.0
+[INPUT] 27 H     -4.122746600000   1.835211500000   1.167188280000 AA   -7.790861954982   3.468047115652   2.205666185002 Bohr   0.0
+[INPUT] 28 O     -1.567769610000   3.324269080000  -0.577588590000 AA   -2.962655189316   6.281958125560  -1.091484247774 Bohr   0.0
+[INPUT] 29 H     -2.208889870000   2.824839430000  -0.039763890000 AA   -4.174196893626   5.338172868572  -0.075142861747 Bohr   0.0
+[INPUT] 30 H     -1.333736690000   2.697140160000  -1.290066380000 AA   -2.520397066384   5.096856221966  -2.437872140709 Bohr   0.0
+[INPUT] 31 O      2.635195850000   2.180686930000  -0.673868120000 AA    4.979798441090   4.120901061119  -1.273426190876 Bohr   0.0
+[INPUT] 32 H      2.920505460000   1.600931170000   0.053537620000 AA    5.518955464697   3.025321455580   0.101171439161 Bohr   0.0
+[INPUT] 33 H      2.010633010000   2.807369550000  -0.267245300000 AA    3.799545725910   5.305159579943  -0.505020425077 Bohr   0.0
+[INPUT] 34 O     -3.225227390000  -0.127276750000  -1.493395300000 AA   -6.094796456546  -0.240518199525  -2.822108112713 Bohr   0.0
+[INPUT] 35 H     -3.319818270000   0.428982920000  -0.698133080000 AA   -6.273547313627   0.810660230916  -1.319280319699 Bohr   0.0
+[INPUT] 36 H     -2.516432550000   0.303320520000  -2.000998140000 AA   -4.755368330441   0.573192710761  -3.781338460364 Bohr   0.0
+[INPUT] 37 O      0.796098480000  -3.714392380000   1.251173930000 AA    1.504408095383  -7.019184317371   2.364376061896 Bohr   0.0
+[INPUT] 38 H      0.544773560000  -3.776854170000   0.289888420000 AA    1.029472828304  -7.137219993721   0.547809720483 Bohr   0.0
+[INPUT] 39 H      0.936250800000  -4.618831810000   1.547055050000 AA    1.769257595905  -8.728327136329   2.923510344125 Bohr   0.0
+[INPUT] 40 O      1.898272840000   1.081630470000  -2.997573870000 AA    3.587215777300   2.043985356285  -5.664593652453 Bohr   0.0
+[INPUT] 41 H      2.222109900000   1.534601650000  -2.178749040000 AA    4.199179129685   2.899976828806  -4.117238979759 Bohr   0.0
+[INPUT] 42 H      2.422643080000   1.438103020000  -3.720027880000 AA    4.578131918773   2.717620846710  -7.029833868946 Bohr   0.0
+[INPUT] 43 O     -1.890005940000   0.441963410000   2.798253660000 AA   -3.571593600401   0.835189801979   5.287933044462 Bohr   0.0
+[INPUT] 44 H     -0.989122970000   0.807742960000   2.801110400000 AA   -1.869171516816   1.526412973446   5.293331500671 Bohr   0.0
+[INPUT] 45 H     -1.772195910000  -0.489172140000   2.541688170000 AA   -3.348964908974  -0.924401372367   4.803094535347 Bohr   0.0
+[INPUT] 46 O      0.049095210000  -3.573728940000  -1.290363790000 AA    0.092776500928  -6.753368940032  -2.438434164156 Bohr   0.0
+[INPUT] 47 H      0.604521840000  -2.856909080000  -1.649837400000 AA    1.142380713918  -5.398775723983  -3.117740836064 Bohr   0.0
+[INPUT] 48 H     -0.863685320000  -3.238475120000  -1.323308540000 AA   -1.632128712607  -6.119831038018  -2.500690718898 Bohr   0.0
+[INPUT] 49 O      3.055595970000  -1.989163610000   0.759282440000 AA    5.774239530625  -3.758974439851   1.434835862792 Bohr   0.0
+[INPUT] 50 H      2.366535040000  -2.591444630000   1.088985340000 AA    4.472103089787  -4.897120617675   2.057884046266 Bohr   0.0
+[INPUT] 51 H      2.808469630000  -1.856977480000  -0.174997730000 AA    5.307238429859  -3.509178856685  -0.330697782121 Bohr   0.0
+
+nuclear repulsion = 1844.24926912558
+number of shells = 187
+number of NR pGTOs = 680
+number of NR cGTOs = 408
+basis = ccpvdz
+ecp = {}
+CPU time:         4.12
+
+
+******** <class 'pyscf.df.df_jk.DFRHF'> ********
+method = DFRHF
+initial guess = chk
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-09
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = False
+chkfile to save SCF result = ./mf.chk
+max_memory 250000 MB (current use 1016 MB)
+Set gradient conv threshold to 3.16228e-05
+
+WARN: Fail in reading ./mf.chk. Use MINAO initial guess
+
+Initial guess from minao.
+******** <class 'pyscf.df.df.DF'> ********
+auxbasis = cc-pvdz-jkfit
+max_memory = 250000
+init E= -1290.85880395711
+  HOMO = -0.468320380628398  LUMO = 0.010389695004311  gap/eV = 13.02636
+cycle= 1 E= -1292.30522751321  delta_E= -1.45  |g|= 1.49  |ddm|=  5.3
+  HOMO = -0.414163909108829  LUMO = 0.159482377199263  gap/eV = 15.60971
+cycle= 2 E= -1292.64562096034  delta_E= -0.34  |g|= 0.668  |ddm|= 1.24
+  HOMO = -0.484539204136976  LUMO = 0.148721810715626  gap/eV = 17.23191
+cycle= 3 E= -1292.72536195598  delta_E= -0.0797  |g|= 0.104  |ddm|= 0.438
+  HOMO = -0.477669108184504  LUMO = 0.153817446527254  gap/eV = 17.18362
+cycle= 4 E= -1292.72811552575  delta_E= -0.00275  |g|= 0.0164  |ddm|= 0.0896
+  HOMO = -0.478414556853419  LUMO = 0.153696365229019  gap/eV = 17.20061
+cycle= 5 E= -1292.72824634742  delta_E= -0.000131  |g|= 0.00448  |ddm|= 0.0231
+  HOMO = -0.478792654445555  LUMO = 0.153621740341545  gap/eV = 17.20887
+cycle= 6 E= -1292.72825644464  delta_E= -1.01e-05  |g|= 0.00192  |ddm|= 0.00699
+  HOMO = -0.478823918611502  LUMO = 0.153602578860734  gap/eV = 17.20920
+cycle= 7 E= -1292.72825757646  delta_E= -1.13e-06  |g|= 0.000397  |ddm|= 0.00215
+  HOMO = -0.478851961798185  LUMO = 0.153596565755434  gap/eV = 17.20980
+cycle= 8 E= -1292.72825765623  delta_E= -7.98e-08  |g|= 6.96e-05  |ddm|= 0.000795
+  HOMO = -0.478851304560819  LUMO = 0.153597721275013  gap/eV = 17.20981
+cycle= 9 E= -1292.72825765823  delta_E= -2e-09  |g|= 3.1e-05  |ddm|= 9.71e-05
+  HOMO = -0.478850159500326  LUMO = 0.153598317081161  gap/eV = 17.20980
+cycle= 10 E= -1292.7282576586  delta_E= -3.63e-10  |g|= 9.18e-06  |ddm|= 3.83e-05
+  HOMO = -0.478850139990893  LUMO = 0.153598326592093  gap/eV = 17.20980
+Extra cycle  E= -1292.72825765863  delta_E= -3.87e-11  |g|= 4.43e-06  |ddm|= 1.14e-05
+converged SCF energy = -1292.72825765863
+rhf_internal: lowest eigs of H = [1.51546398 1.52393362 1.53132376]
+<class 'pyscf.df.df_jk.DFRHF'> wavefunction is stable in the internal stability analysis
+RHF energy: -1292.7282576586
+
+******** <class 'pyscf.cc.dfccsd.RCCSD'> ********
+CC2 = 0
+CCSD nocc = 68, nmo = 391
+frozen orbitals 17
+max_cycle = 50
+direct = 0
+conv_tol = 1e-06
+conv_tol_normt = 1e-05
+diis_space = 6
+diis_start_cycle = 0
+diis_start_energy_diff = 1e+09
+max_memory 250000 MB (current use 3038 MB)
+Init t2, MP2 energy = -1296.29183785888  E_corr(MP2) -3.56358020024861
+    CPU time for init mp2      3.14 sec, wall time      3.13 sec
+Init E_corr(RCCSD) = -3.56358020025538
+cycle = 1  E_corr(RCCSD) = -3.61048089058793  dE = -0.0469006903  norm(t1,t2) = 0.110296
+    CPU time for RCCSD iter  12261.14 sec, wall time    275.92 sec
+cycle = 2  E_corr(RCCSD) = -3.67593436600934  dE = -0.0654534754  norm(t1,t2) = 0.0316371
+    CPU time for RCCSD iter  13137.05 sec, wall time    292.67 sec
+cycle = 3  E_corr(RCCSD) = -3.68591388827713  dE = -0.00997952227  norm(t1,t2) = 0.0151157
+    CPU time for RCCSD iter  13157.75 sec, wall time    291.23 sec
+cycle = 4  E_corr(RCCSD) = -3.69442924910772  dE = -0.00851536083  norm(t1,t2) = 0.00503235
+    CPU time for RCCSD iter  13729.49 sec, wall time    303.28 sec
+cycle = 5  E_corr(RCCSD) = -3.69432593205168  dE = 0.000103317056  norm(t1,t2) = 0.00123528
+    CPU time for RCCSD iter  13757.69 sec, wall time    304.72 sec
+cycle = 6  E_corr(RCCSD) = -3.69406329169038  dE = 0.000262640361  norm(t1,t2) = 0.00042084
+    CPU time for RCCSD iter  13833.71 sec, wall time    304.89 sec
+cycle = 7  E_corr(RCCSD) = -3.69404926819293  dE = 1.40234974e-05  norm(t1,t2) = 0.000143377
+    CPU time for RCCSD iter  14223.10 sec, wall time    311.19 sec
+cycle = 8  E_corr(RCCSD) = -3.69406484299761  dE = -1.55748047e-05  norm(t1,t2) = 4.63578e-05
+    CPU time for RCCSD iter  14206.37 sec, wall time    311.94 sec
+cycle = 9  E_corr(RCCSD) = -3.69406401335221  dE = 8.29645398e-07  norm(t1,t2) = 1.77928e-05
+    CPU time for RCCSD iter  14128.00 sec, wall time    310.18 sec
+cycle = 10  E_corr(RCCSD) = -3.69406386221805  dE = 1.51134166e-07  norm(t1,t2) = 6.10574e-06
+    CPU time for RCCSD iter  14105.94 sec, wall time    309.49 sec
+    CPU time for RCCSD 136540.24 sec, wall time   3015.51 sec
+RCCSD converged
+E(RCCSD) = -1296.422321520853  E_corr = -3.694063862218048
+JAX sees 4 device(s): [CudaDevice(id=0), CudaDevice(id=1), CudaDevice(id=2), CudaDevice(id=3)]
+[stage] cholesky from density fitting (n_aux=1972), max_error=1e-05 ...
+[stage] density fitting: nchol=1824 in 110.41s
+[stage] building trial input...
+[stage] trial input ready in 0.01s | kind=rhf
+[stage] writing staged inputs to /pscratch/sd/z/zhyichi/work/h2o_sphere/ref/pt2_stage.h5...
+[stage] staged inputs written in 2.26s
+staged guide (rhf) and trial (pt2ccsd_bar) written to /pscratch/sd/z/zhyichi/work/h2o_sphere/ref/pt2_stage.h5
+
+    ████████╗██████╗  ██████╗ ████████╗
+    ╚══██╔══╝██╔══██╗██╔═══██╗╚══██╔══╝
+       ██║   ██████╔╝██║   ██║   ██║
+       ██║   ██╔══██╗██║   ██║   ██║
+       ██║   ██║  ██║╚██████╔╝   ██║
+       ╚═╝   ╚═╝  ╚═╝ ╚═════╝    ╚═╝
+  Trotter-propagated Random Orbital Trajectories
+differentiable auxiliary-field quantum Monte Carlo
+
+******** Runtime ********
+ run_started     = 2026-10-24 14:44:38 PDT (UTC-07:00)
+ hostname        = nid008504
+ system          = Linux 6.4.0-150600.23.135_15.0.44-cray_shasta_c
+ machine         = x86_64
+ processor       = x86_64
+ cpu_count       = 128
+ jax_version     = 0.8.2
+ jaxlib_version  = 0.8.2
+ jax_backend     = gpu
+ jax_devices     = 4 local / 4 global
+ jax_process     = 0 / 1
+ jax_device_kind = 4 x gpu (NVIDIA A100-SXM4-80GB)
+ git_root        = /global/common/software/jcap/zhyichi/trot
+ git_branch      = pt2ccsd-test
+ git_commit      = 9cda939099816a998f9b1a7c1a2306f2eff20551
+ git_status      = clean
+
+[setup] building trial bundle (rhf)...
+[setup] trial bundle ready in 0.83s | kind=rhf
+[setup] preparing runtime Hamiltonian...
+[setup] runtime Hamiltonian ready in 0.01s
+
+******** AFQMC ********
+ nfrozen         = 17
+ nelec           = (68, 68)
+ norb            = 391
+ nchol           = 1824
+ walker_kind     = restricted
+ source_kind     = mf
+ chol_cut        = 1e-05
+ cache           = None
+ mixed_precision = True
+   guide           = True
+   trial           = True
+
+ guide           = rhf
+   overlap_kernel    = trial/rhf.py:overlap_r
+   force_bias_kernel = meas/rhf.py:force_bias_kernel_rw_rh
+   energy_kernel     = meas/rhf_rh.py:energy_kernel_rw_rh
+ trial           = pt2ccsd_bar
+   overlap_kernel    = trial/pt2ccsd.py:overlap_r
+   energy_kernel     = meas/pt2ccsd_bar.py:energy_kernel_rw_rh_bar
+   components        = ('theta', 'electronic_0', 'h_t')
+   energy_fn         = meas/pt2ccsd.py:combine_first_order_energy
+
+ trial_meas_cfg  = Pt2ccsdChunkMeasCfg
+  mixed_real_dtype            = float32
+  mixed_complex_dtype         = complex64
+  mixed_real_dtype_testing    = float32
+  mixed_complex_dtype_testing = complex64
+  nchol_chunk                 = 608
+  nchol_chunk_used            = 608
+
+ chunk_plan      = ChunkPlan
+  nchol_chunk       = 608  (3 steps over 1824 + 0 padded)
+  n_chunks          = 1
+  walkers_in_flight = 75
+  memory_resident   = 9986.8 MB
+  memory_per_walker = 221.96 MB  (221.96 MB + 608 x 0.0 KB)
+  memory_walkers    = 16647.2 MB  (75 walkers in flight)
+  memory_used       = 43143.0 MB
+  memory_budget     = 51734.2 MB
+  note              = cholesky chunk set by the budget; xla: 8 compiles
+
+ guide energy    = 608 cholesky vectors per step (the trial's)
+
+ tau_eql         = 50 (n_eql_blocks = 200, tau reached = 50)
+
+ QmcParams:
+  dt                      = 0.005
+  n_chunks                = 1
+  n_exp_terms             = 6
+  n_prop_steps            = 50
+  n_blocks                = 2000
+  n_walkers               = 300
+  seed                    = 7
+  auto_n_chunks           = True
+  pop_control_damping     = 0.1
+  weight_floor            = 0.001
+  weight_cap              = 100.0
+  shift_ema               = 0.1
+  n_eql_blocks            = 200
+  error_method            = blocking
+  mixed_outlier           = none
+  local_cholesky_sampling = True
+
+
+Equilibration:
+E_Trial is not measured till the sampling phase
+
+        block     tau     Guide_E_blk   Guide_W_blk      Trial_E_blk   Trial_W_blk        nodes      t[s]
+[eql    0/200]    0.00  -1292.7284896264  3.000000e+02  -1296.4221884324  3.000000e+02           0       0.0
+[eql   40/200]   10.00  -1296.4377112491  3.097820e+02               -             -           0      35.5
+[eql   80/200]   20.00  -1296.5071822572  2.952306e+02               -             -           1      69.5
+[eql  120/200]   30.00  -1296.4978234351  2.952384e+02               -             -           1     101.2
+[eql  160/200]   40.00  -1296.5318925835  2.951484e+02               -             -           3     132.9
+[eql  200/200]   50.00  -1296.5017590551  2.952398e+02               -             -           3     164.6
+
+Sampling:
+
+        block     Guide_E_avg  Guide_E_err       Guide_W     Trial_E_avg  Trial_E_err       nodes    dt[s/bl]     t[s]
