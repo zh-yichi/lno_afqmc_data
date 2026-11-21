@@ -1,15 +1,20 @@
 \contentsline {section}{\numberline {S1}Similarity-transformed AFQMC/pt2CCSD}{2}{section.1}%
-\contentsline {section}{\numberline {S2}Parallel-displaced benzene dimer}{3}{section.2}%
-\contentsline {paragraph}{Computational details.}{3}{section*.2}%
-\contentsline {subsection}{\numberline {S2.1}Energies at each LNO threshold}{4}{subsection.2.1}%
-\contentsline {subsection}{\numberline {S2.2}Convergence in the cc-pVTZ basis: dimer, monomer and dimerization energy}{5}{subsection.2.2}%
-\contentsline {section}{\numberline {S3}Spin splitting of [Fe(H$_2$O)$_6$]$^{2+}$}{7}{section.3}%
+\contentsline {section}{\numberline {S2}Size extensivity in LNO-AFQMC}{3}{section.2}%
+\contentsline {section}{\numberline {S3}(H$_2$O)$_{17}$ cluster}{4}{section.3}%
+\contentsline {paragraph}{Computational details.}{4}{section*.2}%
+\contentsline {subsection}{\numberline {S3.1}Energies at each LNO threshold}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {S3.2}Extrapolation against $\Delta _{\text {MP2}}$}{5}{subsection.3.2}%
+\contentsline {section}{\numberline {S4}Spin splitting of [Fe(H$_2$O)$_6$]$^{2+}$}{5}{section.4}%
 \contentsline {paragraph}{Computational details.}{7}{section*.3}%
-\contentsline {subsection}{\numberline {S3.1}Energies at each LNO threshold}{9}{subsection.3.1}%
-\contentsline {subsection}{\numberline {S3.2}Spin gap}{10}{subsection.3.2}%
-\contentsline {section}{\numberline {S4}Spin-state energetics of \textbf {5a} and \textbf {TS}}{12}{section.4}%
-\contentsline {paragraph}{Computational details.}{12}{section*.4}%
-\contentsline {subsection}{\numberline {S4.1}Energies at each LNO threshold}{12}{subsection.4.1}%
-\contentsline {subsection}{\numberline {S4.2}Electronic structure of \textbf {5a} and \textbf {TS} At B3LYP Level}{14}{subsection.4.2}%
-\contentsline {paragraph}{Orbital renderings.}{17}{section*.5}%
-\contentsline {subsection}{\numberline {S4.3}Thermal corrections}{22}{subsection.4.3}%
+\contentsline {subsection}{\numberline {S4.1}Energies at each LNO threshold}{7}{subsection.4.1}%
+\contentsline {subsection}{\numberline {S4.2}Spin gap}{7}{subsection.4.2}%
+\contentsline {section}{\numberline {S5}A subset of the ISOL24 data set}{10}{section.5}%
+\contentsline {paragraph}{Computational details.}{10}{section*.4}%
+\contentsline {subsection}{\numberline {S5.1}Energies of the 22 molecules}{10}{subsection.5.1}%
+\contentsline {subsection}{\numberline {S5.2}Isomerization energies}{10}{subsection.5.2}%
+\contentsline {section}{\numberline {S6}Spin-state energetics of \textbf {5a} and \textbf {TS}}{14}{section.6}%
+\contentsline {paragraph}{Computational details.}{14}{section*.5}%
+\contentsline {subsection}{\numberline {S6.1}Energies at each LNO threshold}{14}{subsection.6.1}%
+\contentsline {subsection}{\numberline {S6.2}Electronic structure of \textbf {5a} and \textbf {TS} At B3LYP Level}{16}{subsection.6.2}%
+\contentsline {paragraph}{Orbital renderings.}{19}{section*.6}%
+\contentsline {subsection}{\numberline {S6.3}Thermal corrections}{24}{subsection.6.3}%

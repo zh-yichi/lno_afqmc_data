@@ -142,7 +142,7 @@ ax.axhline(0.0, color='grey', lw=0.8, alpha=0.6)
 ax.errorbar(thresh, gap['lno'] - ref, gap['err'] * sigma,
             fmt='^--', capsize=5, color='C0', label='LNO-AFQMC/pt2CCSD')
 ax.errorbar(thresh, gap['lno_dmp2'] - ref, gap['err'] * sigma,
-            fmt='o--', capsize=5, color='C1', label='LNO-AFQMC/pt2CCSD+dMP2')
+            fmt='o--', capsize=5, color='C1', label=r'LNO-AFQMC/pt2CCSD+$\Delta_{\mathrm{MP2}}$')
 
 ax.set_xscale('log')
 ax.set_xlim(thresh.max() * 1.35, thresh.min() / 1.35)   # loose -> tight
@@ -190,7 +190,7 @@ for ax, r, title, tag in (
                 fmt='^--', capsize=5, color='C0', label='LNO-AFQMC/pt2CCSD')
     ax.errorbar(r['thresh'], r['afqmc_dmp2'] - ref, r['afqmc_err'] * sigma,
                 fmt='o--', capsize=5, color='C1',
-                label='LNO-AFQMC/pt2CCSD+dMP2')
+                label=r'LNO-AFQMC/pt2CCSD+$\Delta_{\mathrm{MP2}}$')
     ax.set_xscale('log')
     ax.set_xlim(r['thresh'].max() * 1.35, r['thresh'].min() / 1.35)
     ax.set_xticks(r['thresh'])

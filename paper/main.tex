@@ -24,7 +24,7 @@
 \newcommand{\add}{\textcolor{orange}}
 
 \begin{document}
-\title{Exploiting Local Correlation in Auxiliary-Field Quantum Monte Carlo with Perturbative Coupled-Cluster Trial Wavefunctions}
+\title{Local Correlation in Auxiliary-Field Quantum Monte Carlo with Perturbative Coupled-Cluster Trial Wavefunctions}
 \author{Yichi Zhang}
 \email{zhangych98@gmail.com}
 \affiliation{Department of Physics, University of Colorado, Boulder, CO 80302, USA}
@@ -35,7 +35,7 @@
 \affiliation{Marcus Center for Theoretical Chemistry, Pasadena, CA 91125, USA}
 
 \begin{abstract}
-Auxiliary-field quantum Monte Carlo with perturbative coupled-cluster singles-and-doubles trial wavefunctions (AFQMC/pt2CCSD) is a size-extensive method that reaches accuracy beyond CCSD(T), but its cost and stochastic noise grow steeply with system size. In this work, we introduce a local formulation of the method based on local natural orbital (LNO) theory. By exploiting the locality of particle--hole correlation, the AFQMC/pt2CCSD energy is partitioned into fragment contributions, each of which is evaluated in a compact local correlation space (LCS). The resulting LNO-AFQMC/pt2CCSD method scales linearly with system size at a fixed relative statistical error, and the cost of each fragment's local energy evaluation is reduced from $O(N^5)$ to $O(N^4)$ relative to the canonical method. In the benchmark against canonical references for the parallel-displaced benzene dimer and for the spin-state splitting of the hexaaquairon(II) complex Fe(H$_2$O)$_6^{2+}$, LNO-AFQMC/pt2CCSD recovers the reference energies to chemical accuracy at the LCS size much smaller than the entire systems. Finally, we study the quintet--triplet splitting and reaction barrier of the iron disilylhydrazido complex [compound \textbf{5a} and its transition state \textbf{TS} to \textbf{6a} of Bhutto \textit{et al.}, J.~Am.\ Chem.\ Soc.\ \textbf{145}, 4626 (2023)]. LNO-AFQMC/pt2CCSD predicts a spin splitting much closer to the experimental assignment than DLPNO-CCSD(T). The theoretical reaction barrier is also in good agreement with the experiment.
+Auxiliary-field quantum Monte Carlo with perturbative coupled-cluster singles-and-doubles trial wavefunctions (AFQMC/pt2CCSD) is a size-extensive method that reaches accuracy beyond CCSD(T), but its cost and stochastic noise grow steeply with system size. In this work, we introduce a local formulation of the method based on local natural orbital (LNO) theory. By exploiting the locality of particle--hole correlation, the AFQMC/pt2CCSD energy is partitioned into fragment contributions, each of which is evaluated in a compact local correlation space (LCS). The resulting LNO-AFQMC/pt2CCSD method scales linearly with system size at a fixed relative statistical error, and the cost of each fragment's local energy evaluation is reduced from $O(N^5)$ to $O(N^4)$ relative to the canonical method. In the benchmark against canonical references for the total energy of a (H$_2$O)$_{17}$ cluster, for the spin-state splitting of the hexaaquairon(II) complex Fe(H$_2$O)$_6^{2+}$ and for 11 isomerization reactions of the ISOL24 data set, LNO-AFQMC/pt2CCSD recovers the reference energies to chemical accuracy at the LCS size much smaller than the entire systems. Finally, we study the quintet--triplet splitting and reaction barrier of the iron disilylhydrazido complex [compound \textbf{5a} and its transition state \textbf{TS} to \textbf{6a} of Bhutto \textit{et al.}, J.~Am.\ Chem.\ Soc.\ \textbf{145}, 4626 (2023)]. LNO-AFQMC/pt2CCSD predicts a spin splitting much closer to the experimental assignment than DLPNO-CCSD(T). The theoretical reaction barrier is also in good agreement with the experiment.
 \end{abstract}
 
 
@@ -73,7 +73,7 @@ Among these strategies we adopt local natural orbital (LNO) theory~\cite{neese20
 
 In this work, we develop the LNO formulation of AFQMC/pt2CCSD (LNO-AFQMC/pt2CCSD) to obtain a method that scales linearly in the number of fragments. In addition, LNO decouples non-interacting subsystems explicitly therefore eliminates the quadratically growing variance. Furthermore, the fragment energy projection compress the tensor contraction of energy evaluation in LNO-AFQMC/pt2CCSD and reduces the cost of each fragment from $O(N^5)$ (in the canonical method) to $O(N^4)$. We present the theory of the method, including an exact fragment partitioning of the AFQMC/pt2CCSD energy, and provide numerical evidence of its accuracy against canonical results and of its applicability to systems beyond the reach of the canonical method.
 
-The remainder of the article is organized as follows. In Sec.~\ref{sec:theory} we present the theory of LNO-CCSD, LNO-AFQMC/HF, and LNO-AFQMC/pt2CCSD, and discuss the computational cost and the choice of local orbitals. In Sec.~\ref{sec:result} we benchmark LNO-AFQMC/pt2CCSD against canonical results for the parallel-displaced benzene dimer and the spin-state splitting of Fe(H$_2$O)$_6^{2+}$, and apply it to the spin-state energetics of an iron complex beyond the reach of the canonical method. In Sec.~\ref{sec:conclusion} we summarize the advantages and limitations of the method and outline directions for future work. Further details and the data supporting this work are given in the supporting information (SI). Throughout, we assume familiarity with AFQMC itself and do not review its background theory; the derivation of the phaseless constraint and of the local energy with correlated trial wavefunctions can be found in the reviews of Refs.~\citenum{motta2018ab} and \citenum{lee2022twenty}. The detail of the canonical AFQMC/pt2CCSD can be found in Ref.\citenum{zhang2026size}.
+The remainder of the article is organized as follows. In Sec.~\ref{sec:theory} we present the theory of LNO-CCSD, LNO-AFQMC/HF, and LNO-AFQMC/pt2CCSD, and discuss the computational cost and the choice of local orbitals. In Sec.~\ref{sec:result} we benchmark LNO-AFQMC/pt2CCSD against canonical results for a (H$_2$O)$_{17}$ cluster, the spin-state splitting of Fe(H$_2$O)$_6^{2+}$ and a subset of the ISOL24 isomerization reactions, and apply it to the spin-state energetics of an iron complex beyond the reach of the canonical method. In Sec.~\ref{sec:conclusion} we summarize the advantages and limitations of the method and outline directions for future work. Further details and the data supporting this work are given in the supporting information (SI). Throughout, we assume familiarity with AFQMC itself and do not review its background theory; the derivation of the phaseless constraint and of the local energy with correlated trial wavefunctions can be found in the reviews of Refs.~\citenum{motta2018ab} and \citenum{lee2022twenty}. The detail of the canonical AFQMC/pt2CCSD can be found in Ref.\citenum{zhang2026size}.
 
 \section{Theory}
 \label{sec:theory}
@@ -287,10 +287,10 @@ The energy expression of AFQMC/pt2CCSD~\cite{zhang2026size} is most conveniently
 where the zeroth- and first-order terms are
 \begin{equation}
 \begin{split}
-    \bar{E}^{[0]} = & \frac{\sum_{\phi} w_{\phi} \bar{E}^{0,1}_L(\phi)}{\sum_{\phi }w_{\phi}}\\
-    \bar{E}^{[1]} = & \frac{\sum_{\phi} w_{\phi} \bar{E}^{1,1}_L(\phi)}{\sum_{\phi }w_{\phi}} \\
-    & - \frac{\sum_{\phi }w_{\phi} \bar{E}^{1,0}_L(\phi)}{\sum_{\phi }w_{\phi}}\frac{\sum_{\phi }w_{\phi} \bar{E}^{0,1}_L(\phi)}{\sum_{\phi }w_{\phi}}
-\end{split}
+    \bar{E}^{[0]} = & \frac{\sum_{\phi} w'_{\phi} \bar{E}^{0,1}_L(\phi)}{\sum_{\phi }w'_{\phi}}\\
+    \bar{E}^{[1]} = & \frac{\sum_{\phi} w'_{\phi} \bar{E}^{1,1}_L(\phi)}{\sum_{\phi }w'_{\phi}} \\
+    & - \frac{\sum_{\phi }w'_{\phi} \bar{E}^{1,0}_L(\phi)}{\sum_{\phi }w'_{\phi}}\frac{\sum_{\phi }w'_{\phi} \bar{E}^{0,1}_L(\phi)}{\sum_{\phi }w'_{\phi}}
+\end{split} \label{eq:ept2_terms}
 \end{equation}
 with
 \begin{equation}
@@ -304,6 +304,8 @@ Here $T_2$ is the CCSD doubles operator, whose de-excitation part $T_2^\dagger$ 
 \end{split}
 \end{equation}
 are the Hamiltonian and the walker similarity-transformed by the singles operator. By Thouless' theorem $\bar{\phi}$ remains a single Slater determinant, and $\bar{H}$ has the same form as $H$ with one- and two-electron integrals $\bar{h}_{pq}$ and $\bar{v}_{pqrs}$ dressed by the matrix exponential of the singles amplitudes (Sec.~S1 of the SI). The bra in Eq.~\ref{eq:ebar_mn} is therefore the plain HF determinant $\Psi_0$, which is what allows the fragment partitioning of LNO-AFQMC/HF to be carried over.
+
+The averages in Eq.~\ref{eq:ept2_terms} are taken with the modified weights $w'_\phi = w_\phi \braket{\Psi_0|\bar{\phi}}/\braket{\Psi_0|\phi}$. The walkers are importance sampled with the HF determinant $\Psi_0$ as the guiding wavefunction, whereas the local quantities of Eq.~\ref{eq:ebar_mn} are normalized by the overlap $\braket{\Psi_0|\bar{\phi}} = \braket{e^{T_1}\Psi_0|\phi}$ with the $T_1$-rotated determinant, so that the ratio of the two overlaps enters every average.
 
 We first introduce the local fragment partitioning of $\bar{E}^{[0]}$ in
 Eq.~\ref{eq:ept2_bar}. The first term can be partitioned following the same steps as in
@@ -454,11 +456,12 @@ local-fragment-partitioned AFQMC/pt2CCSD correlation energy is
 where
 \begin{equation}
 \begin{split}
-    \bar{E}^{[0],F} = & \frac{\sum_{\phi} w_{\phi} \bar{E}^{0,1}_{L,F}(\phi)}{\sum_{\phi }w_{\phi}}\\
-    \bar{E}^{[1],F} = & \frac{\sum_{\phi} w_{\phi} \bar{E}^{1,1}_{L,F}(\phi)}{\sum_{\phi }w_{\phi}} \\
-    & - \frac{\sum_{\phi}w_{\phi} \bar{E}^{1,0}_{L,F}(\phi)}{\sum_{\phi}w_{\phi}} \frac{\sum_{\phi}w_{\phi} \bar{E}^{0,1}_{L,A_F}(\phi)}{\sum_{\phi }w_{\phi}} \\
+    \bar{E}^{[0],F} = & \frac{\sum_{\phi} w'_{\phi} \bar{E}^{0,1}_{L,F}(\phi)}{\sum_{\phi }w'_{\phi}}\\
+    \bar{E}^{[1],F} = & \frac{\sum_{\phi} w'_{\phi} \bar{E}^{1,1}_{L,F}(\phi)}{\sum_{\phi }w'_{\phi}} \\
+    & - \frac{\sum_{\phi}w'_{\phi} \bar{E}^{1,0}_{L,F}(\phi)}{\sum_{\phi}w'_{\phi}} \frac{\sum_{\phi}w'_{\phi} \bar{E}^{0,1}_{L,A_F}(\phi)}{\sum_{\phi }w'_{\phi}} \\
 \end{split}
 \end{equation}
+Here $w'_\phi$ is the modified weight of Eq.~\ref{eq:ept2_terms}, and
 $\bar{E}^{0,1}_{L,A_F}(\phi)$ is $\bar{E}^{0,1}_{L}(\phi)$ evaluated over the entire local
 active space $A_F$.
 % \begin{equation}
@@ -605,6 +608,8 @@ localization scheme throughout. The correlation-consistent basis sets of
 Dunning~\cite{dunning1989gaussian} are used. The mean-field, MP2, and CCSD calculations were
 performed with \textsc{PySCF}~\cite{sun2020recent}. The LNO-CCSD calculations were performed using Ye's PySCF-Forge~\cite{ye2024periodic}, and the AFQMC calculations with our JAX-based code \textsc{trot}, which implements AFQMC/pt2CCSD as described in Ref.~\citenum{zhang2026size}. For the transition-metal systems, scalar relativistic effects are included through the spin-free exact two-component (X2C) Hamiltonian~\cite{dyall2001interfacing} with the corresponding -DK basis sets~\cite{balabanov2005systematically, deJong2001parallel}. 
 
+All the LNO-AFQMC/pt2CCSD calculations in this work use the HF determinant as the guiding wavefunction of the phaseless approximation. For some systems, transition-metal complexes in particular, a CISD guiding wavefunction gives more accurate AFQMC/pt2CCSD energies~\cite{zhang2026size}. However, the CISD guide is not size extensive: its local energy is not additively separable and the walker weights are not product separable over non-interacting subsystems, so that the sum of the fragment energies is no longer guaranteed to reproduce the canonical energy. This is discussed in detail in Sec.~S2 of the SI. We therefore present only HF-guided LNO-AFQMC/pt2CCSD results.
+
 The analysis of molecule \textbf{5a} in Sec.~\ref{sec:mol5a-main} relies on a few auxiliary calculations, all of which are documented in the SI. Unrestricted Kohn--Sham determinants were computed with the B3LYP functional~\cite{becke1993density, lee1988development, stephens1994ab} in \textsc{PySCF}; harmonic frequencies and thermal corrections were obtained at the same level with \textsc{GPU4PySCF}~\cite{li2025introducing, wu2024enhancing}, after re-optimizing the minima and transition states with \textsc{geomeTRIC}~\cite{wang2016geometry}, and the vibrational entropies use the quasi-rigid-rotor--harmonic-oscillator (quasi-RRHO) treatment of Grimme~\cite{grimme2012supramolecular}. The B3LYP densities were characterized by Mulliken populations~\cite{mulliken1955electronic} in the orthonormal IAO~\cite{knizia2013intrinsic} and meta-L\"owdin~\cite{sun2014exact} bases, natural orbitals~\cite{lowdin1955quantum}, and Wiberg--Mayer bond orders~\cite{wiberg1968application, mayer1983charge}; orbitals were rendered with \textsc{VESTA}~\cite{momma2011vesta}. More detailed numerical data and scripts for all calculations are provided in the supporting information (SI).
 
 Throughout this work, $\xi$ denotes the LNO threshold on the virtual LCS, and the threshold on the occupied LCS is set to $10\xi$ by default. The $\Delta_{\text{MP2}}$ correction to the LNO result is defined as the difference between the canonical and the LNO-truncated MP2 correlation energies evaluated at each threshold
@@ -613,44 +618,33 @@ Throughout this work, $\xi$ denotes the LNO threshold on the virtual LCS, and th
 \end{equation}
 $\Delta_{\text{MP2}}$ measures the correlation energy outside the most strongly correlated region at the MP2 level, adding it to the LNO results has been proven to speed up the energy convergence at no additional cost~\cite{ye2024periodic}.
 
-\subsection{Parallel Displaced Benzene Dimer}
-Fig.~\ref{fig:benzene2pd} shows the LNO-AFQMC/pt2CCSD results for the parallel-displaced (PD) benzene dimer in the cc-pVDZ basis set. The structure is taken from the S22 data set~\cite{jurecka2006benchmark}. All calculations are performed with spin-restricted orbitals, and chemical cores (1s orbitals on C atoms) are frozen in every post-Hartree--Fock step.
+\subsection{(H$_2$O)$_{17}$ Cluster}
+\label{sec:water-main}
 
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=0.48\textwidth]{lno_conv_benzene2pd_dz.png}
-    \caption{Benzene dimer (PD) in the cc-pVDZ basis set: error of the ground-state energy. The $x$ axis is the LNO threshold; the $y$ axis is the difference between the LNO-AFQMC/pt2CCSD and the canonical AFQMC/pt2CCSD energies. The purple region is the reference energy and the red region is the LNO-extrapolated energy. Blue triangles are the LNO-AFQMC/pt2CCSD energies and orange circles are the LNO-AFQMC/pt2CCSD energies including the $\Delta_{\text{MP2}}$ correction. The two horizontal dotted lines indicate chemical accuracy relative to the reference. The top axis gives the size of the largest LCS at each threshold, and the lower panel is a magnification of the same data. Error bars and the widths of the shaded regions are one standard deviation. The corresponding cc-pVTZ figure is Fig.~S2 of the SI.}
-    \label{fig:benzene2pd}
-\end{figure}
-
-In the cc-pVDZ basis, the benzene dimer has 216 orbitals and 60 correlated electrons (12 frozen cores). The uncorrected LNO energy reaches chemical accuracy with respect to the canonical AFQMC/pt2CCSD result at $\xi = 3\times10^{-6}$, where the largest LCS contains 146 orbitals and the residual error is $0.8$~m$E_h$; at $\xi = 10^{-6}$ (162 orbitals) the error is $0.3$~m$E_h$. With the $\Delta_{\text{MP2}}$ correction the energy is within chemical accuracy at every threshold we ran, including $\xi = 10^{-4}$, where the largest LCS is only 65 orbitals --- less than a third of the entire molecule.
-
-The red-shaded area in Fig.~\ref{fig:benzene2pd} is the extrapolated LNO-AFQMC/pt2CCSD energy, obtained from a linear extrapolation of the LNO-AFQMC/pt2CCSD energy against $\Delta_{\text{MP2}}$. This is analogous to the extrapolation against the perturbative correction that is routinely used in selected CI methods~\cite{holmes2016heat, sharma2017semistochastic}. The detail of this extrapolation and the numerical evidence are given in Sec.~S2.1 of the SI: in both the DZ and TZ basis sets the LNO energies approach the references linearly in $\Delta_{\text{MP2}}$, and the extrapolated energy agrees with the canonical result within about one standard deviation.
-
-The dimerization energy, $\Delta E = E(\text{dimer}) - 2 E(\text{monomer})$, of the PD benzene dimer is reported in Tab.~\ref{tab:benzene2pd}. The LNO-AFQMC/pt2CCSD values use $\xi = 10^{-6}$ with the $\Delta_{\text{MP2}}$ correction. For DZ basis, we use the canonical AFQMC/pt2CCSD for the monomer energy, since the system is too small to be benefited by LNO. For TZ basis, we perform LNO-AFQMC/pt2CCSD on the monomer as well (Sec.~S2.2 of the SI).
+The first benchmark is a spherical cluster of 17 water molecules, with the geometry taken from Ref.~\onlinecite{yoo2010high}. With cc-pVDZ basis set the system has 408 atomic orbitals (AOs). RHF is used as the reference. For post-SCF calculations, the oxygen $1s$ cores are frozen, giving 136 correlated electrons in 391 orbitals. Each water molecule is one fragment, and the LNO energies are computed at five thresholds from $\xi = 3\times10^{-5}$ to $3\times10^{-7}$, at which the largest LCS grows from 54 to 251 orbitals, i.e.\ from $14\%$ to $64\%$ of the correlated orbital space.
 
 \begin{table}[h]
     \centering
-    \begin{tabular}{cc}
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{cccc}
         \hline\hline
-        Method            & $\Delta E$ (kcal/mol)  \\
+        $\xi$ & LCS & LNO & LNO+$\Delta_{\text{MP2}}$ \\
         \hline
-        \multicolumn{2}{c}{cc-pVDZ} \\
+        $3\times10^{-5}$ &  54 & $-3.6786(4)$ & $-3.7692(4)$ \\
+        $1\times10^{-5}$ &  86 & $-3.7327(6)$ & $-3.7731(6)$ \\
+        $3\times10^{-6}$ & 142 & $-3.7529(4)$ & $-3.7727(4)$ \\
+        $1\times10^{-6}$ & 209 & $-3.7627(4)$ & $-3.7738(4)$ \\
+        $3\times10^{-7}$ & 251 & $-3.7714(4)$ & $-3.7752(4)$ \\
         \hline
-        LNO-AFQMC/pt2CCSD     & $-2.0(6)$  \\
-        EXT-LNO-AFQMC/pt2CCSD     & $-2.4(5)$  \\
-        REF AFQMC/pt2CCSD     & $-1.9(6)$  \\
-        \hline
-        \multicolumn{2}{c}{cc-pVTZ} \\
-        \hline
-        LNO-AFQMC/pt2CCSD      & $-2.7(5)$  \\
-        EXT-LNO-AFQMC/pt2CCSD      & $-2.5(3)$  \\
-        REF AFQMC/pt2CCSD      & $-2.6(7)$  \\
+        EXT       &     & \multicolumn{2}{c}{$-3.7747(3)$} \\
+        Canonical & 391 & \multicolumn{2}{c}{$-3.7747(7)$} \\
         \hline\hline
     \end{tabular}
-    \caption{Dimerization energy of the PD benzene dimer. Numbers in parentheses are one standard deviation of the stochastic error on the last digit. EXT denotes the energy obtained by linear extrapolation against $\Delta_{\text{MP2}}$ (Sec.~S2.1 of the SI); the LNO rows use $\xi = 10^{-6}$ with the $\Delta_{\text{MP2}}$ correction.}
-    \label{tab:benzene2pd}
+    \caption{(H$_2$O)$_{17}$ cluster in the cc-pVDZ basis set: LNO-AFQMC/pt2CCSD correlation energy (in $E_h$) at each LNO threshold $\xi$, without (LNO) and with (LNO+$\Delta_{\text{MP2}}$) the $\Delta_{\text{MP2}}$ correction. LCS is the number of orbitals in the largest local correlation space. EXT is the linear extrapolation against $\Delta_{\text{MP2}}$ over the five thresholds. Numbers in parentheses are one standard deviation of the stochastic error on the last digit.}
+    \label{tab:water}
 \end{table}
+
+Tab.~\ref{tab:water} lists the LNO-AFQMC/pt2CCSD correlation energies together with the canonical result. The uncorrected energy converges slowly: its error is $96.2$~m$E_h$ at $\xi = 3\times10^{-5}$ and still $3.4$~m$E_h$ at $\xi = 3\times10^{-7}$. The $\Delta_{\text{MP2}}$ correction removes most of this error at every threshold. The corrected energy deviates from the reference by $5.5$~m$E_h$ at the loosest threshold, by $1.7$ and $2.0$~m$E_h$ at $\xi = 10^{-5}$ and $3\times10^{-6}$, and by $0.9$ and $-0.4$~m$E_h$ at the two tightest thresholds, which is within chemical accuracy and comparable to the total stochastic errors of the LNO and canonical energies. In addition to the $\Delta_{\text{MP2}}$ correction at each threshold, we obtain an extrapolated energy (EXT) from a weighted linear fit of the LNO-AFQMC/pt2CCSD energy against $\Delta_{\text{MP2}}$ over the five thresholds, evaluated at $\Delta_{\text{MP2}} = 0$. This is analogous to the extrapolation against the perturbative correction used in selected CI methods~\cite{holmes2016heat, sharma2017semistochastic}. The details of the fit are given in Sec.~S3.2 of the SI, where the linear dependence of the LNO energy on $\Delta_{\text{MP2}}$ is shown for this cluster. The extrapolated energy agrees with the canonical well within the stochastic error. At $\xi = 10^{-6}$ the 17 fragment calculations take $1.4$~h in total on the four A100 GPUs while the canonical calculation takes $6.8$~h depite a larger stochastic noise.
 
 \subsection{Spin Splitting of Fe(H$_2$O)$_6^{2+}$}
 \label{sec:fehydro-main}
@@ -664,62 +658,67 @@ Fig.~\ref{fig:fehydro} shows the error of the LNO-AFQMC/pt2CCSD's spin-splitting
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.48\textwidth]{lno_gap_fehydro_tdz.png}
-    \caption{Fe(H$_2$O)$_6^{2+}$: error of the singlet--quintet splitting $\Delta E_{S-Q} = E(S=0) - E(S=2)$ as a function of the LNO threshold. The $y$ axis is the difference between the LNO-AFQMC/pt2CCSD splitting and the canonical AFQMC/pt2CCSD splitting, whose own stochastic error is the purple band. Blue triangles are the LNO-AFQMC/pt2CCSD splittings and orange circles include the $\Delta_{\text{MP2}}$ correction; the red band is obtained by extrapolating each spin state against $\Delta_{\text{MP2}}$ (Fig.~S5 of the SI). The two dotted lines indicate chemical accuracy. The top axis gives the size of the largest LCS for the quintet and the singlet, out of 235 correlated orbitals. Error bars and band widths are one standard deviation. The two spin states are shown eparately in Fig.~S6 of the SI.}
+    \caption{Fe(H$_2$O)$_6^{2+}$: error of the singlet--quintet splitting $\Delta E_{S-Q} = E(S=0) - E(S=2)$ as a function of the LNO threshold. The $y$ axis is the difference between the LNO-AFQMC/pt2CCSD splitting and the canonical AFQMC/pt2CCSD splitting, whose own stochastic error is the purple band. Blue triangles are the LNO-AFQMC/pt2CCSD splittings and orange circles include the $\Delta_{\text{MP2}}$ correction; the red band is obtained by extrapolating each spin state against $\Delta_{\text{MP2}}$ (Fig.~S2 of the SI). The two dotted lines indicate chemical accuracy. The top axis gives the size of the largest LCS for the quintet and the singlet, out of 235 correlated orbitals. Error bars and band widths are one standard deviation. The two spin states are shown eparately in Fig.~S3 of the SI.}
     \label{fig:fehydro}
 \end{figure}
 
-% ---- ISOL24 subsection commented out ----
-% \subsection{A Subset of the ISOL24 Data Set}
-%
-% The ISOL24 set of isomerization reactions of large organic
-% molecules~\cite{huenerbein2010effects} probes the balance between local and medium-range
-% correlation, and is therefore a natural test of an LNO-based method: the two isomers differ
-% locally, but the fragment decomposition of the two structures is not identical.
-% Tab.~\ref{tab:lno-afqmc-isomerization} compares canonical AFQMC/pt2CCSD with its LNO
-% counterpart for reactions 03, 09 and 13.
-%
-% % TODO(revision): expand the discussion once the remaining ISOL24 reactions are available.
-%
-% \begin{table*}[t]
-% \centering
-% \caption{Isomerization energies $\Delta E = E(\mathrm{product}) - E(\mathrm{educt})$ in kcal\,mol$^{-1}$
-% for reactions 03, 09 and 13 of the ISOL24 set~\cite{huenerbein2010effects} (cc-pVDZ, frozen core).
-% Canonical AFQMC/pt2CCSD is compared with LNO-AFQMC/pt2CCSD and with the MP2-corrected
-% LNO result, $\Delta E(\mathrm{LNO}{+}\Delta_{\mathrm{MP2}}) = \Delta E(\mathrm{LNO\text{-}AFQMC})
-% + \Delta[E(\mathrm{MP2}) - E(\mathrm{LNO\text{-}MP2})]$.
-% Values are quoted to the precision of the stochastic noise; the digits in
-% parentheses are the one-standard-deviation error on the last two digits,
-% propagated from the two total energies and rounded up.
-% The last two columns give the deviation from canonical AFQMC/pt2CCSD.}
-% \label{tab:lno-afqmc-isomerization}
-% \begin{tabular}{llcccrr}
-% \toprule
-%  & & \multicolumn{3}{c}{$\Delta E$ (kcal\,mol$^{-1}$)} & \multicolumn{2}{c}{deviation} \\
-% \cmidrule(lr){3-5}\cmidrule(lr){6-7}
-% Reaction & Formula & AFQMC & LNO-AFQMC & LNO-AFQMC+$\Delta_\text{MP2}$ & LNO & LNO+$\Delta_\text{MP2}$ \\
-% \midrule
-% 03 & C$_6$H$_{12}$O$_6$    & $3.5(6)$  & $3.7(4)$  & $3.8(4)$  & $0.2$  & $0.3$  \\
-% 09 & C$_{12}$H$_{20}$      & $23.5(5)$ & $22.9(3)$ & $22.9(3)$ & $-0.6$ & $-0.6$ \\
-% 13 & C$_{12}$H$_{12}$N$_2$ & $29.3(7)$ & $28.1(4)$ & $28.2(4)$ & $-1.2$ & $-1.1$ \\
-% \bottomrule
-% \end{tabular}
-% \end{table*}
+\subsection{A Subset of the ISOL24 Data Set}
+\label{sec:isol24-main}
+
+The ISOL24 set collects isomerization reactions of large organic molecules~\cite{huenerbein2010effects}. We take the 11 smallest reactions of the set (reactions 2, 3, 5, 9, 10, 13, 14, 15, 20, 23 and 24) for which the canonical AFQMC/pt2CCSD energies of both isomers are affordable. These 22 molecules have 12 to 19 heavy atoms, 92 to 154 electrons, and 228 to 435 AOs, in the cc-pVDZ basis set we used. The molecules of reactions 23 and 24 are singly charged cations, and all the others are neutral. The structures are those of Ref.~\citenum{huenerbein2010effects}. For each molecule we use the HF state with the lowest energy possible, and chemical cores are frozen in every post-HF step. The LNO calculations use $\xi = 10^{-5}$, $3\times10^{-6}$ and $10^{-6}$.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.48\textwidth]{lno_rmsd_isol24.png}
+    \caption{Subset of the ISOL24 data set in the cc-pVDZ basis set: root-mean-square deviation (RMSD) of LNO-AFQMC/pt2CCSD from the canonical AFQMC/pt2CCSD for (a) the total energies of the 22 molecules and (b) the 11 isomerization energies. The $x$ axis is the LNO threshold. Blue bars are the LNO-AFQMC/pt2CCSD results, orange bars include the $\Delta_{\text{MP2}}$ correction, and the red bar is the extrapolation against $\Delta_{\text{MP2}}$ over the three thresholds. The dotted line indicates chemical accuracy. The number in parentheses above each bar is the root-mean-square stochastic error of the compared quantities, in the unit of the panel (see also Tab.~\ref{tab:isol24}).}
+    \label{fig:isol24}
+\end{figure}
+
+\begin{table}[h]
+    \centering
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{cccc}
+        \hline\hline
+        $\xi$ & LNO & LNO+$\Delta_{\text{MP2}}$ & $\sigma$ \\
+        \hline
+        \multicolumn{4}{c}{Total energies, 22 molecules (m$E_h$)} \\
+        \hline
+        $1\times10^{-5}$ & 14.27 & 1.67 & 0.99 \\
+        $3\times10^{-6}$ & 4.70  & 1.07 & 1.01 \\
+        $1\times10^{-6}$ & 1.98  & 1.06 & 1.03 \\
+        EXT              & 0.95  & --   & 0.99 \\
+        \hline
+        \multicolumn{4}{c}{Isomerization energies, 11 reactions (kcal/mol)} \\
+        \hline
+        $1\times10^{-5}$ & 1.31 & 1.03 & 0.88 \\
+        $3\times10^{-6}$ & 0.82 & 0.73 & 0.90 \\
+        $1\times10^{-6}$ & 0.83 & 0.84 & 0.91 \\
+        EXT              & 0.69 & --   & 0.88 \\
+        \hline\hline
+    \end{tabular}
+    \caption{Root-mean-square deviation of LNO-AFQMC/pt2CCSD from the canonical AFQMC/pt2CCSD over the subset of the ISOL24 data set (cc-pVDZ), without (LNO) and with (LNO+$\Delta_{\text{MP2}}$) the $\Delta_{\text{MP2}}$ correction. EXT is the linear extrapolation against $\Delta_{\text{MP2}}$ over the three thresholds. $\sigma$ is one standard deviation of the stochastic errors of the compared quantities.}
+    \label{tab:isol24}
+\end{table}
+
+The root-mean-square deviations (RMSD) from the canonical results are shown in Fig.~\ref{fig:isol24} and listed in Tab.~\ref{tab:isol24}. For the total energies, the truncation error of the uncorrected LNO energy is systematic and decreases from $14.3$ to $2.0$~m$E_h$ between $\xi = 10^{-5}$ and $10^{-6}$. The $\Delta_{\text{MP2}}$ correction removes most of it at every threshold: the RMSD is $1.7$~m$E_h$ at $\xi = 10^{-5}$ and $1.1$~m$E_h$ at the two tighter thresholds, below chemical accuracy and at the level of the stochastic error of the comparison ($1.0$~m$E_h$). The extrapolated energies deviate by $0.95$~m$E_h$.
+
+For the isomerization energies, most of the truncation error cancels between the educt and the product. Without any correction the RMSD is $1.3$~kcal/mol at $\xi = 10^{-5}$ and $0.8$~kcal/mol at the two tighter thresholds; with the $\Delta_{\text{MP2}}$ correction it is $1.0$, $0.7$ and $0.8$~kcal/mol, and $0.7$~kcal/mol after the extrapolation. From $\xi = 3\times10^{-6}$ onward all of these values are below chemical accuracy and below the stochastic error of the comparison ($0.9$~kcal/mol), so the remaining deviations cannot be distinguished from statistical noise.
 
 \subsection{Molecule 5a of Bhutto and Co-workers' Experiment}
 \label{sec:mol5a-main}
 
 As the final application, we turn to a system for which no canonical reference is available and for which the experimental assignment is at odds with DLPNO-CCSD(T). Bhutto \textit{et al.}~\cite{bhutto2023mechanism} isolated the formally iron(IV) disilylhydrazido complex LFe(Ph)[NN(SiMe$_3$)$_2$] (L = a bulky $\beta$-diketiminate), their compound \textbf{5a}, as the intermediate that precedes N--C bond formation in the functionalization of N$_2$: the phenyl group migrates from iron to the hydrazido nitrogen through a transition state \textbf{TS}. From the crystallographic bond metrics and the M\"ossbauer parameters compared with B3LYP values, they assigned a triplet ($S=1$) ground state,~\cite{bhutto2023mechanism} although B3LYP itself places the quintet 2~kcal/mol below the triplet and DLPNO-CCSD(T),~\cite{riplinger2013efficient} 16~kcal/mol below. With 112 atoms, 272 correlated electrons and 1088 orbitals (cc-pwCVTZ-DK on Fe, cc-pVDZ-DK elsewhere), the molecule is too expensive for canonical AFQMC/pt2CCSD calculation.
 
-The $S=1$ and $S=2$ geometries of \textbf{5a} and \textbf{TS} are taken from Ref.~\citenum{bhutto2023mechanism}. X2C Hamiltonian~\cite{dyall2001interfacing} is used in our calculation to include the scalar relativistic effect. All post-mean-field calculations are based on symmetry-broken UHF solutions with the chemical core electrons frozen. For each of the four states the LNO-AFQMC/pt2CCSD energy is computed at five thresholds down to $\xi=6\times10^{-6}$ and extrapolated against $\Delta_{\text{MP2}}$, the procedure validated above for the benzene dimer and Fe(H$_2$O)$_6^{2+}$ (Secs.~S2 and S3 of the SI). Fig.~\ref{fig:mol5a} shows the extrapolation of the LNO-AFQMC/pt2CCSD energies of all four states follow straight lines over almost $0.3$~$E_h$ of correlation energy. The energies at each threshold and the fits are given in Sec.~S4 of the SI.
+The $S=1$ and $S=2$ geometries of \textbf{5a} and \textbf{TS} are taken from Ref.~\citenum{bhutto2023mechanism}. X2C Hamiltonian~\cite{dyall2001interfacing} is used in our calculation to include the scalar relativistic effect. All post-mean-field calculations are based on symmetry-broken UHF solutions with the chemical core electrons frozen. For each of the four states the LNO-AFQMC/pt2CCSD energy is computed at five thresholds down to $\xi=6\times10^{-6}$ and extrapolated against $\Delta_{\text{MP2}}$, the procedure validated above for the (H$_2$O)$_{17}$ cluster, Fe(H$_2$O)$_6^{2+}$ and the ISOL24 subset (see also Secs.~S3--S5 of the SI). Fig.~\ref{fig:mol5a} shows the extrapolation of the LNO-AFQMC/pt2CCSD energies of all four states follow straight lines over almost $0.3$~$E_h$ of correlation energy. The energies at each threshold and the fits are given in Sec.~S6 of the SI.
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.98\textwidth]{lno_ext_mol5a_molts_total.png}
-    \caption{Extrapolation of the LNO-AFQMC/pt2CCSD energy of the triplet (green triangles) and the quintet (purple stars) state of (a) molecule \textbf{5a} of Bhutto and co-workers~\cite{bhutto2023mechanism} and (b) the transition state \textbf{TS} of the migration of its phenyl group to the hydrazido nitrogen, against the $\Delta_{\text{MP2}}$ correction. Each point is labelled with its LNO threshold. The lines are weighted linear fits and the crosses are their intercepts at $\Delta_{\text{MP2}} = 0$, i.e.\ the extrapolated energies. All energies are given relative to the extrapolated triplet energy. The inset magnifies the region around $\Delta_{\text{MP2}} = 0$, where the shaded bands are the uncertainties of the two intercepts; error bars and bands are one standard deviation. The LNO energy as a function of the LNO threshold is shown in Fig.~S7 of the SI, and in Tabs.~S8 and S9.}
+    \caption{Extrapolation of the LNO-AFQMC/pt2CCSD energy of the triplet (green triangles) and the quintet (purple stars) state of (a) molecule \textbf{5a} of Bhutto and co-workers~\cite{bhutto2023mechanism} and (b) the transition state \textbf{TS} of the migration of its phenyl group to the hydrazido nitrogen, against the $\Delta_{\text{MP2}}$ correction. Each point is labelled with its LNO threshold. The lines are weighted linear fits and the crosses are their intercepts at $\Delta_{\text{MP2}} = 0$, i.e.\ the extrapolated energies. All energies are given relative to the extrapolated triplet energy. The inset magnifies the region around $\Delta_{\text{MP2}} = 0$, where the shaded bands are the uncertainties of the two intercepts; error bars and bands are one standard deviation. The LNO energy as a function of the LNO threshold is shown in Fig.~S5 of the SI, and in Tabs.~S9 and S10.}
     \label{fig:mol5a}
 \end{figure*}
 
-Tab.~\ref{tab:mol5a} collects the extrapolated electronic energy differences $\Delta E$ and the free energy differences $\Delta G$ at 298~K and 1 atm, the latter including zero-point, thermal and quasi-RRHO entropic corrections obtained at the DFT/B3LYP level (Sec.~S4.3 of the SI). For \textbf{5a}, LNO-AFQMC/pt2CCSD predicts a near-degeneracy of the two spin states within 1~kcal/mol: $\Delta E = E(^5\mathbf{5a}) - E(^3\mathbf{5a}) = +0.4(8)$~kcal/mol, and with thermal corrections, $\Delta G = -0.5(8)$~kcal/mol. Resolving the ordering at the $2\sigma$ level would require about an order of magnitude more sampling. Compared to the 16~kcal/mol energy gap by DLPNO-CCSD(T), our result is in much better agreement with the experimental assignment. For the transition state, both LNO-AFQMC/pt2CCSD, $\Delta G = -9.3(6)$~kcal/mol, and DLPNO-CCSD(T), $\Delta G = -14$~kcal/mol, assign lower energies to the quintet state. LNO-AFQMC/pt2CCSD predicts a barrier of $23.3(7)$~kcal/mol along the quintet surface, and a barrier of $31.9(7)$~kcal/mol along the triplet surface.
+Tab.~\ref{tab:mol5a} collects the extrapolated electronic energy differences $\Delta E$ and the free energy differences $\Delta G$ at 298~K and 1 atm, the latter including zero-point, thermal and quasi-RRHO entropic corrections obtained at the DFT/B3LYP level (Sec.~S6.3 of the SI). For \textbf{5a}, LNO-AFQMC/pt2CCSD predicts a near-degeneracy of the two spin states within 1~kcal/mol: $\Delta E = E(^5\mathbf{5a}) - E(^3\mathbf{5a}) = +0.4(8)$~kcal/mol, and with thermal corrections, $\Delta G = -0.5(8)$~kcal/mol. Resolving the ordering at the $2\sigma$ level would require about an order of magnitude more sampling. Compared to the 16~kcal/mol energy gap by DLPNO-CCSD(T), our result is in much better agreement with the experimental assignment. For the transition state, both LNO-AFQMC/pt2CCSD, $\Delta G = -9.3(6)$~kcal/mol, and DLPNO-CCSD(T), $\Delta G = -14$~kcal/mol, assign lower energies to the quintet state. LNO-AFQMC/pt2CCSD predicts a barrier of $23.3(7)$~kcal/mol along the quintet surface, and a barrier of $31.9(7)$~kcal/mol along the triplet surface.
 
 \begin{table}[h]
     \centering
@@ -736,22 +735,22 @@ $^5\mathbf{TS} - {}^5\mathbf{5a}$            & $23.3(7)$  & $23.5(7)$ & \\
 $^5\mathbf{TS} - {}^3\mathbf{5a}$            & $23.7(7)$  & $23.0(7)$ & \\
 \hline\hline
     \end{tabular}
-    \caption{Extrapolated LNO-AFQMC/pt2CCSD energetics of the phenyl migration in molecule \textbf{5a}: $\Delta E$ - electronic energy differences; $\Delta G$ - free energy differences (see Sec.~S4.3 of the SI). Numbers in parentheses are one standard deviation of the stochastic error. A positive spin splitting of \textbf{5a} corresponds to a triplet ground state. $^{a}$DLPNO-CCSD(T)/def2-TZVPP. $^{b}$Triplet ground state indicated by comparing the experimental crystallographic and M\"ossbauer data with DFT/B3LYP results. $^{c}$Measured activation free energy $\Delta G^\ddagger$.}
+    \caption{Extrapolated LNO-AFQMC/pt2CCSD energetics of the phenyl migration in molecule \textbf{5a}: $\Delta E$ - electronic energy differences; $\Delta G$ - free energy differences (see Sec.~S6.3 of the SI). Numbers in parentheses are one standard deviation of the stochastic error. A positive spin splitting of \textbf{5a} corresponds to a triplet ground state. $^{a}$DLPNO-CCSD(T)/def2-TZVPP. $^{b}$Triplet ground state indicated by comparing the experimental crystallographic and M\"ossbauer data with DFT/B3LYP results. $^{c}$Measured activation free energy $\Delta G^\ddagger$.}
     \label{tab:mol5a}
 \end{table}
 
 The LNO-AFQMC/pt2CCSD results suggest near-degenerate triplet and quintet states for \textbf{5a} and a quintet transition state. Two spin states of an iron complex that lie within a few kcal/mol of each other form a thermal spin equilibrium. For iron(II) and iron(III) complexes in solution, the interconversion of the low- and high-spin states has been measured by ultrasonic and laser-flash relaxation to take tens of nanoseconds to microseconds at room temperature,~\cite{beattie1978intersystem, mcgarvey1982photochemically, beattie1988dynamics, hauser1991intersystem, gutlich1994thermal} because the spin--orbit coupling of iron is sizeable and the two minima differ little in geometry. The rate of such a spin flip is set by the minimum-energy crossing point (MECP) of the two surfaces and by the spin--orbit matrix element there,~\cite{harvey1998singlet, harvey2003understanding, harvey2014spin} and for two minima as close in energy and geometry as $^3\mathbf{5a}$ and $^5\mathbf{5a}$ (the Fe--C distances differ by 0.06~\AA) the MECP lies only a few kcal/mol above them. A spin flip of \textbf{5a} is therefore orders of magnitude faster than a reaction with a 23~kcal/mol barrier (hours at room temperature), so the two spin states of \textbf{5a} remain equilibrated while the phenyl migrates, and the Curtin--Hammett principle applies:~\cite{seeman1983effect} the measured barrier is that of the lowest transition state, $^5\mathbf{TS}$, relative to the equilibrated reactant. Reactions of 3d-metal complexes whose rate is controlled by a change of spin state between the reactant and the transition state are well documented, experimentally and computationally.~\cite{poli1996open, harvey2003understanding, poli2003spin, carreon2004spin, swart2016spinning} The closest precedents to the present case are the $\beta$-hydride elimination of high-spin $\beta$-diketiminate iron(II) and cobalt(II) alkyl complexes, which crosses to a transition state of lower spin,~\cite{bellows2013spin, holland2015distinctive} the CO binding of a high-spin cobalt(I) complex, which is retarded by the required spin change,~\cite{detrich1995can} and the C--H activation by non-heme iron(IV)-oxo complexes, in which a triplet ground state reacts through a lower-lying quintet transition state.~\cite{hirao2006two, shaik2011exchange}
 
-To confirm our proposal of the reaction mechanism, the DFT/B3LYP densities, natural orbitals, and bonds are analyzed. $^5\mathbf{5a}$ shows a weaker Fe--C$_{ipso}$ bond than $^3\mathbf{5a}$: it is longer (2.028 against 1.971~\AA); the Wiberg--Mayer bond order is smaller (0.47 against 0.60), and its $\sigma^*$ orbital is more populated (0.90 against 0.57 electrons). These evidences all suggest that the Fe--C$_{ipso}$ bond is easier to break in the quintet state, therefore matches the lowered barrier compared to the triplet surface. More detailed DFT/B3LYP analysis is provided in Sec.~S4.2 of the SI.
+To confirm our proposal of the reaction mechanism, the DFT/B3LYP densities, natural orbitals, and bonds are analyzed. $^5\mathbf{5a}$ shows a weaker Fe--C$_{ipso}$ bond than $^3\mathbf{5a}$: it is longer (2.028 against 1.971~\AA); the Wiberg--Mayer bond order is smaller (0.47 against 0.60), and its $\sigma^*$ orbital is more populated (0.90 against 0.57 electrons). These evidences all suggest that the Fe--C$_{ipso}$ bond is easier to break in the quintet state, therefore matches the lowered barrier compared to the triplet surface. More detailed DFT/B3LYP analysis is provided in Sec.~S6.2 of the SI.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
 We have presented LNO-AFQMC/pt2CCSD, a local formulation of size-extensive AFQMC with perturbative CCSD trial wavefunctions. The method rests on two ingredients: a fragment projector built from intrinsic atomic orbitals, which partitions the AFQMC/pt2CCSD energy exactly into a sum of atomic fragment energies, and the local natural orbitals of each fragment, which compress the space in which that fragment energy is evaluated. A similarity transformation of the energy expression by the CCSD singles operator is used to derive this partitioning of the AFQMC/pt2CCSD energy. Compared to the canonical formulation, the term responsible for the quadratic growth of the variance vanishes in the LNO formulation, and the fragment projector compresses one occupied index of the rate-limiting tensor contraction onto the local orbitals of the fragment. As a result, the overall cost of the method grows linearly with the number of fragments at fixed statistical error per fragment, and the dominant cost of sampling the local energy within each fragment drops from $O(N^5)$ to $O(N^4)$.
 
-The benchmarks show that LNO-AFQMC/pt2CCSD reaches chemical accuracy with respect to the canonical reference with an LCS much smaller than the entire system. For the parallel-displaced benzene dimer, the $\Delta_{\text{MP2}}$-corrected LNO energy is chemically accurate at every threshold we ran, down to an LCS of less than a third of the orbitals of the molecule, and the linear extrapolation against $\Delta_{\text{MP2}}$ recovers the canonical energy to within one standard deviation in both basis sets. For the singlet--quintet splitting of Fe(H$_2$O)$_6^{2+}$, the $\Delta_{\text{MP2}}$-corrected energy of each spin state reaches chemical accuracy at $\xi = 10^{-5}$, where the largest LCS contains about $60\%$ of the orbital space. For the splitting itself, the $\Delta_{\text{MP2}}$ correction improves the convergence less dramatically than for the absolute energies, but the splitting is likewise converged at $\xi = 10^{-5}$, and the energy extrapolated against $\Delta_{\text{MP2}}$ agrees well with the reference.
+The benchmarks show that LNO-AFQMC/pt2CCSD reaches chemical accuracy with respect to the canonical reference with an LCS much smaller than the entire system. For the (H$_2$O)$_{17}$ cluster, the $\Delta_{\text{MP2}}$-corrected total energy is within chemical accuracy of the canonical one from $\xi = 10^{-6}$ onward, where the largest LCS contains about half of the orbital space, and the extrapolated energy agrees with it within the stochastic error. For the singlet--quintet splitting of Fe(H$_2$O)$_6^{2+}$, the $\Delta_{\text{MP2}}$-corrected energy of each spin state reaches chemical accuracy at $\xi = 10^{-5}$, where the largest LCS contains about $60\%$ of the orbital space. For the splitting itself, the $\Delta_{\text{MP2}}$ correction improves the convergence less dramatically than for the absolute energies, but the splitting is likewise converged at $\xi = 10^{-5}$, and the energy extrapolated against $\Delta_{\text{MP2}}$ agrees well with the reference. For the 22 molecules of the ISOL24 subset, the root-mean-square deviation of the $\Delta_{\text{MP2}}$-corrected LNO total energies from the canonical ones is $1.1$~m$E_h$ from $\xi = 3\times10^{-6}$ onward, and that of the 11 isomerization energies is $0.7$ to $0.8$~kcal/mol; both are at the level of the stochastic error of the comparison, as are the values obtained from the linear extrapolation against $\Delta_{\text{MP2}}$ ($0.95$~m$E_h$ and $0.69$~kcal/mol).
 
-For molecule \textbf{5a} of Holland and co-workers, which lies far beyond the reach of a canonical AFQMC/pt2CCSD calculation, the same extrapolation places the triplet and quintet states within 1 kcal/mol of each other, whereas DLPNO-CCSD(T) favors the quintet by 16 kcal/mol; the difference is a property of the coupled-cluster description rather than of the local approximation (Sec.~S4 of the SI), and it is resolved by AFQMC with the pt2CCSD trial. The same calculations place the quintet transition state of the phenyl migration 8 kcal/mol below the triplet one, which suggests a two-state mechanism, a triplet resting state and a quintet transition state, with an effective free-energy barrier of 23 kcal/mol that agrees with experiment.
+For molecule \textbf{5a} of Holland and co-workers, which lies far beyond the reach of a canonical AFQMC/pt2CCSD calculation, the same extrapolation places the triplet and quintet states within 1 kcal/mol of each other, whereas DLPNO-CCSD(T) favors the quintet by 16 kcal/mol; the difference is a property of the coupled-cluster description rather than of the local approximation (Sec.~S6 of the SI), and it is resolved by AFQMC with the pt2CCSD trial. The same calculations place the quintet transition state of the phenyl migration 8 kcal/mol below the triplet one, which suggests a two-state mechanism, a triplet resting state and a quintet transition state, with an effective free-energy barrier of 23 kcal/mol that agrees with experiment.
 
 In the work that introduced AFQMC/pt2CCSD~\cite{zhang2026size}, the method was shown to be both size-extensive and robust against infrared divergence. These properties make it attractive for systems with low-lying excitations, such as metals and large conjugated systems, and in particular for the noncovalent interactions of $\pi$-stacked complexes in the S22~\cite{jurecka2006benchmark} and L7~\cite{sedlak2013accuracy} data sets, for which wavefunction methods currently disagree at the level of several kcal/mol~\cite{schafer2025understanding}. Such systems are, however, typically far too large for canonical AFQMC/pt2CCSD. With its linear scaling, LNO-AFQMC/pt2CCSD is well suited to address these questions.
 

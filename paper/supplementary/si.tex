@@ -60,8 +60,8 @@ The energy of canonical AFQMC/pt2CCSD is
 where the zeroth- and first-order terms are
 \begin{equation}
 \begin{split}
-    \tilde{E}^{[0]} = & \frac{\sum_{\phi} w_{\phi} \tilde{E}^{0,1}_L(\phi)}{\sum_{\phi }w_{\phi}}\\
-    \tilde{E}^{[1]} = & \frac{\sum_{\phi} w_{\phi} \tilde{E}^{1,1}_L(\phi)}{\sum_{\phi }w_{\phi}} - \frac{\sum_{\phi }w_{\phi} \tilde{E}^{1,0}_L(\phi)}{\sum_{\phi }w_{\phi}}\frac{\sum_{\phi }w_{\phi} \tilde{E}^{0,1}_L(\phi)}{\sum_{\phi }w_{\phi}}
+    \tilde{E}^{[0]} = & \frac{\sum_{\phi} w'_{\phi} \tilde{E}^{0,1}_L(\phi)}{\sum_{\phi }w'_{\phi}}\\
+    \tilde{E}^{[1]} = & \frac{\sum_{\phi} w'_{\phi} \tilde{E}^{1,1}_L(\phi)}{\sum_{\phi }w'_{\phi}} - \frac{\sum_{\phi }w'_{\phi} \tilde{E}^{1,0}_L(\phi)}{\sum_{\phi }w'_{\phi}}\frac{\sum_{\phi }w'_{\phi} \tilde{E}^{0,1}_L(\phi)}{\sum_{\phi }w'_{\phi}}
 \end{split}
 \end{equation}
 and $\tilde{E}^{m,n}_L(\phi)$ is defined as
@@ -72,7 +72,7 @@ and $\tilde{E}^{m,n}_L(\phi)$ is defined as
 \end{split}
 \end{equation}
 Here, $\tilde{\Psi}_0 = e^{T_1}\Psi_0$ is the single determinant obtained
-by absorbing the CCSD singles operator into the HF reference, and $T_2^{\dagger}$ appears because the doubles part of the trial contributes to the bra as a de-excitation operator. However, because the bra $\tilde{\Psi}_0$ mixes the occupied and virtual orbitals, the expression in Eq.~\ref{eq:si-ept2-tilde} is not ideal for applying LNO theory. We therefore introduce a modified but exactly equivalent energy
+by absorbing the CCSD singles operator into the HF reference, and $T_2^{\dagger}$ appears because the doubles part of the trial contributes to the bra as a de-excitation operator. The averages are taken with the modified weights $w'_\phi = w_\phi \braket{\tilde{\Psi}_0|\phi}/\braket{\Psi_0|\phi}$, because the walkers are importance sampled with the HF determinant $\Psi_0$ as the guiding wavefunction whereas the local quantities of Eq.~\ref{eq:si-emn-tilde} are normalized by the overlap with $\tilde{\Psi}_0$. However, because the bra $\tilde{\Psi}_0$ mixes the occupied and virtual orbitals, the expression in Eq.~\ref{eq:si-ept2-tilde} is not ideal for applying LNO theory. We therefore introduce a modified but exactly equivalent energy
 expression for AFQMC/pt2CCSD that simplifies its LNO partitioning by applying $e^{T^\dagger_1}$ to the right, so that the bra remains the HF determinant.
 
 Writing $\bra{\tilde{\Psi}_0} = \bra{\Psi_0}e^{T^\dagger_1}$ and inserting the identity
@@ -145,13 +145,42 @@ first-order terms gives the energy in the form quoted in the main text,
 \end{equation}
 from which the local fragment partitioning of LNO-AFQMC/pt2CCSD proceeds.
 
-\section{Parallel-displaced benzene dimer}
-\label{sec:bz}
+\section{Size extensivity in LNO-AFQMC}
+\label{sec:lnosize}
+Size extensivity is an important property of a many-body method. Without it, the energy of a system is not equal to the sum of the energies of its non-interacting subsystems. This is an obstacle to exploiting locality in the framework of LNO. Suppose that a system can be partitioned into two non-interacting parts $A$ and $B$. LNO obtains the energies of the subsystems, $E(A)$ and $E(B)$, by replacing the canonical calculation with two independent fragment calculations. If the method is not size extensive, $E(A) + E(B) \neq E(AB)$, and the total energy produced by LNO does not match the total energy of the canonical method. The size-extensive AFQMC/pt2CCSD method developed by the authors in previous work (Zhang \textit{et al.}, arXiv:2605.11257, 2026) is therefore well suited to LNO theory. However, some details beyond the partitioning of the local energy derived in the main text are worth mentioning.
 
-This section collects the raw energies of the parallel-displaced benzene dimer and monomer in the cc-pVDZ and cc-pVTZ basis sets.
+Consider the partitioning of the total AFQMC energy into the contributions of fragments $A$ and $B$,
+\begin{equation}
+    E_{C} = \frac{\sum_i w'_i(AB) \left[e_i(A)+e_i(B)\right]}{\sum_i w'_i(AB)},
+    \label{eq:si-size-ec}
+\end{equation}
+where $E_C$ is the energy of the canonical calculation, $e_i(A)$ and $e_i(B)$ are the AFQMC local energy of sample $i$ projected onto fragment $A$ and $B$, and $w'_i(AB) = w_i(AB) \frac{\braket{\psi_t(AB)|\phi_i(AB)}}{\braket{\psi_g(AB)|\phi_i(AB)}}$ is the modified weight that arises when the guiding wavefunction $\psi_g$ of the phaseless approximation differs from the trial wavefunction $\psi_t$. Here we have simplified the problem by considering only one term of the AFQMC/pt2CCSD energy. Since all the other terms in the energy expression have the same structure, the discussion applies to all of them. If $\psi_g$, $\psi_t$ and the walkers are of product form, then $w'_i(AB)$ is product separable as well,
+\begin{equation}
+    w'_i(AB) = w'_i(A) w'_i(B).
+\end{equation}
+The total energy can therefore be written as
+\begin{equation}
+    E_{C} = \frac{\sum_i w'_i(A) e_i(A)}{\sum_i w'_i(A)} + \frac{\sum_i w'_i(B) e_i(B)}{\sum_i w'_i(B)},
+    \label{eq:si-size-sep}
+\end{equation}
+where we have used the fact that, for statistically independent $A$ and $B$, any expectation value satisfies
+\begin{equation}
+    \frac{\braket{f_1(A)g(B)}_{AB}}{\braket{f_2(A)g(B)}_{AB}} = \frac{\braket{f_1(A)}_A \braket{g(B)}_B}{\braket{f_2(A)}_A\braket{g(B)}_B} = \frac{\braket{f_1(A)}_A}{\braket{f_2(A)}_A}.
+\end{equation}
+Equation~\eqref{eq:si-size-sep} states that the canonical AFQMC energy is the sum of the energies of the non-interacting subsystems, and that each subsystem only needs to be evaluated in a space that fully captures its own interactions. Note that the right-hand side of Eq.~\eqref{eq:si-size-sep} is exactly what LNO-AFQMC measures for fragments $A$ and $B$. Therefore,
+\begin{equation}
+    E_{C} = E_{\text{LNO}}(A) + E_{\text{LNO}}(B).
+\end{equation}
+
+Although a CISD guiding wavefunction sometimes gives better energies than an HF guiding wavefunction (Zhang \textit{et al.}, arXiv:2605.11257, 2026), its local energy is not additively separable, and the modified weight is not product separable. An LNO-AFQMC/pt2CCSD calculation with a CISD guide is therefore not guaranteed to reproduce the canonical result.
+
+\section{(H$_2$O)$_{17}$ cluster}
+\label{sec:water}
+
+This section collects the energies behind Tab.~I of the main text and describes the extrapolation of the LNO energy against the $\dmp$ correction, which is used for every system of this work.
 
 \paragraph{Computational details.}
-The structure of the parallel-displaced (PD) benzene dimer is taken from the S22 dataset of Jure\v{c}ka \textit{et al.}; the monomer structure is that of one of the molecules in the dimer, without modification.  All calculations use spin-restricted Hartree--Fock (RHF) orbitals and density fitting.  Chemical cores (the 1s orbitals of the carbon atoms) are frozen in every post-HF calculation, leaving 30 correlated electrons for the monomer and 60 for the dimer.  The cc-pVDZ (DZ) and cc-pVTZ (TZ) basis sets contain 108 and 258 orbitals for the monomer and 216 and 516 for the dimer.  Intrinsic atomic orbitals are used for the localization.  The LNO threshold $\xi$ refers to the virtual local correlation space (LCS); the occupied threshold is $10\xi$.  The canonical AFQMC/pt2CCSD energy of the dimer is affordable in both basis sets and serves as the reference.  The monomer is treated canonically in the DZ basis; in the TZ basis it is also run through the LNO procedure at the thresholds of the dimer, so that the dimerization energy can be formed from two LNO energies at a common threshold (Sec.~\ref{sec:bz-tzconv}).
+The cluster is a sphere of 17 water molecules (51 atoms).  All calculations use spin-restricted Hartree--Fock (RHF) orbitals and density fitting in the cc-pVDZ basis set (408 orbitals).  The 17 oxygen $1s$ orbitals are frozen in every post-HF calculation, leaving 136 correlated electrons in 391 orbitals.  Intrinsic atomic orbitals are used for the localization, and each water molecule is one fragment.  The LNO threshold $\xi$ refers to the virtual local correlation space (LCS); the occupied threshold is $10\xi$.  The canonical AFQMC/pt2CCSD energy is affordable and serves as the reference.
 
 The $\dmp$ correction of Eq.~(49) of the main text is
 \begin{equation}
@@ -161,62 +190,34 @@ The $\dmp$ correction of Eq.~(49) of the main text is
 the difference between the canonical and the LNO-truncated MP2 correlation energies at the same threshold.  Chemical accuracy is taken as $1.594$ m$E_h$ (1 kcal/mol).
 
 \subsection{Energies at each LNO threshold}
-\label{sec:bz-tables}
+\label{sec:water-tables}
 
-Tab.~\ref{tab:bz-dz} lists, for the dimer in both basis sets and for the cc-pVTZ monomer, the energies at every LNO threshold, the canonical values and the extrapolated values (see below).  ``LCS'' is the size of the largest local correlation space, and $\delta$ is the deviation of the LNO-AFQMC/pt2CCSD energy, without and with the $\dmp$ correction, from the canonical energy.
+Tab.~\ref{tab:water} lists the energies at every LNO threshold, the canonical values and the extrapolated value (Sec.~\ref{sec:lno-ext}).  ``LCS'' is the size of the largest local correlation space, and $\delta$ is the deviation of the LNO-AFQMC/pt2CCSD energy, without and with the $\dmp$ correction, from the canonical energy.
 
 \begin{table}[htbp]
 \centering
-\caption{PD benzene dimer in the cc-pVDZ and cc-pVTZ basis sets and benzene monomer in the cc-pVTZ basis.  Total energies in $E_h$; deviations $\delta$ from the canonical AFQMC/pt2CCSD energy of the same system in m$E_h$.  Numbers in parentheses are one standard deviation of the stochastic error on the last two digits.  The RHF energies are $-461.436899$ (dimer, cc-pVDZ), $-461.550951$ (dimer, cc-pVTZ) and $-230.779374$~$E_h$ (monomer, cc-pVTZ).}
-\label{tab:bz-dz}
-\label{tab:bz-tz}
-\label{tab:bz-mm-tz}
+\caption{(H$_2$O)$_{17}$ cluster in the cc-pVDZ basis set.  Correlation energies in $E_h$; deviations $\delta$ from the canonical AFQMC/pt2CCSD correlation energy in m$E_h$.  Numbers in parentheses are one standard deviation of the stochastic error on the last two digits.  The RHF energy is $-1292.728258$~$E_h$.}
+\label{tab:water}
 \setlength{\tabcolsep}{3pt}\scriptsize
 \begin{tabular}{lrrrrrrrr}
 \toprule
 $\xi$ & LCS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$
  & $\delta$ & $\delta_{+\dmp}$ \\
 \midrule
-\multicolumn{9}{l}{\textit{PD benzene dimer, cc-pVDZ}} \\
-$1\times10^{-4}$ &  65 & $-0.05096$ & $-462.964008$ & $-463.051721$ & $-463.11576(47)$ & $-463.16672(47)$ & $+51.88$ & $+0.92$ \\
-$3\times10^{-5}$ &  93 & $-0.01506$ & $-462.999914$ & $-463.079041$ & $-463.15392(50)$ & $-463.16898(50)$ & $+13.72$ & $-1.34$ \\
-$1\times10^{-5}$ & 119 & $-0.00567$ & $-463.009302$ & $-463.086266$ & $-463.16248(54)$ & $-463.16815(54)$ & $ +5.16$ & $-0.51$ \\
-$3\times10^{-6}$ & 146 & $-0.00128$ & $-463.013692$ & $-463.089345$ & $-463.16680(50)$ & $-463.16808(50)$ & $ +0.84$ & $-0.44$ \\
-$1\times10^{-6}$ & 162 & $-0.00044$ & $-463.014527$ & $-463.089876$ & $-463.16734(56)$ & $-463.16778(56)$ & $ +0.30$ & $-0.14$ \\
+$3\times10^{-5}$ &  54 & $-0.09068$ & $-3.472903$ & $-3.609520$ & $-3.67857(38)$ & $-3.76925(38)$ & $+96.15$ & $+5.47$ \\
+$1\times10^{-5}$ &  86 & $-0.04032$ & $-3.523259$ & $-3.657422$ & $-3.73274(56)$ & $-3.77306(56)$ & $+41.98$ & $+1.66$ \\
+$3\times10^{-6}$ & 142 & $-0.01976$ & $-3.543819$ & $-3.675212$ & $-3.75295(39)$ & $-3.77271(39)$ & $+21.78$ & $+2.01$ \\
+$1\times10^{-6}$ & 209 & $-0.01111$ & $-3.552471$ & $-3.683274$ & $-3.76274(40)$ & $-3.77385(40)$ & $+11.98$ & $+0.87$ \\
+$3\times10^{-7}$ & 251 & $-0.00379$ & $-3.559785$ & $-3.690459$ & $-3.77137(44)$ & $-3.77516(44)$ & $ +3.35$ & $-0.44$ \\
 \midrule
-extrapolated & & $0$ & & & $-463.16836(30)$ & & $-0.72$ & \\
-canonical & 216 & $0$ & $-463.014971$ & $-463.090077$ & $-463.16764(68)$ & & & \\
-\midrule
-\multicolumn{9}{l}{\textit{PD benzene dimer, cc-pVTZ}} \\
-$3\times10^{-5}$ & 129 & $-0.03970$ & $-463.427065$ & $-463.483109$ & $-463.58530(56)$ & $-463.62500(56)$ & $+37.49$ & $-2.21$ \\
-$1\times10^{-5}$ & 176 & $-0.01472$ & $-463.452039$ & $-463.502035$ & $-463.60697(55)$ & $-463.62170(55)$ & $+15.82$ & $+1.09$ \\
-$3\times10^{-6}$ & 223 & $-0.00477$ & $-463.461999$ & $-463.509135$ & $-463.61807(57)$ & $-463.62284(57)$ & $ +4.72$ & $-0.05$ \\
-$1\times10^{-6}$ & 269 & $-0.00163$ & $-463.465134$ & $-463.511282$ & $-463.61997(58)$ & $-463.62160(58)$ & $ +2.82$ & $+1.19$ \\
-\midrule
-extrapolated & & $0$ & & & $-463.62157(41)$ & & $+1.22$ & \\
-canonical & 516 & $0$ & $-463.466764$ & $-463.512204$ & $-463.62279(76)$ & & & \\
-\midrule
-\multicolumn{9}{l}{\textit{Benzene monomer, cc-pVTZ}} \\
-$3\times10^{-5}$ & 114 & $-0.01572$ & $-231.713515$ & $-231.742642$ & $-231.79230(32)$ & $-231.80802(32)$ & $+17.01$ & $+1.29$ \\
-$1\times10^{-5}$ & 145 & $-0.00531$ & $-231.723927$ & $-231.750897$ & $-231.80337(34)$ & $-231.80868(34)$ & $ +5.94$ & $+0.63$ \\
-$3\times10^{-6}$ & 178 & $-0.00177$ & $-231.727461$ & $-231.753628$ & $-231.80696(31)$ & $-231.80874(31)$ & $ +2.35$ & $+0.57$ \\
-$1\times10^{-6}$ & 208 & $-0.00054$ & $-231.728690$ & $-231.754529$ & $-231.80810(32)$ & $-231.80865(32)$ & $ +1.21$ & $+0.66$ \\
-\midrule
-extrapolated & & $0$ & & & $-231.80879(22)$ & & $+0.52$ & \\
-canonical & 258 & $0$ & $-231.729233$ & $-231.754896$ & $-231.80931(40)$ & & & \\
+extrapolated & & $0$ & & & $-3.77468(27)$ & & $+0.04$ & \\
+canonical & 391 & $0$ & $-3.563580$ & $-3.694064$ & $-3.77472(69)$ & & & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-
-The canonical monomer energies used for the dimerization energies of the main text
-are, in $E_h$: cc-pVDZ, $E_{\text{RHF}} = -230.721754$,
-$E_{\text{MP2}} = -231.504142$, $E_{\text{CCSD}} = -231.544053$,
-$E_{\text{AFQMC/pt2CCSD}} = -231.58230(36)$; cc-pVTZ, $E_{\text{RHF}} = -230.779374$,
-$E_{\text{MP2}} = -231.729233$, $E_{\text{CCSD}} = -231.754896$,
-$E_{\text{AFQMC/pt2CCSD}} = -231.80931(40)$.
-
-\label{sec:bz-ext}
+\subsection{Extrapolation against $\dmp$}
+\label{sec:lno-ext}
 
 $\dmp(\xi)$ of Eq.~\eqref{eq:si-dmp2} measures the correlation outside the LCS at the MP2 level and vanishes as the LCS approaches the full space. If AFQMC/pt2CCSD and MP2 described the correlation outside the LCS equally well, adding $\dmp$ to the LNO energy would recover the canonical result; if the two are merely proportional, $E^{\text{LNO-AFQMC}}(\xi)$ is linear in $\dmp(\xi)$ and its intercept at $\dmp = 0$ is the untruncated energy, the same device as the extrapolation against the perturbative correction in selected CI. We therefore fit
 \begin{equation}
@@ -225,120 +226,19 @@ $\dmp(\xi)$ of Eq.~\eqref{eq:si-dmp2} measures the correlation outside the LCS a
 \end{equation}
 by weighted least squares (weights $1/\sigma^2$ of the stochastic errors), take the intercept $a$ as the extrapolated energy and its standard error as the uncertainty; the slope $b$ is $-1$ when the two methods describe the discarded correlation equally well.
 
-Fig.~\ref{fig:bz-ext} shows the fits as deviations from the canonical energy, with insets magnifying the region near $\dmp = 0$; the fit parameters are given in Tab.~\ref{tab:bz-fit}.  In both basis sets, and for the cc-pVTZ monomer, the points are linear within their error bars and the intercept agrees with the canonical energy within chemical accuracy and within the stochastic error.
-
-\begin{table}[htbp]
-\centering
-\caption{Parameters of the weighted linear fit of Eq.~\eqref{eq:si-fit} for the PD
-benzene dimer and, in cc-pVTZ, the benzene monomer.  The intercept $a$ is the extrapolated total energy.  $\delta$ is its
-deviation from the canonical AFQMC/pt2CCSD energy.  Numbers in parentheses are one
-standard deviation on the last digits.}
-\label{tab:bz-fit}
-\begin{tabular}{lcccc}
-\toprule
-System & slope $b$ & intercept $a$ ($E_h$) & canonical ($E_h$) & $\delta$ (m$E_h$) \\
-\midrule
-dimer, cc-pVDZ   & $-1.027(12)$ & $-463.16836(30)$ & $-463.16764(68)$ & $-0.72$ \\
-dimer, cc-pVTZ   & $-0.921(19)$ & $-463.62157(41)$ & $-463.62279(76)$ & $+1.22$ \\
-monomer, cc-pVTZ & $-1.046(27)$ & $-231.80879(22)$ & $-231.80931(40)$ & $+0.52$ \\
-\bottomrule
-\end{tabular}
-\end{table}
+Fig.~\ref{fig:water-ext} shows the fit for the (H$_2$O)$_{17}$ cluster as deviations from the canonical energy, with an inset magnifying the region near $\dmp = 0$.  The five points are linear within their error bars over the whole range, with slope $b = -1.0599(56)$, and the intercept, $a = -3.77468(27)$~$E_h$, agrees with the canonical correlation energy within the stochastic error.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{lno_ext_benzene2pd.png}
-\caption{Extrapolation of the LNO-AFQMC/pt2CCSD energy of the PD benzene dimer against the $\dmp$ correction of Eq.~\eqref{eq:si-dmp2}, in (a) the cc-pVDZ and (b) the cc-pVTZ basis.  The $y$ axis is the error relative to the canonical AFQMC/pt2CCSD energy, whose stochastic error is the purple band. Blue triangles are the LNO-AFQMC/pt2CCSD energies, each annotated with its LNO threshold; the blue line is the weighted linear fit of Eq.~\eqref{eq:si-fit} and the red cross is its intercept at $\dmp = 0$. The dotted lines mark chemical accuracy relative to the canonical energy.  The insets magnify the converged corner. Error bars and band widths are one standard deviation.}
-\label{fig:bz-ext}
-\end{figure}
-
-\subsection{Convergence in the cc-pVTZ basis: dimer, monomer and dimerization energy}
-\label{sec:bz-tzconv}
-
-Fig.~\ref{fig:bz-tz} plots the cc-pVTZ dimer data of Tab.~\ref{tab:bz-tz}.  The $\dmp$-corrected LNO energy is within chemical accuracy of the canonical one from $\xi = 10^{-5}$ onward (largest LCS 176 of 516 orbitals), and the extrapolated energy agrees with it within the stochastic error.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.86\textwidth]{lno_conv_benzene2pd_tz.png}
-\caption{PD benzene dimer in the cc-pVTZ basis: deviation of the LNO-AFQMC/pt2CCSD
-energy from the canonical AFQMC/pt2CCSD energy as a function of the LNO threshold.
-Blue triangles are the uncorrected LNO energies, orange circles include the $\dmp$
-correction.  The purple band is the stochastic error of the canonical reference and the
-red band the extrapolated energy of Sec.~\ref{sec:bz-ext}; the dotted lines mark
-chemical accuracy.  The top axis gives the size of the largest LCS at each threshold.
-The lower panel is a magnification of the same data.  Error bars and band widths are
-one standard deviation.}
-\label{fig:bz-tz}
-\end{figure}
-
-\label{sec:bz-mm}
-
-For the monomer at the same thresholds (Tab.~\ref{tab:bz-mm-tz}, Fig.~\ref{fig:bz-mm-tz}), the $\dmp$-corrected energy is within chemical accuracy at every threshold and the extrapolated energy agrees with the canonical one within the stochastic error; its truncation error is about half that of the dimer at every threshold.
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{lno_benzene_mm_tz.png}
-\caption{Benzene monomer in the cc-pVTZ basis.  (a) Deviation of the LNO-AFQMC/pt2CCSD
-energy from the canonical AFQMC/pt2CCSD energy as a function of the LNO threshold, with
-(orange circles) and without (blue triangles) the $\dmp$ correction; the lower panel is
-a magnification of the same data and the top axis gives the size of the largest LCS.
-(b) Extrapolation of the same energies against $\dmp$; the blue line is the weighted
-linear fit of Eq.~\eqref{eq:si-fit}, the red cross its intercept, and the inset
-magnifies the converged corner.  In both panels the purple band is the stochastic error
-of the canonical reference, the red band in (a) is the extrapolated energy, and the
-dotted lines mark chemical accuracy.  Error bars and band widths are one standard
-deviation.}
-\label{fig:bz-mm-tz}
-\end{figure}
-
-\label{sec:bz-de}
-
-The dimerization energy at a common threshold, $\Delta E(\xi) = E^{\text{LNO}}_{\text{dimer}}(\xi) - 2E^{\text{LNO}}_{\text{monomer}}(\xi)$ (Tab.~\ref{tab:bz-de-lno}, Fig.~\ref{fig:bz-de-lno}), therefore converges faster than the total energies: the uncorrected value is within chemical accuracy of the canonical one from $\xi = 3\times10^{-6}$ onward, the $\dmp$-corrected one from $\xi = 10^{-5}$ onward, and the value formed from the two extrapolated energies agrees with the canonical one within the stochastic error.
-
-\begin{table}[htbp]
-\centering
-\caption{Dimerization energy of the PD benzene dimer in the cc-pVTZ basis, in kcal/mol,
-with the dimer and the monomer both treated at the LNO level at the same threshold.
-``LCS'' gives the size of the largest LCS of the dimer and of the monomer.
-$\delta$ and $\delta_{+\dmp}$ are the deviations from the canonical AFQMC/pt2CCSD value,
-$-2.6(7)$~kcal/mol.  The LNO-MP2 and LNO-CCSD columns are formed in the same way; the
-canonical values are $-5.21$ and $-1.51$~kcal/mol.  Numbers in parentheses are one
-standard deviation on the last digit.}
-\label{tab:bz-de-lno}
-\setlength{\tabcolsep}{5pt}\small
-\begin{tabular}{lcrrrrrr}
-\toprule
-$\xi$ & LCS & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & $+\dmp$ & $\delta$ & $\delta_{+\dmp}$ \\
-\midrule
-$3\times10^{-5}$ & 129/114 & $-0.02$ & $+1.37$ & $-0.4(5)$ & $-5.6(5)$ & $+2.2$ & $-3.0$ \\
-$1\times10^{-5}$ & 176/145 & $-2.63$ & $-0.15$ & $-0.1(5)$ & $-2.7(5)$ & $+2.5$ & $-0.1$ \\
-$3\times10^{-6}$ & 223/178 & $-4.44$ & $-1.18$ & $-2.6(5)$ & $-3.4(5)$ & $+0.0$ & $-0.7$ \\
-$1\times10^{-6}$ & 269/208 & $-4.87$ & $-1.40$ & $-2.4(5)$ & $-2.7(5)$ & $+0.3$ & $-0.1$ \\
-\midrule
-extrapolated & & & & $-2.5(4)$ & & $+0.1$ & \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.86\textwidth]{lno_de_benzene2pd_tz.png}
-\caption{Dimerization energy of the PD benzene dimer in the cc-pVTZ basis with the
-dimer and the monomer both treated at the LNO level at the same threshold: deviation
-from the canonical AFQMC/pt2CCSD dimerization energy.  Blue triangles are the
-uncorrected LNO values, orange circles include the $\dmp$ correction for both species.
-The purple band is the stochastic error of the canonical value and the red band the
-value obtained from the extrapolated dimer and monomer energies; the dotted lines mark
-chemical accuracy.  The top axis gives the size of the largest LCS of the dimer and of
-the monomer.  Error bars and band widths are one standard deviation.}
-\label{fig:bz-de-lno}
+\includegraphics[width=0.62\textwidth]{lno_ext_water17_dz.png}
+\caption{Extrapolation of the LNO-AFQMC/pt2CCSD correlation energy of the (H$_2$O)$_{17}$ cluster against the $\dmp$ correction of Eq.~\eqref{eq:si-dmp2}.  The $y$ axis is the error relative to the canonical AFQMC/pt2CCSD energy, whose stochastic error is the purple band. Blue triangles are the LNO-AFQMC/pt2CCSD energies, each annotated with its LNO threshold; the blue line is the weighted linear fit of Eq.~\eqref{eq:si-fit} and the red cross is its intercept at $\dmp = 0$. The dotted lines mark chemical accuracy relative to the canonical energy.  The inset magnifies the converged corner. Error bars and the band width are one standard deviation.}
+\label{fig:water-ext}
 \end{figure}
 
 \section{Spin splitting of [Fe(H$_2$O)$_6$]$^{2+}$}
 \label{sec:fe}
 
-This section collects the energies behind Fig.~3 of the main text.
+This section collects the energies behind Fig.~2 of the main text.
 
 \paragraph{Computational details.}
 Scalar relativistic effects are treated with the exact two-component (X2C) Hamiltonian.  The basis is cc-pwCVTZ-DK on Fe and cc-pVDZ-DK on O and H, giving 246 orbitals for the 84-electron complex.  The 11 chemical-core orbitals (Fe $1s2s2p$ and O $1s$) are frozen in every post-HF calculation, leaving 62 correlated electrons in 235 orbitals.  Both spin states use unrestricted Hartree--Fock (UHF) reference determinants and density fitting.  Intrinsic atomic orbitals are used for the localization.  The LNO threshold $\xi$ refers to the virtual LCS; the occupied threshold is $10\xi$.  The canonical AFQMC/pt2CCSD calculation is affordable for both spin states and is used as the reference.
@@ -394,7 +294,7 @@ canonical & 235 & $0$ & $-1.871377$ & $-1.918477$ & $-1.96886(85)$ & & & \\
 
 \label{sec:fe-ext}
 
-Fig.~\ref{fig:fe-ext} and Tab.~\ref{tab:fe-fit} give the extrapolation of Sec.~\ref{sec:bz-ext} applied to the correlation energy of each spin state: both states are linear in $\dmp$ over the whole range, and the extrapolated energies and spin gap are within chemical accuracy of the canonical ones (Tab.~\ref{tab:fe-gap}).
+Fig.~\ref{fig:fe-ext} and Tab.~\ref{tab:fe-fit} give the extrapolation of Sec.~\ref{sec:lno-ext} applied to the correlation energy of each spin state: both states are linear in $\dmp$ over the whole range, and the extrapolated energies and spin gap are within chemical accuracy of the canonical ones (Tab.~\ref{tab:fe-gap}).
 
 \begin{table}[htbp]
 \centering
@@ -479,6 +379,153 @@ AFQMC/pt2CCSD $38.02(61)$} \\
 
 \clearpage
 
+\section{A subset of the ISOL24 data set}
+\label{sec:isol}
+
+This section collects the energies behind Fig.~3 and Tab.~II of the main text.
+
+\paragraph{Computational details.}
+The subset contains the 11 smallest reactions of the ISOL24 set (reactions 2, 3, 5, 9, 10, 13, 14, 15, 20, 23 and 24), with the structures of the original data set.  All calculations use density fitting and the cc-pVDZ basis set, and chemical cores are frozen in every post-HF calculation.  The reference determinant is RHF when it is stable and UHF otherwise (Tab.~\ref{tab:isol-mol}).  Intrinsic atomic orbitals are used for the localization, with each hydrogen merged into the fragment of the heavy atom it is bonded to.  The LNO threshold $\xi$ refers to the virtual LCS; the occupied threshold is $10\xi$.  The canonical AFQMC/pt2CCSD energy of every molecule is used as the reference, and the extrapolation of Sec.~\ref{sec:lno-ext} is applied to the correlation energy of each molecule over the three thresholds.
+
+\subsection{Energies of the 22 molecules}
+\label{sec:isol-tables}
+
+Tab.~\ref{tab:isol-mol} lists the canonical energies, and Tab.~\ref{tab:isol-lno} the deviations of the LNO-AFQMC/pt2CCSD correlation energies from the canonical ones.  The deviations are plotted in Fig.~\ref{fig:isol-abs}: the uncorrected error is positive and systematic for every molecule, and the $\dmp$ correction removes most of it.
+
+\begin{table}[htbp]
+\centering
+\caption{The 22 molecules of the ISOL24 subset in the cc-pVDZ basis set: number of basis functions $N_{\text{bas}}$, number of correlated electrons $N_e$, reference determinant with its energy $E_{\text{HF}}$, and canonical MP2, CCSD and AFQMC/pt2CCSD correlation energies, all in $E_h$.  Numbers in parentheses are one standard deviation of the stochastic error on the last digits.}
+\label{tab:isol-mol}
+\setlength{\tabcolsep}{4pt}\scriptsize
+\begin{tabular}{rllrrlrrrr}
+\toprule
+Reaction & Isomer & Formula & $N_{\text{bas}}$ & $N_e$ & Ref. & $E_{\text{HF}}$ & MP2 & CCSD & AFQMC/pt2CCSD \\
+\midrule
+2 & educt & C$_{15}$H$_{24}$O$_{2}$ & 358 & 96 & RHF & $-731.775376$ & $-2.462293$ & $-2.618436$ & $-2.71801(86)$ \\
+2 & product & C$_{15}$H$_{24}$O$_{2}$ & 358 & 96 & UHF & $-731.739994$ & $-2.401138$ & $-2.588447$ & $-2.68944(93)$ \\
+\addlinespace[2pt]
+3 & educt & C$_{6}$H$_{12}$O$_{6}$ & 228 & 72 & RHF & $-683.395790$ & $-1.941977$ & $-2.022586$ & $-2.08736(58)$ \\
+3 & product & C$_{6}$H$_{12}$O$_{6}$ & 228 & 72 & RHF & $-683.380320$ & $-1.949862$ & $-2.029281$ & $-2.09516(79)$ \\
+\addlinespace[2pt]
+5 & educt & C$_{15}$H$_{16}$O & 304 & 82 & UHF & $-652.235982$ & $-2.151899$ & $-2.290478$ & $-2.39558(93)$ \\
+5 & product & C$_{15}$H$_{16}$O & 304 & 82 & UHF & $-652.198394$ & $-2.088586$ & $-2.269172$ & $-2.38070(170)$ \\
+\addlinespace[2pt]
+9 & educt & C$_{12}$H$_{20}$ & 268 & 68 & RHF & $-466.129523$ & $-1.703317$ & $-1.826531$ & $-1.89537(37)$ \\
+9 & product & C$_{12}$H$_{20}$ & 268 & 68 & RHF & $-466.097185$ & $-1.697551$ & $-1.823198$ & $-1.89213(50)$ \\
+\addlinespace[2pt]
+10 & educt & C$_{14}$H$_{20}$O & 310 & 82 & UHF & $-616.671899$ & $-2.091937$ & $-2.242310$ & $-2.33970(82)$ \\
+10 & product & C$_{14}$H$_{20}$O & 310 & 82 & UHF & $-616.670873$ & $-2.080277$ & $-2.234771$ & $-2.33187(76)$ \\
+\addlinespace[2pt]
+13 & educt & C$_{12}$H$_{12}$N$_{2}$ & 256 & 70 & UHF & $-570.366193$ & $-1.820789$ & $-1.958031$ & $-2.05787(67)$ \\
+13 & product & C$_{12}$H$_{12}$N$_{2}$ & 256 & 70 & UHF & $-570.318312$ & $-1.831966$ & $-1.962320$ & $-2.06075(94)$ \\
+\addlinespace[2pt]
+14 & educt & C$_{11}$H$_{12}$O$_{3}$ & 256 & 74 & UHF & $-648.185379$ & $-1.985275$ & $-2.087253$ & $-2.17919(73)$ \\
+14 & product & C$_{11}$H$_{12}$O$_{3}$ & 256 & 74 & UHF & $-648.187529$ & $-1.963177$ & $-2.078321$ & $-2.16942(113)$ \\
+\addlinespace[2pt]
+15 & educt & C$_{17}$H$_{24}$O & 372 & 98 & RHF & $-732.475108$ & $-2.570221$ & $-2.718844$ & $-2.83026(75)$ \\
+15 & product & C$_{17}$H$_{24}$O & 372 & 98 & RHF & $-732.472991$ & $-2.562484$ & $-2.705838$ & $-2.81378(83)$ \\
+\addlinespace[2pt]
+20 & educt & C$_{14}$H$_{12}$F$_{2}$ & 284 & 82 & UHF & $-736.083558$ & $-2.133354$ & $-2.277485$ & $-2.38181(71)$ \\
+20 & product & C$_{14}$H$_{12}$F$_{2}$ & 284 & 82 & UHF & $-736.075676$ & $-2.130215$ & $-2.275850$ & $-2.38071(74)$ \\
+\addlinespace[2pt]
+23 & educt & C$_{16}$H$_{21}$ClN$^+$ & 361 & 96 & UHF & $-1131.902758$ & $-2.463129$ & $-2.626765$ & $-2.74369(78)$ \\
+23 & product & C$_{16}$H$_{21}$ClN$^+$ & 361 & 96 & UHF & $-1131.870649$ & $-2.453928$ & $-2.618497$ & $-2.73811(85)$ \\
+\addlinespace[2pt]
+24 & educt & C$_{18}$H$_{33}$Si$^+$ & 435 & 108 & RHF & $-989.602568$ & $-2.641726$ & $-2.851265$ & $-2.96358(74)$ \\
+24 & product & C$_{18}$H$_{33}$Si$^+$ & 435 & 108 & RHF & $-989.580930$ & $-2.636586$ & $-2.847042$ & $-2.95877(76)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{ISOL24 subset: deviation of the LNO-AFQMC/pt2CCSD correlation energy from the canonical one, in m$E_h$, without ($\delta$) and with ($\delta_{+\dmp}$) the $\dmp$ correction, and after the extrapolation ($\delta_{\text{EXT}}$).  $N_{\text{orb}}$ is the number of correlated orbitals, $N_F$ the number of fragments and ``LCS'' the size of the largest LCS.  Numbers in parentheses are one standard deviation of the stochastic error of the LNO or extrapolated energy on the last two digits; that of the canonical energy is given in Tab.~\ref{tab:isol-mol}.}
+\label{tab:isol-lno}
+\setlength{\tabcolsep}{3pt}\scriptsize
+\begin{tabular}{rlrr rrr rrr rrr r}
+\toprule
+ & & & & \multicolumn{3}{c}{$\xi = 10^{-5}$} & \multicolumn{3}{c}{$\xi = 3\times10^{-6}$} & \multicolumn{3}{c}{$\xi = 10^{-6}$} & \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Reaction & Isomer & $N_{\text{orb}}$ & $N_F$ & LCS & $\delta$ & $\delta_{+\dmp}$ & LCS & $\delta$ & $\delta_{+\dmp}$ & LCS & $\delta$ & $\delta_{+\dmp}$ & $\delta_{\text{EXT}}$ \\
+\midrule
+2 & educt & 341 & 17 & 183 & $+16.08(52)$ & $-0.16$ & 228 & $+4.69(56)$ & $-0.53$ & 269 & $+1.36(58)$ & $-0.33$ & $-0.48(53)$ \\
+2 & product & 341 & 17 & 119 & $+11.73(71)$ & $+2.01$ & 156 & $+2.92(64)$ & $+0.16$ & 182 & $+1.38(55)$ & $+0.41$ & $-0.00(53)$ \\
+\addlinespace[2pt]
+3 & educt & 216 & 12 & 136 & $+12.37(48)$ & $+1.51$ & 167 & $+4.20(52)$ & $+0.39$ & 189 & $+1.33(54)$ & $+0.22$ & $-0.02(50)$ \\
+3 & product & 216 & 12 & 138 & $+10.93(48)$ & $+0.54$ & 168 & $+4.61(52)$ & $+0.64$ & 192 & $+1.80(52)$ & $+0.44$ & $+0.51(51)$ \\
+\addlinespace[2pt]
+5 & educt & 288 & 16 & 163 & $+12.74(54)$ & $-0.44$ & 205 & $+3.97(58)$ & $+0.53$ & 233 & $+0.68(63)$ & $-0.39$ & $+0.14(53)$ \\
+5 & product & 288 & 16 & 158 & $+15.03(52)$ & $+3.44$ & 205 & $+5.77(56)$ & $+2.51$ & 234 & $+3.69(60)$ & $+2.61$ & $+2.37(52)$ \\
+\addlinespace[2pt]
+9 & educt & 256 & 12 & 158 & $+8.70(41)$ & $-1.22$ & 190 & $+1.56(44)$ & $-1.06$ & 220 & $-0.31(46)$ & $-1.03$ & $-1.01(39)$ \\
+9 & product & 256 & 12 & 155 & $+8.28(43)$ & $-0.66$ & 193 & $+2.28(43)$ & $-0.07$ & 222 & $+0.78(45)$ & $+0.07$ & $+0.14(39)$ \\
+\addlinespace[2pt]
+10 & educt & 295 & 15 & 170 & $+13.80(55)$ & $-0.45$ & 213 & $+5.05(54)$ & $+0.90$ & 249 & $+1.25(59)$ & $-0.10$ & $+0.55(51)$ \\
+10 & product & 295 & 15 & 157 & $+13.18(53)$ & $+0.53$ & 205 & $+4.89(52)$ & $+1.11$ & 240 & $+1.55(58)$ & $+0.40$ & $+0.78(50)$ \\
+\addlinespace[2pt]
+13 & educt & 242 & 14 & 146 & $+12.03(45)$ & $+4.03$ & 181 & $+4.06(50)$ & $+1.83$ & 212 & $+1.27(57)$ & $+0.67$ & $+0.65(47)$ \\
+13 & product & 242 & 14 & 127 & $+10.05(47)$ & $+2.57$ & 160 & $+3.02(50)$ & $+1.10$ & 190 & $+2.11(50)$ & $+1.54$ & $+1.13(43)$ \\
+\addlinespace[2pt]
+14 & educt & 242 & 14 & 154 & $+12.08(54)$ & $+1.50$ & 187 & $+3.78(57)$ & $+0.59$ & 213 & $+0.95(61)$ & $-0.03$ & $-0.04(53)$ \\
+14 & product & 242 & 14 & 157 & $+9.63(54)$ & $-0.19$ & 188 & $+2.04(57)$ & $-0.79$ & 212 & $+1.39(61)$ & $+0.51$ & $-0.05(53)$ \\
+\addlinespace[2pt]
+15 & educt & 354 & 18 & 192 & $+19.24(52)$ & $-0.90$ & 248 & $+6.85(58)$ & $+0.87$ & 290 & $+2.57(60)$ & $+0.69$ & $+1.15(53)$ \\
+15 & product & 354 & 18 & 185 & $+17.43(51)$ & $-1.93$ & 233 & $+5.52(57)$ & $-0.53$ & 276 & $+0.40(59)$ & $-1.45$ & $-0.86(52)$ \\
+\addlinespace[2pt]
+20 & educt & 268 & 16 & 156 & $+12.47(50)$ & $+0.82$ & 197 & $+1.53(57)$ & $-1.89$ & 225 & $+1.30(52)$ & $+0.13$ & $-0.93(48)$ \\
+20 & product & 268 & 16 & 145 & $+11.93(49)$ & $+0.17$ & 184 & $+3.89(53)$ & $+0.30$ & 210 & $+0.92(55)$ & $-0.10$ & $+0.05(49)$ \\
+\addlinespace[2pt]
+23 & educt & 339 & 18 & 195 & $+19.05(50)$ & $+1.78$ & 250 & $+6.64(56)$ & $+1.32$ & 299 & $+3.77(56)$ & $+2.12$ & $+1.79(50)$ \\
+23 & product & 339 & 18 & 221 & $+19.64(58)$ & $+2.44$ & 278 & $+6.85(55)$ & $+1.64$ & 317 & $+3.49(59)$ & $+1.94$ & $+1.67(52)$ \\
+\addlinespace[2pt]
+24 & educt & 412 & 19 & 211 & $+20.17(49)$ & $-0.03$ & 276 & $+6.55(59)$ & $+0.34$ & 328 & $+3.39(87)$ & $+1.40$ & $+0.99(66)$ \\
+24 & product & 412 & 19 & 204 & $+17.43(50)$ & $-0.75$ & 266 & $+6.18(57)$ & $+0.03$ & 318 & $+1.64(54)$ & $-0.36$ & $-0.08(51)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{lno_abs_isol24.png}
+\caption{ISOL24 subset: deviation of the LNO-AFQMC/pt2CCSD correlation energy of each of the 22 molecules from the canonical AFQMC/pt2CCSD one at the three LNO thresholds, (a) without and (b) with the $\dmp$ correction (the $\delta$ and $\delta_{+\dmp}$ of Tab.~\ref{tab:isol-lno}).  The dotted lines mark chemical accuracy.  Error bars are one standard deviation of the stochastic error of the difference, with the LNO and canonical errors added in quadrature.}
+\label{fig:isol-abs}
+\end{figure}
+
+\subsection{Isomerization energies}
+\label{sec:isol-iso}
+
+Tab.~\ref{tab:isol-iso} gives the isomerization energies formed from the total energies of Tabs.~\ref{tab:isol-mol} and~\ref{tab:isol-lno}.  From $\xi = 3\times10^{-6}$ onward the root-mean-square deviation from the canonical values is below chemical accuracy and comparable to the stochastic error.
+
+\begin{table}[htbp]
+\centering
+\caption{Isomerization energies $\Delta E = E(\text{product}) - E(\text{educt})$ of the ISOL24 subset in kcal/mol: canonical AFQMC/pt2CCSD, LNO-AFQMC/pt2CCSD at each threshold and the value from the extrapolated energies (EXT).  $\delta$ and $\delta_{+\dmp}$ are the deviations of the uncorrected and the $\dmp$-corrected LNO values from the canonical one.  Numbers in parentheses are one standard deviation on the last digits.  The last row is the root-mean-square deviation over the 11 reactions.}
+\label{tab:isol-iso}
+\setlength{\tabcolsep}{3pt}\scriptsize
+\begin{tabular}{rr rrr rrr rrr rr}
+\toprule
+ & & \multicolumn{3}{c}{$\xi = 10^{-5}$} & \multicolumn{3}{c}{$\xi = 3\times10^{-6}$} & \multicolumn{3}{c}{$\xi = 10^{-6}$} & \multicolumn{2}{c}{EXT} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-13}
+Reaction & canonical & LNO & $\delta$ & $\delta_{+\dmp}$ & LNO & $\delta$ & $\delta_{+\dmp}$ & LNO & $\delta$ & $\delta_{+\dmp}$ & EXT & $\delta$ \\
+\midrule
+2 & $40.1(8)$ & $37.4(6)$ & $-2.7$ & $+1.4$ & $39.0(5)$ & $-1.1$ & $+0.4$ & $40.1(5)$ & $+0.0$ & $+0.5$ & $40.4(5)$ & $+0.3$ \\
+3 & $4.8(6)$ & $3.9(4)$ & $-0.9$ & $-0.6$ & $5.1(5)$ & $+0.3$ & $+0.2$ & $5.1(5)$ & $+0.3$ & $+0.1$ & $5.1(4)$ & $+0.3$ \\
+5 & $32.9(12)$ & $34.4(5)$ & $+1.4$ & $+2.4$ & $34.1(5)$ & $+1.1$ & $+1.2$ & $34.8(5)$ & $+1.9$ & $+1.9$ & $34.3(5)$ & $+1.4$ \\
+9 & $22.3(4)$ & $22.1(4)$ & $-0.3$ & $+0.4$ & $22.8(4)$ & $+0.5$ & $+0.6$ & $23.0(4)$ & $+0.7$ & $+0.7$ & $23.0(3)$ & $+0.7$ \\
+10 & $5.6(7)$ & $5.2(5)$ & $-0.4$ & $+0.6$ & $5.5(5)$ & $-0.1$ & $+0.1$ & $5.7(5)$ & $+0.2$ & $+0.3$ & $5.7(4)$ & $+0.1$ \\
+13 & $28.2(7)$ & $27.0(4)$ & $-1.2$ & $-0.9$ & $27.6(4)$ & $-0.7$ & $-0.5$ & $28.8(5)$ & $+0.5$ & $+0.5$ & $28.5(4)$ & $+0.3$ \\
+14 & $4.8(8)$ & $3.2(5)$ & $-1.5$ & $-1.1$ & $3.7(5)$ & $-1.1$ & $-0.9$ & $5.1(5)$ & $+0.3$ & $+0.3$ & $4.8(5)$ & $-0.0$ \\
+15 & $11.7(7)$ & $10.5(5)$ & $-1.1$ & $-0.6$ & $10.8(5)$ & $-0.8$ & $-0.9$ & $10.3(5)$ & $-1.4$ & $-1.3$ & $10.4(5)$ & $-1.3$ \\
+20 & $5.6(6)$ & $5.3(4)$ & $-0.3$ & $-0.4$ & $7.1(5)$ & $+1.5$ & $+1.4$ & $5.4(5)$ & $-0.2$ & $-0.1$ & $6.3(4)$ & $+0.6$ \\
+23 & $23.6(7)$ & $24.0(5)$ & $+0.4$ & $+0.4$ & $23.8(5)$ & $+0.1$ & $+0.2$ & $23.5(5)$ & $-0.2$ & $-0.1$ & $23.6(5)$ & $-0.1$ \\
+24 & $16.6(7)$ & $14.9(4)$ & $-1.7$ & $-0.4$ & $16.4(5)$ & $-0.2$ & $-0.2$ & $15.5(6)$ & $-1.1$ & $-1.1$ & $15.9(5)$ & $-0.7$ \\
+\midrule
+RMSD & & & $1.31$ & $1.03$ & & $0.82$ & $0.73$ & & $0.83$ & $0.84$ & & $0.69$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
 \section{Spin-state energetics of \textbf{5a} and \textbf{TS}}
 \label{sec:mol5a}
 
@@ -490,7 +537,7 @@ The $S=1$ and $S=2$ geometries of \textbf{5a}, and of the transition state (\tex
 of its phenyl group from iron to the proximal nitrogen are taken from the SI of the experimental paper. All four systems contain 112 atoms (FeN$_4$C$_{41}$H$_{64}$Si$_2$) and 392 electrons.  Scalar relativistic effects are treated with the exact two-component (X2C) Hamiltonian.  The basis is cc-pwCVTZ-DK
 on Fe and cc-pVDZ-DK on all other atoms, giving 1088 orbitals; chemical cores (60 orbitals) are frozen in the correlated calculations, leaving 272 correlated electrons.  Density fitting is used throughout. The reference determinant of every state is an unrestricted Hartree--Fock (UHF) determinant converged from the B3LYP results.  Intrinsic atomic orbitals are used for the localization. The LNO threshold $\xi$ refers to the virtual local correlation space (LCS); the occupied threshold is $10\xi$.  The states are labelled $^3$\textbf{5a}, $^5$\textbf{5a}, $^3$\textbf{TS} and $^5$\textbf{TS}.
 
-Tab.~\ref{tab:mol5a-mf} collects the mean-field and canonical MP2 energies; the latter define the $\dmp$ correction of Eq.~\eqref{eq:si-dmp2}.  No canonical AFQMC/pt2CCSD reference is affordable for these systems, so the untruncated energies are estimated by the extrapolation of Sec.~\ref{sec:bz-ext}.
+Tab.~\ref{tab:mol5a-mf} collects the mean-field and canonical MP2 energies; the latter define the $\dmp$ correction of Eq.~\eqref{eq:si-dmp2}.  No canonical AFQMC/pt2CCSD reference is affordable for these systems, so the untruncated energies are estimated by the extrapolation of Sec.~\ref{sec:lno-ext}.
 
 \begin{table}[htbp]
 \centering
@@ -614,7 +661,7 @@ Error bars and the width of the band are one standard deviation.}
 
 \label{sec:mol5a-ext}
 
-The correlation energy of each state is extrapolated as in Sec.~\ref{sec:bz-ext} using all five thresholds (the correlation and the total energy differ by the constant $E_{\text{UHF}}$, which shifts the intercept only); the parameters are given in Tab.~\ref{tab:mol5a-fit} and the fits are shown in Fig.~4 of the main text.  All four states are linear in $\dmp$ over the whole range, with slopes close to $-1$.
+The correlation energy of each state is extrapolated as in Sec.~\ref{sec:lno-ext} using all five thresholds (the correlation and the total energy differ by the constant $E_{\text{UHF}}$, which shifts the intercept only); the parameters are given in Tab.~\ref{tab:mol5a-fit} and the fits are shown in Fig.~4 of the main text.  All four states are linear in $\dmp$ over the whole range, with slopes close to $-1$.
 
 \begin{table}[htbp]
 \centering
@@ -1009,7 +1056,7 @@ Eur.\ J.\ \textbf{18}, 9955 (2012); $\omega_0=100$~cm$^{-1}$, $B_{\text{av}}=10^
 $H_{\text{corr}}=\text{ZPE}+\Delta U(0\to T)+k_{\mathrm B}T$ and $G_{\text{corr}}=H_{\text{corr}}-TS$, where $S$ includes the
 electronic entropy $R\ln(2S+1)$ of the spin multiplet. Tab.~\ref{tab:mol5a-thermo} gives every term for each state
 and the corrections to the energy differences, which are added to the extrapolated LNO-AFQMC/pt2CCSD energies of
-Tab.~\ref{tab:mol5a-fit}. The quasi-RRHO free-energy corrections are the ones quoted in Tab.~II of the main text.
+Tab.~\ref{tab:mol5a-fit}. The quasi-RRHO free-energy corrections are the ones quoted in Tab.~III of the main text.
 
 \begin{table}[H]
 \centering

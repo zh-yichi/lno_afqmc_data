@@ -1,0 +1,10 @@
+Job 61106895 on nid008268 at Wed Nov 11 03:40:20 PM PST 2026
+GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-edac137c-9324-f48b-0586-0ac7335fa150)
+GPU 1: NVIDIA A100-SXM4-80GB (UUID: GPU-a64b7fe4-6065-5c80-caa3-5c44b4aa896c)
+GPU 2: NVIDIA A100-SXM4-80GB (UUID: GPU-721a29f8-5f8f-e123-a18d-9183d3ffce2f)
+GPU 3: NVIDIA A100-SXM4-80GB (UUID: GPU-b0837657-6028-00ee-28be-72f1e7d87023)
+               total        used        free      shared  buff/cache   available
+Mem:             251          20         236           0           1         230
+Swap:              0           0           0
+[CudaDevice(id=0), CudaDevice(id=1), CudaDevice(id=2), CudaDevice(id=3)]
+mf.chk not found in /pscratch/sd/z/zhyichi/work/cn_n/lnoci: run run_cc_qmc.py here first (or copy its mf.chk)

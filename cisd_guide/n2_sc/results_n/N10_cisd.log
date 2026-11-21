@@ -1,0 +1,151 @@
+JAX sees 4 device(s): [CudaDevice(id=0), CudaDevice(id=1), CudaDevice(id=2), CudaDevice(id=3)]
+[N10_cisd] one N2 at 2.4 bohr: E(RHF) = -108.5004571199  E_corr(CCSD) = -0.2088717175  E_corr(FCI) = -0.2166745459  max|t1| = 1.6e-02  max|t2| = 0.187
+[N10_cisd] product of 10: E(RHF) = -1085.0045711989  E_corr(CCSD) = -2.0887171750  built in 2.3 s
+[N10_cisd] convergence of the product state: max |F_ov| = 9.6e-14  CCSD max |t(new) - t| = 1.2e-10
+
+    ████████╗██████╗  ██████╗ ████████╗
+    ╚══██╔══╝██╔══██╗██╔═══██╗╚══██╔══╝
+       ██║   ██████╔╝██║   ██║   ██║
+       ██║   ██╔══██╗██║   ██║   ██║
+       ██║   ██║  ██║╚██████╔╝   ██║
+       ╚═╝   ╚═╝  ╚═╝ ╚═════╝    ╚═╝
+  Trotter-propagated Random Orbital Trajectories
+differentiable auxiliary-field quantum Monte Carlo
+
+******** Runtime ********
+ run_started     = 2026-11-17 23:37:07 PST (UTC-08:00)
+ hostname        = nid008193
+ system          = Linux 6.4.0-150600.23.143_15.0.50-cray_shasta_c
+ machine         = x86_64
+ processor       = x86_64
+ cpu_count       = 128
+ jax_version     = 0.8.2
+ jaxlib_version  = 0.8.2
+ jax_backend     = gpu
+ jax_devices     = 4 local / 4 global
+ jax_process     = 0 / 1
+ jax_device_kind = 4 x gpu (NVIDIA A100-SXM4-80GB)
+ git_root        = /global/common/software/jcap/zhyichi/trot
+ git_branch      = stoccsd-guide
+ git_commit      = 34009e799667a3c170cd49d0e2017adf683ab364
+ git_status      = clean
+
+[stage] cholesky from density fitting (n_aux=1720), max_error=1e-05 ...
+[stage] density fitting: nchol=400 in 0.71s
+[stage] building trial input...
+[stage] trial input ready in 0.01s | kind=cisd
+[setup] building trial bundle (cisd)...
+[setup] trial bundle ready in 0.30s | kind=cisd
+[setup] preparing runtime Hamiltonian...
+[setup] runtime Hamiltonian ready in 0.07s
+
+******** AFQMC ********
+ nfrozen         = 20
+ nelec           = (50, 50)
+ norb            = 80
+ nchol           = 400
+ walker_kind     = restricted
+ source_kind     = cc
+ chol_cut        = 1e-05
+ cache           = None
+ mixed_precision = True
+   guide           = True
+   trial           = True
+ probe           = True
+
+ guide           = cisd
+   overlap_kernel    = meas/cisd_rh.py:overlap_rw_rh
+   force_bias_kernel = meas/cisd_rh.py:force_bias_kernel_rw_rh
+   energy_kernel     = meas/cisd_rh.py:energy_kernel_rw_rh
+ trial           = pt2ccsd
+   overlap_kernel    = trial/pt2ccsd.py:overlap_r
+   energy_kernel     = meas/pt2ccsd.py:energy_kernel_rw_rh
+   components        = ('theta', 'electronic_0', 'h_t')
+   energy_fn         = meas/pt2ccsd.py:combine_first_order_energy
+
+ guide energy    = 400 cholesky vectors per step (the trial's)
+
+ tau_eql         = 50 (n_eql_blocks = 200, tau reached = 50)
+
+ QmcParams:
+  dt                      = 0.005
+  n_chunks                = 1
+  n_exp_terms             = 6
+  n_prop_steps            = 50
+  n_blocks                = 2000
+  n_walkers               = 300
+  seed                    = 5101
+  auto_n_chunks           = True
+  pop_control_damping     = 0.1
+  weight_floor            = 0.001
+  weight_cap              = 100.0
+  shift_ema               = 0.1
+  n_eql_blocks            = 200
+  error_method            = blocking
+  mixed_outlier           = none
+  local_cholesky_sampling = True
+
+
+Equilibration:
+E_Trial is not measured till the sampling phase
+
+        block     tau     Guide_E_blk   Guide_W_blk      Trial_E_blk   Trial_W_blk        nodes      t[s]            |fb|          rms fb           ln|I|       var ln|I|      cos(theta)
+[eql    0/200]    0.00  -1087.0932776546  3.000000e+02  -1087.0931863374  3.000000e+02           0       0.0               -               -               -               -               -
+[eql   40/200]   10.00  -1087.0830142102  2.965327e+02               -             -           9      14.8    2.2704456981    0.1177016278    1.099290e-03    3.779148e-04    0.9988320720
+[eql   80/200]   20.00  -1087.1365965094  2.949530e+02               -             -          23      24.1    2.4550644029    0.1263795720    1.544129e-03    2.196565e-04    0.9983789351
+[eql  120/200]   30.00  -1087.0904138977  2.952566e+02               -             -          28      28.5    2.4170064479    0.1239755102    1.458411e-03    1.849564e-04    0.9984660036
+[eql  160/200]   40.00  -1087.1017384443  2.956446e+02               -             -          37      32.7    2.4299926838    0.1246364166    1.475587e-03    2.151979e-04    0.9984556579
+[eql  200/200]   50.00  -1087.1641942921  2.951139e+02               -             -          55      37.1    2.4896498081    0.1279933478    1.578375e-03    2.724578e-04    0.9983528675
+
+Sampling:
+
+        block     Guide_E_avg  Guide_E_err       Guide_W     Trial_E_avg  Trial_E_err       nodes    dt[s/bl]     t[s]            |fb|          rms fb           ln|I|       var ln|I|      cos(theta)
+[blk  200/2000]  -1087.1203323002   7.968e-03  2.952774e+02  -1087.1427695311   8.804e-03         144      0.506     101.2    2.4489318385    0.1259084585    1.517327e-03    1.702242e-03    0.9983985457
+[blk  400/2000]  -1087.1150513146   6.954e-03  2.953364e+02  -1087.1409166524   5.618e-03         217      0.287     158.6    2.4441507426    0.1256273909    1.507413e-03    1.021915e-03    0.9984134679
+[blk  600/2000]  -1087.1162481972   5.297e-03  2.953042e+02  -1087.1371092905   6.200e-03         301      0.283     215.2    2.4464500259    0.1257476576    1.518765e-03    7.726790e-04    0.9984042028
+[blk  800/2000]  -1087.1200108526   4.758e-03  2.952951e+02  -1087.1442176856   5.969e-03         383      0.287     272.5    2.4481816783    0.1258944959    1.524646e-03    7.268788e-04    0.9983981510
+[blk 1000/2000]  -1087.1245070348   4.839e-03  2.952721e+02  -1087.1485957426   5.516e-03         446      0.284     329.3    2.4520866434    0.1261250295    1.530531e-03    6.350426e-04    0.9983920428
+[blk 1200/2000]  -1087.1254259431   4.153e-03  2.952897e+02  -1087.1497122236   4.751e-03         520      0.287     386.7    2.4524723435    0.1261517776    1.526378e-03    5.702876e-04    0.9983957731
+[blk 1400/2000]  -1087.1277580384   4.320e-03  2.952793e+02  -1087.1537182028   4.866e-03         602      0.284     443.4    2.4535976906    0.1262318951    1.527500e-03    5.251749e-04    0.9983941388
+[blk 1600/2000]  -1087.1283199936   4.188e-03  2.952762e+02  -1087.1569645054   4.531e-03         649      0.287     500.9    2.4532228990    0.1262145446    1.526351e-03    4.869867e-04    0.9983949944
+[blk 1800/2000]  -1087.1285200545   4.131e-03  2.952761e+02  -1087.1567433530   4.547e-03         721      0.283     557.6    2.4531183284    0.1262109110    1.525527e-03    5.037951e-04    0.9983966343
+[blk 2000/2000]  -1087.1286972837   3.386e-03  2.952790e+02  -1087.1568639407   4.334e-03         804      0.287     615.0    2.4532062552    0.1262099805    1.525074e-03    4.917506e-04    0.9983965434
+
+Rejected 0 guide outlier blocks.
+Rejected 0 AFQMC/pt2ccsd outlier blocks.
+
+Final analysis of the guide energy:
+  mean                    = -1087.128697283699
+  Gamma SE                 = 3.313385e-03
+  Gamma reliable          = yes
+  Gamma window W          = 13
+  tau_int                 = 2.1887527090180394
+  effective samples       = 456.8812163566159
+  Blocking SE [primary]    = 3.385807e-03
+  Blocking B              = 34
+  Blocking selection      = near_maximum_fallback (plateau_found=False)
+  Reported method         = blocking (reliable=no)
+
+Final analysis of the AFQMC/pt2ccsd energy:
+  mean                    = -1087.156863940676
+  Gamma SE                 = 3.825310e-03
+  Gamma reliable          = yes
+  Gamma window W          = 8
+  tau_int                 = 1.2824295068854066
+  effective samples       = 779.7699558774707
+  Blocking SE [primary]    = 4.333800e-03
+  Blocking B              = 58
+  Blocking selection      = near_maximum_fallback (plateau_found=False)
+  Reported method         = blocking (reliable=no)
+
+AFQMC/pt2ccsd energy = -1087.156864 +/- 0.004334 (1-sigma, blocking)
+
+Probe averages over the sampling phase (walkers and steps, weighted):
+ |fb|         =   2.4532062552 +/- 2.556e-03
+ rms fb       =   0.1262099805 +/- 1.525e-04   (per field)
+ ln|I|        =   1.525074e-03 +/- 6.968e-06
+ var ln|I|    =   4.917506e-04 +/- 1.530e-04
+ cos(theta)   =   0.9983965434 +/- 6.745e-06
+ 1-cos(theta) = 1.603457e-03 +/- 6.745e-06
+[N10_cisd] AFQMC/pt2CCSD error per monomer = 1.445 +/- 0.433 mHa   nodes = 804
+[N10_cisd] rms fb per field = 0.12621  <|fb|> = 2.45321  1-cos(theta) = 1.6035e-03  ln|I| = 1.5251e-03  var ln|I| = 4.9175e-04  wall = 633 s
