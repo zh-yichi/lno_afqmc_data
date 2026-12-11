@@ -1,0 +1,105 @@
+[lnoafqmc] fragment space: nocc=(15, 12) ncas=(50, 46) ncore=(55, 48)
+[lnoafqmc] effective core and h1 in 0.50s (E_core=-828.8261507603)
+[lnoafqmc] DF tensors in the active spaces (1400, 1275), (1400, 1081) in 0.18s
+[lnoafqmc] joint cholesky: nchol=317 residual_max=8.81e-06 (cut 1e-05) in 0.48s
+[setup] building trial bundle (uhf, uchol)...
+[setup] trial bundle ready in 0.06s | kind=uhf (uchol)
+[setup] preparing runtime Hamiltonian (uchol)...
+[setup] runtime Hamiltonian ready in 0.17s | norb=(50, 46)
+
+******** LNO fragment 1 [CN_0] ********
+ nactocc         = (15, 12)
+ nactvir         = (35, 34)
+ nfrzocc         = (55, 48)
+ nfrzvir         = (75, 86)
+ lno_thresh      = [1.00e-07, 1.00e-08]
+ E(LNO-MP2)      = -0.14930222
+ E(LNO-CCSD)     = -0.19179784
+ max_error       = 1.90e-04
+ stop_ratio      = 0.7  min_blocks = 300
+ max_memory      = xla  (default)
+
+******** AFQMC ********
+ nfrozen         = (55, 48)
+ nelec           = (15, 12)
+ norb            = (50, 46)
+ nchol           = 317
+ walker_kind     = unrestricted
+ source_kind     = mf
+ chol_cut        = 1e-05
+ cache           = None
+ mixed_precision = True
+   guide           = True
+   trial           = True
+
+ guide           = uhf
+   overlap_kernel    = trial/uhf.py:overlap_u
+   force_bias_kernel = meas/uhf_uh.py:force_bias_kernel_uw_uh
+   energy_kernel     = meas/uhf_uh.py:energy_kernel_uw_uh
+ trial           = upt2ccsd
+   overlap_kernel    = lnoafqmc/trial/upt2ccsd.py:overlap_u
+   energy_kernel     = lnoafqmc/meas/upt2ccsd.py:energy_kernel_uw_uh
+   components        = ('t2frg', 'e0frg', 'e1frg', 'e0')
+   energy_fn         = lnoafqmc/meas/pt2ccsd.py:frag_pt2ccsd_energy_fn
+
+ trial_meas_cfg  = Pt2ccsdChunkMeasCfg
+  mixed_real_dtype            = float32
+  mixed_complex_dtype         = complex64
+  mixed_real_dtype_testing    = float32
+  mixed_complex_dtype_testing = complex64
+  nchol_chunk                 = 317
+  nchol_chunk_used            = 317
+
+ chunk_plan      = ChunkPlan
+  nchol_chunk       = 317  (1 steps over 317 + 0 padded)
+  n_chunks          = 1
+  walkers_in_flight = 75
+  memory_resident   = 52.9 MB
+  memory_per_walker = 14.78 MB  (0.21 MB + 317 x 47.1 KB)
+  memory_walkers    = 1108.4 MB  (75 walkers in flight)
+  memory_used       = 826.2 MB
+  memory_budget     = 69632.0 MB
+  note              = whole cholesky tensor fits in one step; xla: 6 compiles
+
+ guide energy    = 317 cholesky vectors per step (the trial's)
+
+ QmcParams:
+  dt                      = 0.005
+  n_chunks                = 1
+  n_exp_terms             = 6
+  n_prop_steps            = 50
+  n_blocks                = 2000
+  n_walkers               = 300
+  seed                    = 2029167940
+  auto_n_chunks           = True
+  pop_control_damping     = 0.1
+  weight_floor            = 0.001
+  weight_cap              = 100.0
+  shift_ema               = 0.1
+  n_eql_blocks            = 200
+  error_method            = blocking
+  mixed_outlier           = clamp
+  local_cholesky_sampling = True
+
+
+[frag 1] Equilibration:
+The fragment energy is not measured until the sampling phase
+
+        block     tau     Guide_E_blk   Guide_W_blk      Frag_E_blk    Frag_W_blk       nodes      t[s]
+[eql    0/200]    0.00  -921.6395290789  3.000000e+02   -0.1917999350  3.000000e+02           0       0.0
+[eql   40/200]   10.00  -922.0688348564  3.009582e+02               -             -           3       8.1
+[eql   80/200]   20.00  -922.1579732489  2.985057e+02               -             -          18      14.1
+[eql  120/200]   30.00  -922.1603032932  2.984456e+02               -             -          23      16.8
+[eql  160/200]   40.00  -922.1621323793  2.983340e+02               -             -          43      19.8
+[eql  200/200]   50.00  -922.1564876850  2.982827e+02               -             -          59      22.8
+
+[frag 1] Sampling:
+Early stop once the fragment error < 0.70 x 1.897e-04 = 1.328e-04, after at least 300 blocks
+
+        block     Guide_E_avg  Guide_E_err       Guide_W      Frag_E_avg  Frag_E_err       nodes    dt[s/bl]      t[s]
+[blk  200/2000]  -922.1581035969   3.057e-03  2.982993e+02   -0.4635721694   2.644e-01         141       0.233      46.5
+[blk  400/2000]  -922.1615097218   2.433e-03  2.982959e+02   -0.3302342757   1.344e-01         213       0.088      64.1
+[blk  600/2000]  -922.1627608137   2.695e-03  2.982866e+02   -0.2868277345   8.991e-02         299       0.085      81.1
+[blk  800/2000]  -922.1609242458   1.730e-03  2.982801e+02   -0.2646836382   6.782e-02         382       0.088      98.7
+[blk 1000/2000]  -922.1610311919   1.979e-03  2.982635e+02   -0.2569434003   5.444e-02         471       0.084     115.6
+[blk 1200/2000]  -922.1609550765   1.653e-03  2.982630e+02   -0.2473706820   4.536e-02         540       0.086     132.8

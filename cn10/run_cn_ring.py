@@ -15,24 +15,36 @@ read as it is and no SCF is run.
 
     python -u run_cn_ring.py             SCF (unless mf.chk is there), UCCSD and AFQMC/pt2CCSD with both guides
     python -u run_cn_ring.py scf         SCF only -> mf.chk (a local test)
-    GUIDES=ucisd python -u run_cn_ring.py    one guide
 
 UCCSD keeps its DIIS vectors in ccdiis.h5 and a later run restarts from that file. Each guide
-writes afqmc_<guide>.json when it finishes. Walkers are not clamped or rejected one by one
-(mixed_outlier = "none").
+writes afqmc_<guide>.json when it finishes. Outliers are clamped walker by walker
+(MIXED_OUTLIER = "clamp").
 
-Environment variables (defaults): N_MOL (10), BASIS (6-31g), GUIDES ("uhf ucisd"),
-N_WALKERS (300), N_BLOCKS (4000), TAU_EQL (50), SEED (7).
+The system, the guides and the length of the AFQMC run (N_MOL, BASIS, GUIDES, SEED,
+N_BLOCKS, TAU_EQL) are set at the top of this file and are not read from the environment.
+Environment variable (default): N_WALKERS (300).
 """
 import json
 import os
 import sys
 
+# XLA's Triton GEMM emitter fails to tile the real float32 products of meas/ucisd_uh.py on
+# jaxlib 0.8.x ("Couldn't find output tile sizes"); cuBLAS does not. Before any JAX import.
+os.environ["XLA_FLAGS"] = "--xla_gpu_enable_triton_gemm=false " + os.environ.get("XLA_FLAGS", "")
+
 import numpy as np
 from pyscf import gto, scf, cc, lib
 
-N_MOL = int(os.environ.get("N_MOL", 10))
-BASIS = os.environ.get("BASIS", "6-31g")
+N_MOL = 10               # number of CN molecules of the ring
+BASIS = "6-31g"
+GUIDES = ["uhf", "ucisd"]  # AFQMC guides, run one after the other
+SEED = 7
+N_BLOCKS = 2000          # AFQMC sampling blocks
+TAU_EQL = 50.0           # AFQMC equilibration time
+# Outlier handling on the single walker level. "clamp": a walker whose guide local energy is
+# further than sqrt(2/dt) from the running energy estimate keeps its weight, its guide energy
+# is replaced by that estimate and its trial samples by the block average over the other walkers
+MIXED_OUTLIER = "clamp"
 R_CN = 1.17      # C-N bond length (A)
 D_NN = 3.6787    # distance between the bond midpoints of neighbouring molecules (A)
 SCF_ONLY = len(sys.argv) > 1 and sys.argv[1] == "scf"
@@ -167,18 +179,18 @@ assert N_WALKERS % n_gpu == 0, f"n_walkers={N_WALKERS} is not divisible by {n_gp
 mesh = make_data_mesh()
 
 summary = []
-for guide in os.environ.get("GUIDES", "uhf ucisd").split():
+for guide in GUIDES:
     af = AfqmcMixed(
         mycc,
         guide=guide,
         trial="upt2ccsd_bar",
         n_walkers=N_WALKERS,
-        n_blocks=int(os.environ.get("N_BLOCKS", 4000)),
-        tau_eql=float(os.environ.get("TAU_EQL", 50)),
-        seed=int(os.environ.get("SEED", 7)),
+        n_blocks=N_BLOCKS,
+        tau_eql=TAU_EQL,
+        seed=SEED,
         mixed_precision=True,
         )
-    af.mixed_outlier = "none"   # no clamping / rejection of single walkers
+    af.mixed_outlier = MIXED_OUTLIER
     e, err = af.kernel(mesh=mesh)
     print(f"AFQMC/pt2CCSD ({guide} guide)  energy: {e:.6f} +/- {err:.6f}")
     print(f"  guide energy: {af.guide_e_tot:.6f} +/- {af.guide_e_err:.6f}", flush=True)
@@ -196,7 +208,7 @@ for guide in os.environ.get("GUIDES", "uhf ucisd").split():
     w_avg, wp_avg = float(w[keep].mean()), complex(wp[keep].mean())
     out = dict(n_mol=N_MOL, basis=BASIS, guide=guide, n_devices=n_gpu, n_walkers=N_WALKERS, w_block_avg=w_avg,
                wp_block_avg=wp_avg.real, wp_block_avg_imag=wp_avg.imag, n_blocks_kept=int(keep.sum()),
-               ovlp_ratio=float(ovlp_ratio), ovlp_ratio_err=ovlp_ratio_err, trial="upt2ccsd_bar", mixed_outlier="none",
+               ovlp_ratio=float(ovlp_ratio), ovlp_ratio_err=ovlp_ratio_err, trial="upt2ccsd_bar", mixed_outlier=MIXED_OUTLIER,
                e_uhf=float(mf.e_tot), s2=float(ss), e_ccsd_corr=float(mycc.e_corr), e_pt2=float(e), err_pt2=float(err),
                e_pt2_corr=float(e) - float(mf.e_tot), e_guide=float(af.guide_e_tot), err_guide=float(af.guide_e_err),
                nodes_total=int(af.qmc_result.final_state.node_encounters))

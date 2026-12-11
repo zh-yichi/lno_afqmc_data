@@ -1,0 +1,12 @@
+Job 60224750 on nid008529 at Sat Oct 24 02:11:48 PM PDT 2026
+GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-719072f7-e079-5812-628f-947e6e6078ac)
+GPU 1: NVIDIA A100-SXM4-80GB (UUID: GPU-4d9fc9d2-3134-7851-597f-1878085b1669)
+GPU 2: NVIDIA A100-SXM4-80GB (UUID: GPU-4709a11a-f558-4903-e093-14824e960a91)
+GPU 3: NVIDIA A100-SXM4-80GB (UUID: GPU-718884be-898c-eb4e-d94e-07298328918b)
+               total        used        free      shared  buff/cache   available
+Mem:             251          20         236           0           1         230
+Swap:              0           0           0
+[CudaDevice(id=0), CudaDevice(id=1), CudaDevice(id=2), CudaDevice(id=3)]
+thresh 1e-6: started Sat Oct 24 02:12:02 PM PDT 2026
+[blk 1200/2000]  -1835.9611847165   3.476e-03  2.953870e+02   -0.1303837520   1.040e-04          10       3.813    4853.7
+finished Sat Oct 24 05:45:36 PM PDT 2026

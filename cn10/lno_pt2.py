@@ -6,14 +6,16 @@ LNO-AFQMC/pt2CCSD of the (CN)_n ring of run_cn_ring.py (default n = 10, 6-31G, h
 
 guide is "ucisd" (default, the fragment UCISD from its UCCSD amplitudes) or "uhf".
 
-The converged mean field is read from the chkfile of run_cn_ring.py (MF_CHK, default ../ref/mf.chk)
+The converged mean field is read from mf.chk, the chkfile that run_cn_ring.py writes in this same directory,
 without any SCF iteration, so the solution cannot drift and is the one of the canonical
 reference. One IAO fragment per CN molecule: the atoms are ordered C, N molecule by molecule,
 so fragment i is the IAOs of atoms (2i, 2i+1). Writes lno_<guide>_<thresh>/{lno_result.out,
 fragment.out<i>, summary.json}. submit_lno.sh loops over the thresholds and guides.
 
-Environment variables (defaults): N_MOL (10), BASIS (6-31g), MF_CHK (../ref/mf.chk), N_WALKERS (300),
-N_BLOCKS (2000), MIN_BLOCKS (300), N_EQL_BLOCKS (200), TARGET_ERROR (6e-4), SEED (7).
+The system, the length of the AFQMC run and the outlier handling (N_MOL, BASIS, N_BLOCKS,
+N_EQL_BLOCKS, SEED, MIXED_OUTLIER) and the chkfile (MF_CHK) are set at the top of this file and are
+not read from the environment. Environment variables (defaults): N_WALKERS (300), MIN_BLOCKS (300),
+TARGET_ERROR (6e-4).
 """
 
 import json
@@ -34,6 +36,17 @@ from pyscf.data.elements import chemcore
 from trot.lnoafqmc import LnoAfqmcMixed, iao_fragment
 from trot.sharding import make_data_mesh
 
+MF_CHK = "mf.chk"    # the mean field of run_cn_ring.py, which runs in this same directory
+N_MOL = 10           # number of CN molecules of the ring
+BASIS = "6-31g"
+N_BLOCKS = 2000      # AFQMC sampling blocks (maximum per fragment)
+N_EQL_BLOCKS = 200   # AFQMC equilibration blocks: tau 50 at dt 0.005
+SEED = 7
+# Outlier handling on the single walker level. "clamp": a walker whose guide local energy is
+# further than sqrt(2/dt) from the running energy estimate keeps its weight, its guide energy
+# is replaced by that estimate and its trial samples by the block average over the other walkers
+MIXED_OUTLIER = "clamp"
+
 thresh_str = sys.argv[1]
 thresh = float(thresh_str)
 guide = sys.argv[2] if len(sys.argv) > 2 else "ucisd"
@@ -41,14 +54,12 @@ assert guide in ("ucisd", "uhf"), guide
 outdir = f"lno_{guide}_{thresh_str}"
 os.makedirs(outdir, exist_ok=True)
 
-path2chk = os.environ.get("MF_CHK", "../ref/mf.chk")
+path2chk = MF_CHK
 
 # ---------------------------------------------------------------------------------------------
 # geometry (A), built exactly as in run_cn_ring.py (which wrote the chkfile): the bond midpoints
 # of the n CN on a planar regular n-gon, neighbours 3.6787 A apart, the bonds perpendicular to
 # the plane and alternating up and down, C-N 1.17 A; each C is followed by its own N
-N_MOL = int(os.environ.get("N_MOL", 10))
-BASIS = os.environ.get("BASIS", "6-31g")
 R_CN = 1.17
 D_NN = 3.6787
 SPIN = N_MOL  # 2S: the high spin state, one unpaired alpha electron per CN
@@ -121,11 +132,11 @@ lno = LnoAfqmcMixed(
     target_error=float(os.environ.get("TARGET_ERROR", 6e-4)),  # on the total; a fragment stops at 0.7 * target / sqrt(nfrag)
     min_blocks=int(os.environ.get("MIN_BLOCKS", 300)),
     n_walkers=n_walkers,
-    n_eql_blocks=int(os.environ.get("N_EQL_BLOCKS", 200)),  # tau 50 at dt 0.005
-    n_blocks=int(os.environ.get("N_BLOCKS", 2000)),
-    seed=int(os.environ.get("SEED", 7)),
+    n_eql_blocks=N_EQL_BLOCKS,
+    n_blocks=N_BLOCKS,
+    seed=SEED,
     mixed_precision=True,
-    mixed_outlier="none",
+    mixed_outlier=MIXED_OUTLIER,
     frag_output=f"{outdir}/fragment.out",
     lno_output=f"{outdir}/lno_result.out",
 )
@@ -152,6 +163,7 @@ summary = dict(
     e_lno_afqmc=e_qmc,
     e_lno_afqmc_err=e_qmc_err,
     guide=guide,
+    mixed_outlier=MIXED_OUTLIER,
     n_gpu=n_gpu,
     wall_s=wall,
 )

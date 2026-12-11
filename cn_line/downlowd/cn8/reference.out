@@ -1,0 +1,740 @@
+Job 62116913 on nid008453 at Fri Nov 27 04:06:17 PM PST 2026
+GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-ae6bffb4-2ded-02e9-358f-d2a53164bbab)
+GPU 1: NVIDIA A100-SXM4-80GB (UUID: GPU-9d0b8d95-fb12-a421-3224-c11f6d4c869b)
+GPU 2: NVIDIA A100-SXM4-80GB (UUID: GPU-f42fa269-aba8-60fb-bd38-a37341cf3e0b)
+GPU 3: NVIDIA A100-SXM4-80GB (UUID: GPU-5f527fd3-06b3-a2e5-bf94-fabb85cd3911)
+               total        used        free      shared  buff/cache   available
+Mem:             251          24         232           1           2         226
+Swap:              0           0           0
+[CudaDevice(id=0), CudaDevice(id=1), CudaDevice(id=2), CudaDevice(id=3)]
+no mf.chk: the job runs the SCF first
+#INFO: **** input file is /pscratch/sd/z/zhyichi/work/cn_n/cn8/run_cn_line.py ****
+"""
+Canonical reference of the (CN)_n line: high spin DF-UHF, UCCSD and AFQMC/pt2CCSD with the UHF
+and the UCISD guide. The open chain counterpart of ../cn10/run_cn_ring.py.
+
+Geometry: the bond midpoints of the n CN on a straight line (the x axis), neighbours 3.6787 A
+apart, the bonds perpendicular to the line (along z) and alternating up and down, so the dipoles
+of nearest neighbours are antiparallel; C-N 1.17 A. All the atoms are in the xz plane. Unlike in
+the ring the molecules are not equivalent: molecule k and n-1-k are (C2 about the y axis through
+the centre of the line, n even), the two ends have one neighbour only. High spin state, 2S = n
+(one unpaired alpha electron per CN). Frozen core of C 1s and N 1s (2 n orbitals).
+
+SCF. One CN doublet is solved first (second order SCF, followed to a stable UHF solution). Its
+alpha and beta density matrices, rotated to the orientation of every molecule of the line, are
+put on the diagonal blocks of the initial guess of the cluster. The cluster UHF is converged
+from it, followed to a stable solution, and written to mf.chk. If mf.chk is there already it is
+read as it is and no SCF is run.
+
+    python -u run_cn_line.py             SCF (unless mf.chk is there), UCCSD and AFQMC/pt2CCSD with both guides
+    python -u run_cn_line.py scf         SCF only -> mf.chk (a local test)
+
+UCCSD keeps its DIIS vectors in ccdiis.h5 and a later run restarts from that file. Each guide
+writes afqmc_<guide>.json when it finishes. Outliers are clamped walker by walker
+(MIXED_OUTLIER = "clamp").
+
+The system, the guides and the length of the AFQMC run (N_MOL, BASIS, GUIDES, SEED,
+N_BLOCKS, TAU_EQL) are set at the top of this file and are not read from the environment.
+Environment variable (default): N_WALKERS (300).
+"""
+import json
+import os
+import sys
+
+# XLA's Triton GEMM emitter fails to tile the real float32 products of meas/ucisd_uh.py on
+# jaxlib 0.8.x ("Couldn't find output tile sizes"); cuBLAS does not. Before any JAX import.
+os.environ["XLA_FLAGS"] = "--xla_gpu_enable_triton_gemm=false " + os.environ.get("XLA_FLAGS", "")
+
+import numpy as np
+from pyscf import gto, scf, cc, lib
+
+N_MOL = 8               # number of CN molecules of the line
+BASIS = "6-31g"
+GUIDES = ["uhf", "ucisd"]  # AFQMC guides, run one after the other
+SEED = 7
+N_BLOCKS = 4000          # AFQMC sampling blocks
+TAU_EQL = 50.0           # AFQMC equilibration time
+# Outlier handling on the single walker level. "clamp": a walker whose guide local energy is
+# further than sqrt(2/dt) from the running energy estimate keeps its weight, its guide energy
+# is replaced by that estimate and its trial samples by the block average over the other walkers
+MIXED_OUTLIER = "clamp"
+R_CN = 1.17      # C-N bond length (A)
+D_NN = 3.6787    # distance between the bond midpoints of neighbouring molecules (A)
+SCF_ONLY = len(sys.argv) > 1 and sys.argv[1] == "scf"
+assert N_MOL % 2 == 0, "the up / down alternation needs an even number of molecules"
+
+
+def frames(n):
+    """Rotation and translation taking the monomer (C at -z, N at +z, centred at the origin) to every molecule."""
+    out = []
+    for k in range(n):
+        # the molecules pointing down (odd k): C2 about x, the axis of the line
+        rot = np.diag([1.0, -1.0, -1.0]) if k % 2 else np.eye(3)
+        out.append((rot, np.array([k * D_NN, 0.0, 0.0])))
+    return out
+
+
+MONO = np.array([[0, 0, -R_CN / 2], [0, 0, R_CN / 2]])
+FRAMES = frames(N_MOL)
+atoms = []
+for rot, shift in FRAMES:
+    xyz = MONO @ rot.T + shift
+    atoms += [("C", xyz[0]), ("N", xyz[1])]
+
+mol = gto.M(atom=atoms, basis=BASIS, unit="angstrom", spin=N_MOL, symmetry=0, verbose=4, max_memory=200000)
+
+
+def stable_uhf(mf, dm0=None):
+    """Converge a UHF (second order SCF) and follow the internal instabilities to a stable solution."""
+    so = mf.newton()
+    so.kernel(dm0=dm0)
+    for _ in range(10):
+        mo_new = so.stability()[0]
+        if all(np.allclose(a, b) for a, b in zip(mo_new, so.mo_coeff)):
+            break
+        so.kernel(dm0=so.make_rdm1(mo_new, so.mo_occ))
+    else:
+        raise RuntimeError("UHF still unstable after 10 restarts")
+    assert so.converged
+    mf.mo_coeff, mf.mo_energy, mf.mo_occ, mf.e_tot, mf.converged = so.mo_coeff, so.mo_energy, so.mo_occ, so.e_tot, True
+    return mf
+
+
+def monomer_guess():
+    """Stable UHF of one CN doublet; the block diagonal density matrix of the line built from it."""
+    mono = gto.M(atom=[("C", MONO[0]), ("N", MONO[1])], basis=BASIS, unit="angstrom", spin=1, verbose=3)
+    mf1 = scf.UHF(mono).density_fit()
+    mf1.conv_tol = 1e-11
+    stable_uhf(mf1)
+    dm1 = mf1.make_rdm1()
+    s2 = mf1.spin_square()[0]
+    print(f"monomer: E(UHF) = {mf1.e_tot:.10f}  <S^2> = {s2:.6f}", flush=True)
+
+    nao1 = mono.nao
+    dm0 = np.zeros((2, mol.nao, mol.nao))
+    for k, (rot, _) in enumerate(FRAMES):
+        u = mono.ao_rotation_matrix(rot)  # AOs of the rotated molecule = AOs of the monomer . u
+        dmk = np.array([u.T @ d @ u for d in dm1])
+        if k == 1:  # the rotated density matrix on the rotated molecule gives the monomer energy back
+            mono_k = gto.M(atom=[("C", MONO[0] @ rot.T), ("N", MONO[1] @ rot.T)], basis=BASIS, unit="angstrom", spin=1, verbose=0)
+            e_k = scf.UHF(mono_k).density_fit().energy_tot(dmk)
+            assert abs(e_k - mf1.e_tot) < 1e-8, f"rotation of the monomer density matrix is wrong: {e_k} vs {mf1.e_tot}"
+        sl = slice(k * nao1, (k + 1) * nao1)
+        dm0[:, sl, sl] = dmk
+    return dm0, float(mf1.e_tot), float(s2)
+
+
+mf = scf.UHF(mol).density_fit()
+mf.conv_tol = 1e-10
+if os.path.exists("mf.chk"):
+    # the mean field of mf.chk, read as it is: no SCF, so the orbitals are the ones of the checkfile
+    mf.__dict__.update(lib.chkfile.load("mf.chk", "scf"))
+    e_new = mf.energy_tot(mf.make_rdm1())
+    print(f"UHF energy: chk = {mf.e_tot:.10f}  recomputed = {e_new:.10f}", flush=True)
+    assert abs(e_new - mf.e_tot) < 1e-6, "mf.chk does not belong to this molecule / basis / spin state"
+    assert tuple(int(round(x)) for x in mf.mo_occ.sum(axis=1)) == mol.nelec, "mf.chk has another spin state"
+else:
+    dm0, e_mono, s2_mono = monomer_guess()
+    e_guess = mf.energy_tot(dm0)
+    print(f"initial guess: E = {e_guess:.10f}  {N_MOL} x monomer = {N_MOL * e_mono:.10f}", flush=True)
+    stable_uhf(mf, dm0)
+    scf.chkfile.dump_scf(mol, "mf.chk", mf.e_tot, mf.mo_energy, mf.mo_coeff, mf.mo_occ)
+    print(f"E(UHF) = {mf.e_tot:.10f}  interaction = {1e3 * (mf.e_tot - N_MOL * e_mono):.4f} mHa "
+          f"({1e3 * (mf.e_tot - N_MOL * e_mono) / N_MOL:.4f} per CN)", flush=True)
+
+ss, mult = mf.spin_square()
+print(f"E(UHF) = {mf.e_tot:.10f}  <S^2> = {ss:.6f} (pure high spin {N_MOL / 2 * (N_MOL / 2 + 1):.2f})  2S+1 = {mult:.6f}", flush=True)
+# Mulliken charge and spin of every CN (equal for molecule k and n-1-k)
+dma, dmb = mf.make_rdm1()
+s_ao = mf.get_ovlp()
+pop_a, pop_b = np.einsum("ij,ji->i", dma, s_ao), np.einsum("ij,ji->i", dmb, s_ao)
+nao1 = mol.nao // N_MOL
+spin_k = (pop_a - pop_b).reshape(N_MOL, nao1).sum(axis=1)
+nel_k = (pop_a + pop_b).reshape(N_MOL, nao1).sum(axis=1)
+print("Mulliken electrons per CN:", np.round(nel_k, 5))
+print("Mulliken spin per CN:     ", np.round(spin_k, 5), flush=True)
+if SCF_ONLY:
+    sys.exit()
+
+# UCCSD with the frozen core of pyscf (C 1s, N 1s). The DIIS vectors are kept in ccdiis.h5:
+# a later run starts from the amplitudes saved there and only confirms the convergence
+mycc = cc.CCSD(mf).set_frozen()
+mycc.conv_tol = 1e-6
+mycc.conv_tol_normt = 1e-5
+mycc.max_cycle = 200
+mycc.verbose = 5
+print(f"frozen orbitals: {mycc.frozen}", flush=True)
+if os.path.exists("ccdiis.h5"):
+    mycc.restore_from_diis_("ccdiis.h5")   # sets mycc.t1, mycc.t2
+    mycc.kernel(mycc.t1, mycc.t2)
+else:
+    mycc.diis_file = "ccdiis.h5"
+    mycc.kernel()
+assert mycc.converged, "UCCSD not converged: resubmit, it continues from ccdiis.h5"
+print(f"E(UCCSD) = {mycc.e_tot:.10f}  E_corr = {mycc.e_corr:.10f}  ({mycc.e_corr / N_MOL:.10f} per CN)", flush=True)
+
+from trot import config
+
+config.configure_once()  # before jax is used
+from trot.afqmc import AfqmcMixed
+
+# the walkers are sharded over all the GPUs the job sees
+import jax
+from trot.sharding import make_data_mesh
+
+N_WALKERS = int(os.environ.get("N_WALKERS", 300))
+n_gpu = jax.local_device_count()
+print(f"JAX sees {n_gpu} device(s): {jax.devices()}", flush=True)
+assert N_WALKERS % n_gpu == 0, f"n_walkers={N_WALKERS} is not divisible by {n_gpu} devices"
+mesh = make_data_mesh()
+
+summary = []
+for guide in GUIDES:
+    af = AfqmcMixed(
+        mycc,
+        guide=guide,
+        trial="upt2ccsd_bar",
+        n_walkers=N_WALKERS,
+        n_blocks=N_BLOCKS,
+        tau_eql=TAU_EQL,
+        seed=SEED,
+        mixed_precision=True,
+        )
+    af.mixed_outlier = MIXED_OUTLIER
+    e, err = af.kernel(mesh=mesh)
+    print(f"AFQMC/pt2CCSD ({guide} guide)  energy: {e:.6f} +/- {err:.6f}")
+    print(f"  guide energy: {af.guide_e_tot:.6f} +/- {af.guide_e_err:.6f}", flush=True)
+    # <T|phi>/<G|phi> averaged with the walker weights: sum of wp / sum of w over the
+    # sampling blocks (the guide weights also hold the equilibration blocks, dropped here)
+    res = af.qmc_result
+    wp = np.asarray(res.trial_block_weights)
+    w = np.asarray(res.guide_block_weights)[-len(wp):]
+    keep = np.asarray(res.trial_block_keep_mask, dtype=bool)
+    ovlp_ratio = (wp[keep].sum() / w[keep].sum()).real
+    nb = 20  # error from the scatter between 20 groups of blocks
+    grp = [(a.sum() / b.sum()).real for a, b in zip(np.array_split(wp[keep], nb), np.array_split(w[keep], nb))]
+    ovlp_ratio_err = float(np.std(grp, ddof=1) / np.sqrt(nb))
+    print(f"  <trial|phi>/<guide|phi> = sum(wp)/sum(w) = {ovlp_ratio:.6f} +/- {ovlp_ratio_err:.6f}", flush=True)
+    w_avg, wp_avg = float(w[keep].mean()), complex(wp[keep].mean())
+    out = dict(n_mol=N_MOL, basis=BASIS, guide=guide, n_devices=n_gpu, n_walkers=N_WALKERS, w_block_avg=w_avg,
+               wp_block_avg=wp_avg.real, wp_block_avg_imag=wp_avg.imag, n_blocks_kept=int(keep.sum()),
+               ovlp_ratio=float(ovlp_ratio), ovlp_ratio_err=ovlp_ratio_err, trial="upt2ccsd_bar", mixed_outlier=MIXED_OUTLIER,
+               e_uhf=float(mf.e_tot), s2=float(ss), e_ccsd_corr=float(mycc.e_corr), e_pt2=float(e), err_pt2=float(err),
+               e_pt2_corr=float(e) - float(mf.e_tot), e_guide=float(af.guide_e_tot), err_guide=float(af.guide_e_err),
+               nodes_total=int(af.qmc_result.final_state.node_encounters))
+    with open(f"afqmc_{guide}.json", "w") as f:
+        json.dump(out, f, indent=1)
+    summary.append(out)
+
+# per block averages over the sampling blocks kept by the analysis:
+# weight = sum_i w_i, weightp = sum_i w_i <exp(T1)HF|phi_i>/<guide|phi_i>
+print(f"\n{'guide':>6s}{'blocks':>8s}{'weight':>16s}{'weightp':>16s}{'Im weightp':>14s}{'weightp/weight':>26s}"
+      f"{'E(pt2CCSD)':>28s}")
+for o in summary:
+    print(f"{o['guide']:>6s}{o['n_blocks_kept']:>8d}{o['w_block_avg']:>16.6f}{o['wp_block_avg']:>16.6f}"
+          f"{o['wp_block_avg_imag']:>14.2e}{o['ovlp_ratio']:>14.6f} +/- {o['ovlp_ratio_err']:.6f}"
+          f"{o['e_pt2']:>16.6f} +/- {o['err_pt2']:.6f}")
+
+#INFO: ******************** input file end ********************
+
+
+System: uname_result(system='Linux', node='nid008453', release='6.4.0-150600.23.143_15.0.50-cray_shasta_c', version='#1 SMP Thu 05 Nov 2026 15:08:01 PST (2271b60)', machine='x86_64')  Threads 64
+Python 3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]
+numpy 2.5.3  scipy 1.18.1  h5py 3.16.0
+Date: Fri Nov 27 16:06:30 2026
+PySCF version 2.14.0
+PySCF path  /global/homes/z/zhyichi/software/pyscf
+GIT HEAD (branch master) 34e5aa023afaf42157932b2b0e35e716f7af0b14
+
+[ENV] PYSCF_TMPDIR /tmp/pyscf_tmp/62116913
+[ENV] PYSCF_EXT_PATH /global/homes/z/zhyichi/software/pyscf-forge
+[CONFIG] conf_file None
+[INPUT] verbose = 4
+[INPUT] num. atoms = 16
+[INPUT] num. electrons = 104
+[INPUT] charge = 0
+[INPUT] spin (= nelec alpha-beta = 2S) = 8
+[INPUT] symmetry 0 subgroup None
+[INPUT] Mole.unit = angstrom
+[INPUT] Symbol           X                Y                Z      unit          X                Y                Z       unit  Magmom
+[INPUT]  1 C      0.000000000000   0.000000000000  -0.585000000000 AA    0.000000000000   0.000000000000  -1.105489782871 Bohr   0.0
+[INPUT]  2 N      0.000000000000   0.000000000000   0.585000000000 AA    0.000000000000   0.000000000000   1.105489782871 Bohr   0.0
+[INPUT]  3 C      3.678700000000   0.000000000000   0.585000000000 AA    6.951735494437   0.000000000000   1.105489782871 Bohr   0.0
+[INPUT]  4 N      3.678700000000   0.000000000000  -0.585000000000 AA    6.951735494437   0.000000000000  -1.105489782871 Bohr   0.0
+[INPUT]  5 C      7.357400000000   0.000000000000  -0.585000000000 AA   13.903470988875   0.000000000000  -1.105489782871 Bohr   0.0
+[INPUT]  6 N      7.357400000000   0.000000000000   0.585000000000 AA   13.903470988875   0.000000000000   1.105489782871 Bohr   0.0
+[INPUT]  7 C     11.036100000000   0.000000000000   0.585000000000 AA   20.855206483312   0.000000000000   1.105489782871 Bohr   0.0
+[INPUT]  8 N     11.036100000000   0.000000000000  -0.585000000000 AA   20.855206483312   0.000000000000  -1.105489782871 Bohr   0.0
+[INPUT]  9 C     14.714800000000   0.000000000000  -0.585000000000 AA   27.806941977750   0.000000000000  -1.105489782871 Bohr   0.0
+[INPUT] 10 N     14.714800000000   0.000000000000   0.585000000000 AA   27.806941977750   0.000000000000   1.105489782871 Bohr   0.0
+[INPUT] 11 C     18.393500000000   0.000000000000   0.585000000000 AA   34.758677472187   0.000000000000   1.105489782871 Bohr   0.0
+[INPUT] 12 N     18.393500000000   0.000000000000  -0.585000000000 AA   34.758677472187   0.000000000000  -1.105489782871 Bohr   0.0
+[INPUT] 13 C     22.072200000000   0.000000000000  -0.585000000000 AA   41.710412966625   0.000000000000  -1.105489782871 Bohr   0.0
+[INPUT] 14 N     22.072200000000   0.000000000000   0.585000000000 AA   41.710412966625   0.000000000000   1.105489782871 Bohr   0.0
+[INPUT] 15 C     25.750900000000   0.000000000000   0.585000000000 AA   48.662148461062   0.000000000000   1.105489782871 Bohr   0.0
+[INPUT] 16 N     25.750900000000   0.000000000000  -0.585000000000 AA   48.662148461062   0.000000000000  -1.105489782871 Bohr   0.0
+
+nuclear repulsion = 481.414661735281
+number of shells = 80
+number of NR pGTOs = 352
+number of NR cGTOs = 144
+basis = 6-31g
+ecp = {}
+CPU time:         0.64
+
+WARN: HOMO -0.271785279329051 >= LUMO -0.271785279329052
+
+converged SCF energy = -92.1623893964864  <S^2> = 1.2552385  2S+1 = 2.4537632
+<class 'pyscf.soscf.newton_ah.SecondOrderDFUHF'> wavefunction is stable in the internal stability analysis
+monomer: E(UHF) = -92.1623893965  <S^2> = 1.255238
+******** <class 'pyscf.df.df.DF'> ********
+auxbasis = cc-pvdz-jkfit
+max_memory = 200000
+initial guess: E = -737.3148628510  8 x monomer = -737.2991151719
+
+
+
+
+******** <class 'pyscf.soscf.newton_ah.SecondOrderDFUHF'> ********
+method = SecondOrderDFUHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-10
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = False
+chkfile to save SCF result = /tmp/pyscf_tmp/62116913/tmpqsuippx4
+max_memory 200000 MB (current use 363 MB)
+number electrons alpha = 56  beta = 48
+******** <class 'pyscf.df.df_jk.DFUHF'> Newton solver flags ********
+SCF tol = 1e-10
+conv_tol_grad = None
+max. SCF cycles = 50
+direct_scf = False
+chkfile to save SCF result = /tmp/pyscf_tmp/62116913/tmpqsuippx4
+max_cycle_inner = 12
+max_stepsize = 0.05
+ah_start_tol = 1e+09
+ah_level_shift = 0
+ah_conv_tol = 1e-12
+ah_lindep = 1e-14
+ah_start_cycle = 1
+ah_max_cycle = 40
+ah_grad_trust_region = 2.5
+kf_interval = 4
+kf_trust_region = 5
+canonicalization = True
+max_memory 200000 MB (current use 363 MB)
+Set conv_tol_grad to 1e-05
+  alpha nocc = 56  HOMO = -0.505851784028153  LUMO = 0.202454371704989
+  beta  nocc = 48  HOMO = -0.529223908308512  LUMO = -0.00025439931893989
+  HOMO = -0.505851784028  LUMO = -0.00025439931894  gap/eV = 13.75801
+Initial guess E= -737.311003659614  |g|= 0.0223133
+macro= 0  E= -737.311333569877  delta_E= -0.00032991  |g|= 9.02225e-05  3 KF 14 JK
+macro= 1  E= -737.311333569878  delta_E= -1.36424e-12  |g|= 3.10701e-06  1 KF 2 JK
+Canonicalize SCF orbitals
+macro X = 2  E=-737.311333569878  |g|= 3.10701e-06  total 5 KF 19 JK
+converged SCF energy = -737.311333569878  <S^2> = 24.001594  2S+1 = 9.8491815
+uhf_internal: lowest eigs of H = [0.27258766 0.27262131 0.27263517]
+<class 'pyscf.soscf.newton_ah.SecondOrderDFUHF'> wavefunction is stable in the internal stability analysis
+E(UHF) = -737.3113335699  interaction = -12.2184 mHa (-1.5273 per CN)
+E(UHF) = -737.3113335699  <S^2> = 24.001594 (pure high spin 20.00)  2S+1 = 9.849182
+Mulliken electrons per CN: [13.      12.99999 13.      13.      13.      13.      12.99999 13.     ]
+Mulliken spin per CN:      [1. 1. 1. 1. 1. 1. 1. 1.]
+frozen orbitals: 16
+
+******** <class 'pyscf.cc.dfuccsd.UCCSD'> ********
+CC2 = 0
+CCSD nocc = (np.int64(40), np.int64(32)), nmo = (128, 128)
+frozen orbitals 16
+max_cycle = 200
+direct = 0
+conv_tol = 1e-06
+conv_tol_normt = 1e-05
+diis_space = 6
+diis_start_cycle = 0
+diis_start_energy_diff = 1e+09
+max_memory 200000 MB (current use 388 MB)
+    CPU time for DF-UCCSD integral transformation    116.05 sec, wall time      1.81 sec
+Init t2, MP2 energy = -1.19681173371932
+    CPU time for init mp2      9.59 sec, wall time      0.36 sec
+Init E_corr(UCCSD) = -1.1968117337223
+cycle = 1  E_corr(UCCSD) = -1.21329745253118  dE = -0.0164857188  norm(t1,t2) = 0.321116
+    CPU time for UCCSD iter   1422.18 sec, wall time     23.33 sec
+cycle = 2  E_corr(UCCSD) = -1.30999029474499  dE = -0.0966928422  norm(t1,t2) = 0.190598
+    CPU time for UCCSD iter   1391.92 sec, wall time     22.91 sec
+cycle = 3  E_corr(UCCSD) = -1.43738187479624  dE = -0.12739158  norm(t1,t2) = 0.155404
+    CPU time for UCCSD iter   1390.93 sec, wall time     22.92 sec
+cycle = 4  E_corr(UCCSD) = -1.52339770187707  dE = -0.0860158271  norm(t1,t2) = 0.0682553
+    CPU time for UCCSD iter   1387.66 sec, wall time     22.91 sec
+cycle = 5  E_corr(UCCSD) = -1.51844233727324  dE = 0.0049553646  norm(t1,t2) = 0.037883
+    CPU time for UCCSD iter   1389.14 sec, wall time     22.97 sec
+cycle = 6  E_corr(UCCSD) = -1.53349503835604  dE = -0.0150527011  norm(t1,t2) = 0.0196715
+    CPU time for UCCSD iter   1406.61 sec, wall time     23.29 sec
+cycle = 7  E_corr(UCCSD) = -1.53356494201821  dE = -6.99036622e-05  norm(t1,t2) = 0.0110904
+    CPU time for UCCSD iter   1392.75 sec, wall time     23.10 sec
+cycle = 8  E_corr(UCCSD) = -1.53314190155813  dE = 0.00042304046  norm(t1,t2) = 0.00492328
+    CPU time for UCCSD iter   1390.85 sec, wall time     22.98 sec
+cycle = 9  E_corr(UCCSD) = -1.5336263888282  dE = -0.00048448727  norm(t1,t2) = 0.00295525
+    CPU time for UCCSD iter   1385.89 sec, wall time     22.90 sec
+cycle = 10  E_corr(UCCSD) = -1.53370075898737  dE = -7.43701592e-05  norm(t1,t2) = 0.00147864
+    CPU time for UCCSD iter   1386.19 sec, wall time     22.89 sec
+cycle = 11  E_corr(UCCSD) = -1.5335579073233  dE = 0.000142851664  norm(t1,t2) = 0.0006791
+    CPU time for UCCSD iter   1389.34 sec, wall time     22.94 sec
+cycle = 12  E_corr(UCCSD) = -1.53330359581977  dE = 0.000254311504  norm(t1,t2) = 0.000324578
+    CPU time for UCCSD iter   1387.32 sec, wall time     22.91 sec
+cycle = 13  E_corr(UCCSD) = -1.53324592896204  dE = 5.76668577e-05  norm(t1,t2) = 0.00010343
+    CPU time for UCCSD iter   1386.96 sec, wall time     22.91 sec
+cycle = 14  E_corr(UCCSD) = -1.53321881134653  dE = 2.71176155e-05  norm(t1,t2) = 5.51163e-05
+    CPU time for UCCSD iter   1390.08 sec, wall time     22.95 sec
+cycle = 15  E_corr(UCCSD) = -1.53319821437364  dE = 2.05969729e-05  norm(t1,t2) = 3.67264e-05
+    CPU time for UCCSD iter   1390.51 sec, wall time     22.96 sec
+cycle = 16  E_corr(UCCSD) = -1.5331934532193  dE = 4.76115434e-06  norm(t1,t2) = 2.16198e-05
+    CPU time for UCCSD iter   1391.31 sec, wall time     22.97 sec
+cycle = 17  E_corr(UCCSD) = -1.53319216394454  dE = 1.28927477e-06  norm(t1,t2) = 1.20235e-05
+    CPU time for UCCSD iter   1388.63 sec, wall time     22.91 sec
+cycle = 18  E_corr(UCCSD) = -1.53319045865212  dE = 1.70529241e-06  norm(t1,t2) = 7.73657e-06
+    CPU time for UCCSD iter   1390.58 sec, wall time     22.96 sec
+cycle = 19  E_corr(UCCSD) = -1.53318935335363  dE = 1.10529849e-06  norm(t1,t2) = 5.29367e-06
+    CPU time for UCCSD iter   1388.43 sec, wall time     22.93 sec
+cycle = 20  E_corr(UCCSD) = -1.53318863497983  dE = 7.18373807e-07  norm(t1,t2) = 3.97356e-06
+    CPU time for UCCSD iter   1390.43 sec, wall time     22.96 sec
+    CPU time for UCCSD  27837.71 sec, wall time    459.60 sec
+UCCSD converged
+E(UCCSD) = -738.844522204858  E_corr = -1.533188634979827
+E(UCCSD) = -738.8445222049  E_corr = -1.5331886350  (-0.1916485794 per CN)
+JAX sees 4 device(s): [CudaDevice(id=0), CudaDevice(id=1), CudaDevice(id=2), CudaDevice(id=3)]
+
+    ████████╗██████╗  ██████╗ ████████╗
+    ╚══██╔══╝██╔══██╗██╔═══██╗╚══██╔══╝
+       ██║   ██████╔╝██║   ██║   ██║
+       ██║   ██╔══██╗██║   ██║   ██║
+       ██║   ██║  ██║╚██████╔╝   ██║
+       ╚═╝   ╚═╝  ╚═╝ ╚═════╝    ╚═╝
+  Trotter-propagated Random Orbital Trajectories
+differentiable auxiliary-field quantum Monte Carlo
+
+******** Runtime ********
+ run_started     = 2026-11-27 16:14:22 PST (UTC-08:00)
+ hostname        = nid008453
+ system          = Linux 6.4.0-150600.23.143_15.0.50-cray_shasta_c
+ machine         = x86_64
+ processor       = x86_64
+ cpu_count       = 128
+ jax_version     = 0.8.2
+ jaxlib_version  = 0.8.2
+ jax_backend     = gpu
+ jax_devices     = 4 local / 4 global
+ jax_process     = 0 / 1
+ jax_device_kind = 4 x gpu (NVIDIA A100-SXM4-80GB)
+ git_root        = /global/common/software/jcap/zhyichi/trot
+ git_branch      = stoccsd-guide
+ git_commit      = a232f5c154b8538046a36162cd0e7ff853b31ee4
+ git_status      = clean
+
+[stage] building unrestricted Hamiltonian...
+[stage] cholesky from density fitting (n_aux=1120), max_error=1e-05 ...
+[stage] density fitting: nchol=719 in 2.37s
+[stage] projected chol into the alpha/beta bases (144, 144 orbitals) in 0.18s
+[stage] uchol ham ready: norb=(128, 128) nchol=719 nelec=(40, 32) frozen=(16, 16) h0=-386.4357956240
+[stage] Hamiltonian ready in 2.62s | norb=(128, 128) nchol=719
+[stage] building trial input...
+[stage] trial input ready in 0.00s | kind=uhf
+[setup] building trial bundle (uhf, uchol)...
+[setup] trial bundle ready in 0.28s | kind=uhf (uchol)
+[setup] preparing runtime Hamiltonian (uchol)...
+[setup] runtime Hamiltonian ready in 0.26s | norb=(128, 128)
+
+******** AFQMC ********
+ nfrozen         = (16, 16)
+ nelec           = (40, 32)
+ norb            = (128, 128)
+ nchol           = 719
+ walker_kind     = unrestricted
+ source_kind     = cc
+ chol_cut        = 1e-05
+ cache           = None
+ mixed_precision = True
+   guide           = True
+   trial           = True
+
+ guide           = uhf
+   overlap_kernel    = trial/uhf.py:overlap_u
+   force_bias_kernel = meas/uhf_uh.py:force_bias_kernel_uw_uh
+   energy_kernel     = meas/uhf_uh.py:energy_kernel_uw_uh
+ trial           = upt2ccsd_bar
+   overlap_kernel    = trial/upt2ccsd_uh.py:overlap_u
+   energy_kernel     = meas/upt2ccsd_bar_uh.py:energy_kernel_uw_uh_bar
+   components        = ('theta', 'electronic_0', 'h_t')
+   energy_fn         = meas/pt2ccsd.py:combine_first_order_energy
+
+ trial_meas_cfg  = Pt2ccsdChunkMeasCfg
+  mixed_real_dtype            = float32
+  mixed_complex_dtype         = complex64
+  mixed_real_dtype_testing    = float32
+  mixed_complex_dtype_testing = complex64
+  nchol_chunk                 = 719
+  nchol_chunk_used            = 719
+
+ chunk_plan      = ChunkPlan
+  nchol_chunk       = 719  (1 steps over 719 + 0 padded)
+  n_chunks          = 1
+  walkers_in_flight = 75
+  memory_resident   = 884.9 MB
+  memory_per_walker = 122.98 MB  (6.74 MB + 719 x 165.5 KB)
+  memory_walkers    = 9223.1 MB  (75 walkers in flight)
+  memory_used       = 12142.3 MB
+  memory_budget     = 62081.1 MB
+  note              = whole cholesky tensor fits in one step; xla: 6 compiles
+
+ guide energy    = 719 cholesky vectors per step (the trial's)
+
+ tau_eql         = 50 (n_eql_blocks = 200, tau reached = 50)
+
+ QmcParams:
+  dt                      = 0.005
+  n_chunks                = 1
+  n_exp_terms             = 6
+  n_prop_steps            = 50
+  n_blocks                = 4000
+  n_walkers               = 300
+  seed                    = 7
+  auto_n_chunks           = True
+  pop_control_damping     = 0.1
+  weight_floor            = 0.001
+  weight_cap              = 100.0
+  shift_ema               = 0.1
+  n_eql_blocks            = 200
+  error_method            = blocking
+  mixed_outlier           = clamp
+  local_cholesky_sampling = True
+
+
+Equilibration:
+E_Trial is not measured till the sampling phase
+
+        block     tau     Guide_E_blk   Guide_W_blk      Trial_E_blk   Trial_W_blk        nodes      t[s]
+[eql    0/200]    0.00  -737.3112876112  3.000000e+02  -738.8444728178  3.000000e+02           0       0.0
+[eql   40/200]   10.00  -738.7034742191  3.028525e+02               -             -           6      14.3
+[eql   80/200]   20.00  -738.9316401060  2.954948e+02               -             -          50      23.9
+[eql  120/200]   30.00  -738.9663137090  2.941907e+02               -             -         109      30.3
+[eql  160/200]   40.00  -739.0103047026  2.941030e+02               -             -         171      36.6
+[eql  200/200]   50.00  -738.9908057698  2.939827e+02               -             -         215      43.0
+
+Sampling:
+
+        block     Guide_E_avg  Guide_E_err       Guide_W     Trial_E_avg  Trial_E_err       nodes    dt[s/bl]     t[s]
+[blk  400/4000]  -738.9953649507   5.163e-03  2.939828e+02  -738.8917094138   4.700e-03         743      0.479     191.5
+[blk  800/4000]  -738.9983934514   4.116e-03  2.939849e+02  -738.8950431375   3.357e-03        1339      0.358     334.8
+[blk 1200/4000]  -739.0014423821   3.304e-03  2.939867e+02  -738.8988312232   3.207e-03        1950      0.355     476.9
+[blk 1600/4000]  -739.0024704625   2.479e-03  2.939274e+02  -738.8984053787   2.267e-03        2567      0.357     619.9
+[blk 2000/4000]  -739.0018182250   2.729e-03  2.939231e+02  -738.9004565178   2.065e-03        3134      0.354     761.6
+[blk 2400/4000]  -739.0008796257   2.024e-03  2.939008e+02  -738.9007858414   2.481e-03        3787      0.359     905.1
+[blk 2800/4000]  -739.0005246455   2.066e-03  2.939045e+02  -738.9004697467   1.973e-03        4387      0.355    1047.2
+[blk 3200/4000]  -739.0007192071   1.661e-03  2.939020e+02  -738.9002204007   1.554e-03        4971      0.358    1190.4
+[blk 3600/4000]  -738.9997814914   1.949e-03  2.938927e+02  -738.8996551150   1.737e-03        5603      0.355    1332.3
+[blk 4000/4000]  -739.0011012915   1.847e-03  2.938888e+02  -738.9000514373   1.760e-03        6191      0.357    1475.0
+
+Rejected 0 guide outlier blocks.
+Rejected 2 AFQMC/upt2ccsd_bar outlier blocks.
+
+Final analysis of the guide energy:
+  mean                    = -739.001101291458
+  Gamma SE                 = 1.655451e-03
+  Gamma reliable          = yes
+  Gamma window W          = 12
+  tau_int                 = 1.7249474727210152
+  effective samples       = 1159.4555959696
+  Blocking SE [primary]    = 1.847398e-03
+  Blocking B              = 200
+  Blocking selection      = near_maximum_fallback (plateau_found=False)
+  Reported method         = blocking (reliable=no)
+
+Final analysis of the AFQMC/upt2ccsd_bar energy:
+  mean                    = -738.900464581363
+  Gamma SE                 = 1.484631e-03
+  Gamma reliable          = yes
+  Gamma window W          = 6
+  tau_int                 = 0.8261138787082097
+  effective samples       = 2419.763245142215
+  Blocking SE [primary]    = 1.396532e-03
+  Blocking B              = 5
+  Blocking selection      = plateau (plateau_found=True)
+  Reported method         = blocking (reliable=yes)
+
+AFQMC/upt2ccsd_bar energy = -738.900465 +/- 0.001397 (1-sigma, blocking)
+AFQMC/pt2CCSD (uhf guide)  energy: -738.900465 +/- 0.001397
+  guide energy: -739.001101 +/- 0.001847
+  <trial|phi>/<guide|phi> = sum(wp)/sum(w) = 10.042998 +/- 0.043671
+
+    ████████╗██████╗  ██████╗ ████████╗
+    ╚══██╔══╝██╔══██╗██╔═══██╗╚══██╔══╝
+       ██║   ██████╔╝██║   ██║   ██║
+       ██║   ██╔══██╗██║   ██║   ██║
+       ██║   ██║  ██║╚██████╔╝   ██║
+       ╚═╝   ╚═╝  ╚═╝ ╚═════╝    ╚═╝
+  Trotter-propagated Random Orbital Trajectories
+differentiable auxiliary-field quantum Monte Carlo
+
+******** Runtime ********
+ run_started     = 2026-11-27 16:39:31 PST (UTC-08:00)
+ hostname        = nid008453
+ system          = Linux 6.4.0-150600.23.143_15.0.50-cray_shasta_c
+ machine         = x86_64
+ processor       = x86_64
+ cpu_count       = 128
+ jax_version     = 0.8.2
+ jaxlib_version  = 0.8.2
+ jax_backend     = gpu
+ jax_devices     = 4 local / 4 global
+ jax_process     = 0 / 1
+ jax_device_kind = 4 x gpu (NVIDIA A100-SXM4-80GB)
+ git_root        = /global/common/software/jcap/zhyichi/trot
+ git_branch      = stoccsd-guide
+ git_commit      = a232f5c154b8538046a36162cd0e7ff853b31ee4
+ git_status      = clean
+
+[stage] building unrestricted Hamiltonian...
+[stage] cholesky from density fitting (n_aux=1120), max_error=1e-05 ...
+[stage] density fitting: nchol=719 in 2.32s
+[stage] projected chol into the alpha/beta bases (144, 144 orbitals) in 0.18s
+[stage] uchol ham ready: norb=(128, 128) nchol=719 nelec=(40, 32) frozen=(16, 16) h0=-386.4357956240
+[stage] Hamiltonian ready in 2.58s | norb=(128, 128) nchol=719
+[stage] building trial input...
+[stage] trial input ready in 0.21s | kind=ucisd
+[setup] building trial bundle (ucisd, uchol)...
+[setup] trial bundle ready in 0.24s | kind=ucisd (uchol)
+[setup] preparing runtime Hamiltonian (uchol)...
+[setup] runtime Hamiltonian ready in 0.01s | norb=(128, 128)
+
+******** AFQMC ********
+ nfrozen         = (16, 16)
+ nelec           = (40, 32)
+ norb            = (128, 128)
+ nchol           = 719
+ walker_kind     = unrestricted
+ source_kind     = cc
+ chol_cut        = 1e-05
+ cache           = None
+ mixed_precision = True
+   guide           = True
+   trial           = True
+
+ guide           = ucisd
+   overlap_kernel    = meas/ucisd_uh.py:overlap_uw_uh
+   force_bias_kernel = meas/ucisd_uh.py:force_bias_kernel_uw_uh
+   energy_kernel     = meas/ucisd_uh.py:energy_kernel_uw_uh
+ trial           = upt2ccsd_bar
+   overlap_kernel    = trial/upt2ccsd_uh.py:overlap_u
+   energy_kernel     = meas/upt2ccsd_bar_uh.py:energy_kernel_uw_uh_bar
+   components        = ('theta', 'electronic_0', 'h_t')
+   energy_fn         = meas/pt2ccsd.py:combine_first_order_energy
+
+ trial_meas_cfg  = Pt2ccsdChunkMeasCfg
+  mixed_real_dtype            = float32
+  mixed_complex_dtype         = complex64
+  mixed_real_dtype_testing    = float32
+  mixed_complex_dtype_testing = complex64
+  nchol_chunk                 = 719
+  nchol_chunk_used            = 719
+
+ chunk_plan      = ChunkPlan
+  nchol_chunk       = 719  (1 steps over 719 + 0 padded)
+  n_chunks          = 1
+  walkers_in_flight = 75
+  memory_resident   = 1032.9 MB
+  memory_per_walker = 150.41 MB  (6.12 MB + 719 x 205.5 KB)
+  memory_walkers    = 11280.6 MB  (75 walkers in flight)
+  memory_used       = 14323.5 MB
+  memory_budget     = 62081.1 MB
+  note              = whole cholesky tensor fits in one step; xla: 6 compiles
+
+ guide energy    = 719 cholesky vectors per step (the trial's)
+
+ tau_eql         = 50 (n_eql_blocks = 200, tau reached = 50)
+
+ QmcParams:
+  dt                      = 0.005
+  n_chunks                = 1
+  n_exp_terms             = 6
+  n_prop_steps            = 50
+  n_blocks                = 4000
+  n_walkers               = 300
+  seed                    = 7
+  auto_n_chunks           = True
+  pop_control_damping     = 0.1
+  weight_floor            = 0.001
+  weight_cap              = 100.0
+  shift_ema               = 0.1
+  n_eql_blocks            = 200
+  error_method            = blocking
+  mixed_outlier           = clamp
+  local_cholesky_sampling = True
+
+
+Equilibration:
+E_Trial is not measured till the sampling phase
+
+        block     tau     Guide_E_blk   Guide_W_blk      Trial_E_blk   Trial_W_blk        nodes      t[s]
+[eql    0/200]    0.00  -738.8444585213  3.000000e+02  -738.8444728178  3.000000e+02           0       0.0
+[eql   40/200]   10.00  -738.8092614160  2.973957e+02               -             -           9      25.4
+[eql   80/200]   20.00  -738.9288857724  2.951737e+02               -             -          53      46.4
+[eql  120/200]   30.00  -738.9128214808  2.942198e+02               -             -         113      61.1
+[eql  160/200]   40.00  -738.9289714485  2.940824e+02               -             -         193      75.7
+[eql  200/200]   50.00  -738.9084988278  2.939662e+02               -             -         243      90.4
+
+Sampling:
+
+        block     Guide_E_avg  Guide_E_err       Guide_W     Trial_E_avg  Trial_E_err       nodes    dt[s/bl]     t[s]
+[blk  400/4000]  -738.9243063534   4.819e-03  2.940819e+02  -738.9082352734   4.207e-03         819      0.811     324.4
+[blk  800/4000]  -738.9198616736   4.097e-03  2.941168e+02  -738.9040113865   2.611e-03        1404      0.565     550.4
+[blk 1200/4000]  -738.9198881579   3.318e-03  2.941452e+02  -738.9028306202   2.005e-03        1926      0.562     775.1
+[blk 1600/4000]  -738.9200588371   2.535e-03  2.941538e+02  -738.9021995625   1.768e-03        2478      0.565    1001.0
+[blk 2000/4000]  -738.9198925899   1.928e-03  2.941610e+02  -738.9019262159   1.599e-03        3018      0.561    1225.5
+[blk 2400/4000]  -738.9219505980   2.004e-03  2.941559e+02  -738.9031928517   1.590e-03        3581      0.565    1451.6
+[blk 2800/4000]  -738.9227157045   1.622e-03  2.941489e+02  -738.9034830658   1.301e-03        4099      0.561    1676.2
+[blk 3200/4000]  -738.9229084532   2.355e-03  2.941523e+02  -738.9044279100   1.494e-03        4655      0.565    1902.1
+[blk 3600/4000]  -738.9230055817   1.589e-03  2.941492e+02  -738.9047840823   1.183e-03        5173      0.561    2126.7
+[blk 4000/4000]  -738.9239524262   1.703e-03  2.941422e+02  -738.9052198233   1.268e-03        5760      0.565    2352.7
+
+Rejected 0 guide outlier blocks.
+Rejected 0 AFQMC/upt2ccsd_bar outlier blocks.
+
+Final analysis of the guide energy:
+  mean                    = -738.923952426176
+  Gamma SE                 = 1.571256e-03
+  Gamma reliable          = yes
+  Gamma window W          = 12
+  tau_int                 = 1.7811607763804813
+  effective samples       = 1122.8632622733949
+  Blocking SE [primary]    = 1.703073e-03
+  Blocking B              = 57
+  Blocking selection      = near_maximum_fallback (plateau_found=False)
+  Reported method         = blocking (reliable=no)
+
+Final analysis of the AFQMC/upt2ccsd_bar energy:
+  mean                    = -738.905219823284
+  Gamma SE                 = 1.204032e-03
+  Gamma reliable          = yes
+  Gamma window W          = 6
+  tau_int                 = 0.8938971704317041
+  effective samples       = 2237.393814586199
+  Blocking SE [primary]    = 1.268297e-03
+  Blocking B              = 23
+  Blocking selection      = near_maximum_fallback (plateau_found=False)
+  Reported method         = blocking (reliable=no)
+
+AFQMC/upt2ccsd_bar energy = -738.905220 +/- 0.001268 (1-sigma, blocking)
+AFQMC/pt2CCSD (ucisd guide)  energy: -738.905220 +/- 0.001268
+  guide energy: -738.923952 +/- 0.001703
+  <trial|phi>/<guide|phi> = sum(wp)/sum(w) = 1.250312 +/- 0.002237
+
+ guide  blocks          weight         weightp    Im weightp            weightp/weight                  E(pt2CCSD)
+   uhf    3998      293.888231     2951.518976     -1.07e+01     10.042998 +/- 0.043671     -738.900465 +/- 0.001397
+ ucisd    4000      294.142227      367.769643     -4.64e-01      1.250312 +/- 0.002237     -738.905220 +/- 0.001268
+finished Fri Nov 27 05:19:13 PM PST 2026

@@ -1,0 +1,99 @@
+[lnoafqmc] fragment space: nocc=(26, 21) ncas=(78, 71) ncore=(16, 15)
+[lnoafqmc] effective core and h1 in 0.13s (E_core=-362.8096920120)
+[lnoafqmc] DF tensors in the active spaces (840, 3081), (840, 2556) in 0.13s
+[lnoafqmc] joint cholesky: nchol=484 residual_max=9.91e-06 (cut 1e-05) in 1.41s
+[setup] building trial bundle (uhf, uchol)...
+[setup] trial bundle ready in 0.03s | kind=uhf (uchol)
+[setup] preparing runtime Hamiltonian (uchol)...
+[setup] runtime Hamiltonian ready in 0.17s | norb=(78, 71)
+
+******** LNO fragment 1 [CN_0] ********
+ nactocc         = (26, 21)
+ nactvir         = (52, 50)
+ nfrzocc         = (16, 15)
+ nfrzvir         = (14, 22)
+ lno_thresh      = [3.00e-09, 3.00e-10]
+ E(LNO-MP2)      = -0.14930256
+ E(LNO-CCSD)     = -0.19179529
+ max_error       = 2.45e-04
+ stop_ratio      = 0.7  min_blocks = 300
+ max_memory      = xla  (default)
+
+******** AFQMC ********
+ nfrozen         = (16, 15)
+ nelec           = (26, 21)
+ norb            = (78, 71)
+ nchol           = 484
+ walker_kind     = unrestricted
+ source_kind     = mf
+ chol_cut        = 1e-05
+ cache           = None
+ mixed_precision = True
+   guide           = True
+   trial           = True
+
+ guide           = uhf
+   overlap_kernel    = trial/uhf.py:overlap_u
+   force_bias_kernel = meas/uhf_uh.py:force_bias_kernel_uw_uh
+   energy_kernel     = meas/uhf_uh.py:energy_kernel_uw_uh
+ trial           = upt2ccsd
+   overlap_kernel    = lnoafqmc/trial/upt2ccsd.py:overlap_u
+   energy_kernel     = lnoafqmc/meas/upt2ccsd.py:energy_kernel_uw_uh
+   components        = ('t2frg', 'e0frg', 'e1frg', 'e0')
+   energy_fn         = lnoafqmc/meas/pt2ccsd.py:frag_pt2ccsd_energy_fn
+
+ trial_meas_cfg  = Pt2ccsdChunkMeasCfg
+  mixed_real_dtype            = float32
+  mixed_complex_dtype         = complex64
+  mixed_real_dtype_testing    = float32
+  mixed_complex_dtype_testing = complex64
+  nchol_chunk                 = 484
+  nchol_chunk_used            = 484
+
+ chunk_plan      = ChunkPlan
+  nchol_chunk       = 484  (1 steps over 484 + 0 padded)
+  n_chunks          = 1
+  walkers_in_flight = 75
+  memory_resident   = 183.7 MB
+  memory_per_walker = 49.21 MB  (1.18 MB + 484 x 101.6 KB)
+  memory_walkers    = 3690.9 MB  (75 walkers in flight)
+  memory_used       = 2681.4 MB
+  memory_budget     = 69632.0 MB
+  note              = whole cholesky tensor fits in one step; xla: 6 compiles
+
+ guide energy    = 484 cholesky vectors per step (the trial's)
+
+ QmcParams:
+  dt                      = 0.005
+  n_chunks                = 1
+  n_exp_terms             = 6
+  n_prop_steps            = 50
+  n_blocks                = 2000
+  n_walkers               = 300
+  seed                    = 2029167940
+  auto_n_chunks           = True
+  pop_control_damping     = 0.1
+  weight_floor            = 0.001
+  weight_cap              = 100.0
+  shift_ema               = 0.1
+  n_eql_blocks            = 200
+  error_method            = blocking
+  mixed_outlier           = clamp
+  local_cholesky_sampling = True
+
+
+[frag 1] Equilibration:
+The fragment energy is not measured until the sampling phase
+
+        block     tau     Guide_E_blk   Guide_W_blk      Frag_E_blk    Frag_W_blk       nodes      t[s]
+[eql    0/200]    0.00  -552.9830436294  3.000000e+02   -0.1917946195  3.000000e+02           0       0.0
+[eql   40/200]   10.00  -553.7044820535  3.017415e+02               -             -           7      14.3
+[eql   80/200]   20.00  -553.8135179555  2.979335e+02               -             -          18      25.4
+[eql  120/200]   30.00  -553.8152612607  2.972253e+02               -             -          42      28.9
+[eql  160/200]   40.00  -553.8562417646  2.974890e+02               -             -          60      32.5
+[eql  200/200]   50.00  -553.8436756706  2.971481e+02               -             -          78      36.1
+
+[frag 1] Sampling:
+Early stop once the fragment error < 0.70 x 2.449e-04 = 1.715e-04, after at least 300 blocks
+
+        block     Guide_E_avg  Guide_E_err       Guide_W      Frag_E_avg  Frag_E_err       nodes    dt[s/bl]      t[s]

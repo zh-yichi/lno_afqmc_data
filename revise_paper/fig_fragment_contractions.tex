@@ -1,0 +1,99 @@
+% Two contractions in the same MO/IAO convention as the equations in the text.
+\begin{tikzpicture}[
+  tensor/.style={draw,rounded corners=2pt,minimum width=6.6mm,
+    minimum height=5.2mm,inner sep=1pt,font=\small},
+  chol/.style={tensor,fill=violet!22,draw=violet!65!black},
+  green/.style={tensor,fill=green!18,draw=green!42!black},
+  doubles/.style={tensor,fill=cyan!24,draw=cyan!55!black,minimum width=4.95cm},
+  proj/.style={tensor,fill=orange!25,draw=orange!65!black,minimum width=5.7mm,
+    minimum height=3.7mm,font=\footnotesize},
+  line/.style={draw=black!85,line width=.65pt},
+  idx/.style={font=\footnotesize,inner sep=1pt},
+  rowtitle/.style={anchor=west,font=\small\bfseries},
+  columnhead/.style={font=\small\bfseries},
+  under/.style={font=\footnotesize}
+]
+% The central edge is I, while the two outer edges retain their MO indices.
+\newcommand{\iaobridge}[4]{% x, y midpoint, upper matrix, lower matrix
+  \node[proj] (upperU) at (#1,{#2+.36}) {$#3$};
+  \node[proj] (lowerU) at (#1,{#2-.36}) {$#4$};
+  \draw[line] (upperU) -- node[idx,right,text=orange!45!black] {$\boldsymbol I$} (lowerU);
+}
+\newcommand{\projectarrow}[1]{\begin{scope}[shift={(0,#1)}]
+  \fill[black!66] (-.47,-.068) -- (.10,-.068) -- (.10,-.19) --
+  (.48,0) -- (.10,.19) -- (.10,.068) -- (-.47,.068) -- cycle;
+  \node[font=\small] at (0,.42) {$P^F$};
+\end{scope}}
+\node[columnhead] at (-3.7,3.66) {Canonical};
+\node[columnhead] at (3.7,3.66) {Fragment $F$};
+\draw[black!27] (-6.7,3.39) -- (6.7,3.39);
+\node[rowtitle] at (-6.7,3.04) {(a) HF-like term in $\bar E^{[0]}$};
+\projectarrow{.94}
+
+% Direct and exchange share the same projected (first occupied) leg.
+\foreach \shiftx/\isfrag in {-3.7/0,3.7/1}{
+  \begin{scope}[xshift=\shiftx cm]
+  \foreach \dx/\exchange in {-1.65/0,1.65/1}{
+    \begin{scope}[xshift=\dx cm]
+      \node[green] (G1) at (-.67,2.26) {$G$};
+      \node[chol] (L1) at (-.67,.22) {$\bar L$};
+      \node[chol] (L2) at (.67,.22) {$\bar L$};
+      \draw[line] (L1) -- node[idx,above] {$g$} (L2);
+      \coordinate (Gleg) at ([xshift=-1.7mm]G1.south);
+      \coordinate (Lleg) at ([xshift=-1.7mm]L1.north);
+      \ifnum\isfrag=1
+        \iaobridge{-.84}{1.24}{U}{U^\dagger}
+        \draw[line] (Gleg) -- node[idx,left,xshift=-2pt] {$i$} (upperU);
+        \draw[line] (lowerU) -- node[idx,left,xshift=-2pt] {$k$} (Lleg);
+      \else
+        \draw[line] (Gleg) -- node[idx,left] {$i$} (Lleg);
+      \fi
+      \ifnum\exchange=0
+        \node[green] (G2) at (.67,2.26) {$G$};
+        \draw[line] ([xshift=2.4mm]G1.south) -- node[idx,right] {$a$} ([xshift=2.4mm]L1.north);
+        \draw[line] ([xshift=-1.7mm]G2.south) -- node[idx,left] {$j$} ([xshift=-1.7mm]L2.north);
+        \draw[line] ([xshift=1.7mm]G2.south) -- node[idx,right] {$b$} ([xshift=1.7mm]L2.north);
+        \node[under] at (0,-1.12) {Direct $(+2)$};
+        \node at (0,-1.57) {\ifnum\isfrag=1 $O(n^3+n_I n^2)$\else $O(N^3)$\fi};
+      \else
+        \node[green] (G2) at (0,-.55) {$G$};
+        \draw[line] (G1.south east) -- node[idx,right] {$a$} (L2.north);
+        \draw[line] (L1.south) -- node[idx,left] {$b$} (G2.north west);
+        \draw[line] (L2.south) -- node[idx,right] {$j$} (G2.north east);
+        \node[under] at (0,-1.12) {Exchange $(-1)$};
+        \node at (0,-1.57) {\ifnum\isfrag=1 $O(n_I n^3)$\else $O(N^4)$\fi};
+      \fi
+    \end{scope}
+  }
+  \end{scope}
+}
+\draw[black!27] (-6.7,-1.96) -- (6.7,-1.96);
+\node[rowtitle] at (-6.7,-2.33) {(b) Dominant doubles contraction in $\bar E^{[1]}$};
+\projectarrow{-4.79}
+\foreach \shiftx/\isfrag in {-3.7/0,3.7/1}{
+  \begin{scope}[shift={(\shiftx,-2.93)}]
+    \node[chol] (L1) at (-1.42,0) {$\bar L$};
+    \node[chol] (L2) at (1.42,0) {$\bar L$};
+    \draw[line] (L1) -- node[idx,above] {$g$} (L2);
+    \foreach \x/\name/\symbol/\parent/\edgeindex/\side in
+      {-2.12/G1/G/L1/r/left,-.72/Ga/\Gamma/L1/p/right,
+        .72/G2/G/L2/s/left,2.12/Gb/\Gamma/L2/q/right}{
+      \node[green] (\name) at (\x,-.92) {$\symbol$};
+      \draw[line] (\parent) -- node[idx,\side] {$\edgeindex$} (\name);
+    }
+    \ifnum\isfrag=1
+      \node[doubles] (T) at (0,-3.03) {$t^F$};
+      \iaobridge{-2.12}{-1.97}{U^\dagger}{U}
+      \draw[line] (G1) -- node[idx,left] {$k$} (upperU);
+      \draw[line] (lowerU) -- node[idx,left] {$i$} (lowerU |- T.north);
+      \node at (0,-3.63) {$O(n_I n^4)$};
+    \else
+      \node[doubles] (T) at (0,-3.03) {$t$};
+      \draw[line] (G1) -- node[idx,left] {$i$} (G1 |- T.north);
+      \node at (0,-3.63) {$O(N^5)$};
+    \fi
+    \foreach \name/\edgeindex in {Ga/a,G2/j,Gb/b}
+      \draw[line] (\name) -- node[idx,right] {$\edgeindex$} (\name |- T.north);
+  \end{scope}
+}
+\end{tikzpicture}

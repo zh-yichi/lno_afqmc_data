@@ -1,0 +1,67 @@
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: apsrev4-1.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Database file #1: mainNotes.bib
+Database file #2: ref.bib
+control{REVTEX41Control}, control.key{N/A}, control.author{N/A}, control.editor{N/A}, control.title{N/A}, control.pages{N/A}, control.year{N/A}, control.eprint{N/A}, 
+control{apsrev41Control}, control.key{N/A}, control.author{08}, control.editor{1}, control.title{}, control.pages{0}, control.year{1}, control.eprint{N/A}, 
+Warning--jnrlst (dependency: not reversed) set 1
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+merlin.mbs apsrev4-1.bst 2010-07-25 4.21a (PWD, AO, DPC) hacked
+Control: key (0) 
+Control: author (8) initials jnrlst
+Control: editor formatted (1) identically to author
+Control: production of article title (-1) disabled
+Control: page (0) single
+Control: year (1) truncated
+Control: production of eprint (0) enabled
+You've used 98 entries,
+            5847 wiz_defined-function locations,
+            2173 strings with 33514 characters,
+and the built_in function-call counts, 92177 in all, are:
+= -- 6094
+> -- 2293
+< -- 634
++ -- 748
+- -- 549
+* -- 13913
+:= -- 9198
+add.period$ -- 96
+call.type$ -- 98
+change.case$ -- 386
+chr.to.int$ -- 105
+cite$ -- 98
+duplicate$ -- 8661
+empty$ -- 6879
+format.name$ -- 1360
+if$ -- 18378
+int.to.chr$ -- 2
+int.to.str$ -- 105
+missing$ -- 1150
+newline$ -- 340
+num.names$ -- 288
+pop$ -- 3753
+preamble$ -- 1
+purify$ -- 480
+quote$ -- 0
+skip$ -- 3396
+stack$ -- 0
+substring$ -- 2400
+swap$ -- 8054
+text.length$ -- 266
+text.prefix$ -- 0
+top$ -- 10
+type$ -- 1333
+warning$ -- 1
+while$ -- 291
+width$ -- 0
+write$ -- 817
+(There was 1 warning)

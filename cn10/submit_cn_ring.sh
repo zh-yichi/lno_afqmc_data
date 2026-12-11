@@ -20,9 +20,7 @@
 # each guide writes afqmc_<guide>.json when it finishes. Submit from the directory holding
 # run_cn_ring.py.
 #
-#   sbatch submit_cn_ring.sh                                both guides
-#   GUIDES=ucisd sbatch submit_cn_ring.sh                   one guide
-#   N_BLOCKS=200 sbatch -q debug -t 30 submit_cn_ring.sh    a short test
+#   sbatch submit_cn_ring.sh
 
 # --- environment ---
 unset PYTHONPATH
@@ -40,10 +38,6 @@ export MKL_NUM_THREADS=64
 export PYSCF_TMPDIR=/tmp/pyscf_tmp/$SLURM_JOB_ID
 mkdir -p "$PYSCF_TMPDIR"
 
-# --- the calculation (defaults of run_cn_ring.py unless set at submission) ---
-export N_MOL=${N_MOL:-10}
-export BASIS=${BASIS:-6-31g}
-export GUIDES=${GUIDES:-"uhf ucisd"}
 
 echo "Job $SLURM_JOB_ID on $(hostname) at $(date)"
 nvidia-smi -L

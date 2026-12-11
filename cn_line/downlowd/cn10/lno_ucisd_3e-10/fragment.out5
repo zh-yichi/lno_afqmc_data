@@ -1,0 +1,154 @@
+[lnoafqmc] fragment space: nocc=(45, 35) ncas=(134, 119) ncore=(25, 25)
+[lnoafqmc] effective core and h1 in 0.56s (E_core=-545.4414667476)
+[lnoafqmc] DF tensors in the active spaces (1400, 9045), (1400, 7140) in 0.66s
+[lnoafqmc] joint cholesky: nchol=806 residual_max=1.00e-05 (cut 1e-05) in 11.23s
+[setup] building trial bundle (ucisd, uchol)...
+[setup] trial bundle ready in 0.92s | kind=ucisd (uchol)
+[setup] preparing runtime Hamiltonian (uchol)...
+[setup] runtime Hamiltonian ready in 0.08s | norb=(134, 119)
+
+******** LNO fragment 5 [CN_4] ********
+ nactocc         = (45, 35)
+ nactvir         = (89, 84)
+ nfrzocc         = (25, 25)
+ nfrzvir         = (21, 36)
+ lno_thresh      = [3.00e-09, 3.00e-10]
+ E(LNO-MP2)      = -0.14970209
+ E(LNO-CCSD)     = -0.19161083
+ max_error       = 1.90e-04
+ stop_ratio      = 0.7  min_blocks = 300
+ max_memory      = xla  (default)
+
+******** AFQMC ********
+ nfrozen         = (25, 25)
+ nelec           = (45, 35)
+ norb            = (134, 119)
+ nchol           = 806
+ walker_kind     = unrestricted
+ source_kind     = mf
+ chol_cut        = 1e-05
+ cache           = None
+ mixed_precision = True
+   guide           = True
+   trial           = True
+
+ guide           = ucisd
+   overlap_kernel    = meas/ucisd_uh.py:overlap_uw_uh
+   force_bias_kernel = meas/ucisd_uh.py:force_bias_kernel_uw_uh
+   energy_kernel     = meas/ucisd_uh.py:energy_kernel_uw_uh
+ trial           = upt2ccsd
+   overlap_kernel    = lnoafqmc/trial/upt2ccsd.py:overlap_u
+   energy_kernel     = lnoafqmc/meas/upt2ccsd.py:energy_kernel_uw_uh
+   components        = ('t2frg', 'e0frg', 'e1frg', 'e0')
+   energy_fn         = lnoafqmc/meas/pt2ccsd.py:frag_pt2ccsd_energy_fn
+
+ trial_meas_cfg  = Pt2ccsdChunkMeasCfg
+  mixed_real_dtype            = float32
+  mixed_complex_dtype         = complex64
+  mixed_real_dtype_testing    = float32
+  mixed_complex_dtype_testing = complex64
+  nchol_chunk                 = 806
+  nchol_chunk_used            = 806
+
+ chunk_plan      = ChunkPlan
+  nchol_chunk       = 806  (1 steps over 806 + 0 padded)
+  n_chunks          = 1
+  walkers_in_flight = 75
+  memory_resident   = 968.7 MB
+  memory_per_walker = 202.35 MB  (5.68 MB + 806 x 249.9 KB)
+  memory_walkers    = 15176.5 MB  (75 walkers in flight)
+  memory_used       = 17818.8 MB
+  memory_budget     = 69632.0 MB
+  note              = whole cholesky tensor fits in one step; xla: 6 compiles
+
+ guide energy    = 806 cholesky vectors per step (the trial's)
+
+ QmcParams:
+  dt                      = 0.005
+  n_chunks                = 1
+  n_exp_terms             = 6
+  n_prop_steps            = 50
+  n_blocks                = 2000
+  n_walkers               = 300
+  seed                    = 1241873584
+  auto_n_chunks           = True
+  pop_control_damping     = 0.1
+  weight_floor            = 0.001
+  weight_cap              = 100.0
+  shift_ema               = 0.1
+  n_eql_blocks            = 200
+  error_method            = blocking
+  mixed_outlier           = clamp
+  local_cholesky_sampling = True
+
+
+[frag 5] Equilibration:
+The fragment energy is not measured until the sampling phase
+
+        block     tau     Guide_E_blk   Guide_W_blk      Frag_E_blk    Frag_W_blk       nodes      t[s]
+[eql    0/200]    0.00  -922.9890677293  3.000000e+02   -0.1916213834  3.000000e+02           0       0.0
+[eql   40/200]   10.00  -922.9802383601  2.981811e+02               -             -           5      46.8
+[eql   80/200]   20.00  -923.0148168608  2.960098e+02               -             -          48      86.1
+[eql  120/200]   30.00  -923.0428658357  2.957697e+02               -             -          79     107.7
+[eql  160/200]   40.00  -923.0382630342  2.957319e+02               -             -         105     129.3
+[eql  200/200]   50.00  -923.0676471111  2.955860e+02               -             -         139     150.9
+
+[frag 5] Sampling:
+Early stop once the fragment error < 0.70 x 1.897e-04 = 1.328e-04, after at least 300 blocks
+
+        block     Guide_E_avg  Guide_E_err       Guide_W      Frag_E_avg  Frag_E_err       nodes    dt[s/bl]      t[s]
+[blk  200/2000]  -923.0336616228   3.986e-03  2.957435e+02   -0.2019307426   3.306e-03         302       1.532     306.5
+[blk  400/2000]  -923.0364092647   3.581e-03  2.956615e+02   -0.2011564804   1.843e-03         505       0.724     451.3
+[blk  600/2000]  -923.0398352063   2.804e-03  2.956426e+02   -0.2003910958   1.328e-03         662       0.721     595.5
+[blk  800/2000]  -923.0397838869   2.661e-03  2.956454e+02   -0.2002693771   1.119e-03         854       0.725     740.5
+[blk 1000/2000]  -923.0409632626   2.396e-03  2.956481e+02   -0.2005946859   8.829e-04        1025       0.723     885.1
+[blk 1200/2000]  -923.0417980758   2.376e-03  2.956500e+02   -0.2003188714   8.095e-04        1216       0.722    1029.6
+[blk 1400/2000]  -923.0423660801   1.976e-03  2.956397e+02   -0.2001904381   6.758e-04        1401       0.721    1173.9
+[blk 1600/2000]  -923.0429375039   2.035e-03  2.956259e+02   -0.2002533898   6.053e-04        1589       0.725    1318.9
+[blk 1800/2000]  -923.0415675452   2.021e-03  2.956214e+02   -0.2000419759   5.356e-04        1801       0.724    1463.6
+[blk 2000/2000]  -923.0419732126   1.850e-03  2.956075e+02   -0.1999149055   5.207e-04        1974       0.724    1608.4
+
+[frag 5] Rejected 0 guide outlier blocks.
+[frag 5] Rejected 2 fragment outlier blocks.
+
+[frag 5] Final analysis of the guide energy:
+  mean                    = -923.041973212599
+  Gamma SE                 = 1.708558e-03
+  Gamma reliable          = yes
+  Gamma window W          = 11
+  tau_int                 = 1.8079697203084557
+  effective samples       = 553.1066083503828
+  Blocking SE [primary]    = 1.850338e-03
+  Blocking B              = 34
+  Blocking selection      = near_maximum_fallback (plateau_found=False)
+  Reported method         = blocking (reliable=no)
+
+[frag 5] Final analysis of the AFQMC/pt2CCSD fragment energy:
+  mean                    = -0.199464302946
+  Gamma SE                 = 4.327527e-04
+  Gamma reliable          = yes
+  Gamma window W          = 6
+  tau_int                 = 0.9900442563348864
+  effective samples       = 1009.0458013445455
+  Blocking SE [primary]    = 4.183857e-04
+  Blocking B              = 9
+  Blocking selection      = near_maximum_fallback (plateau_found=False)
+  Reported method         = blocking (reliable=no)
+
+[frag 5] Final AFQMC/guide energy:            -923.041973 +/- 0.001850
+[frag 5] Final AFQMC/pt2CCSD fragment energy: -0.199464 +/- 0.000418 (1-sigma, blocking)
+[frag 5] <t1> = weightp/weight = 0.93485
+[frag 5] Sampling blocks: 2000, wall time 1612.0 s
+device memory: 1362.0 MB in use (+14.0 MB vs before the fragment)
+
+============================== Fragment5 Results ===============================
+	 LNO Fragment CN_4
+--------------------------------------------------------------------------------
+	 LNO-Active Space electrons: [45 35] | orbitals: (134, 119) 
+	 LNO-MP2 Fragment Energy:    -0.14970209 
+	 LNO-CCSD Fragment Energy:   -0.19161083 
+	 LNO-AFQMC Fragment Energy:  -0.19946 +/- 0.00042 
+	 LNO-CCSD Fragment Time:     263.58 
+	 LNO-CCSD Fragment Wait:     0.00 
+	 LNO-AFQMC Fragment Time:    1735.71 
+================================================================================

@@ -1,0 +1,134 @@
+JAX sees 1 device(s): [CudaDevice(id=0)]
+[N20_ucisd] one CN at 1.17 A: E(UHF) = -91.9166569062  <S^2> = 1.3035  E_corr(CCSD) = -0.1478020265  E_corr(FCI) = -0.1514264549  max|t1| = 0.247  max|t2| = 0.141
+[N20_ucisd] product of 20, 2S = 20, nelec = (140, 120): E(UHF) = -1838.3331381250  E_corr(CCSD) = -2.9560405296  built in 1043.8 s
+[N20_ucisd] convergence of the product state: max |F_ov| = 1.1e-07  UCCSD max |t(new) - t| = 7.6e-10
+
+    ████████╗██████╗  ██████╗ ████████╗
+    ╚══██╔══╝██╔══██╗██╔═══██╗╚══██╔══╝
+       ██║   ██████╔╝██║   ██║   ██║
+       ██║   ██╔══██╗██║   ██║   ██║
+       ██║   ██║  ██║╚██████╔╝   ██║
+       ╚═╝   ╚═╝  ╚═╝ ╚═════╝    ╚═╝
+  Trotter-propagated Random Orbital Trajectories
+differentiable auxiliary-field quantum Monte Carlo
+
+******** Runtime ********
+ run_started     = 2026-11-24 23:59:37 CST (UTC-06:00)
+ hostname        = gpue06.delta.ncsa.illinois.edu
+ system          = Linux 5.14.0-570.154.1.el9_6.x86_64
+ machine         = x86_64
+ processor       = x86_64
+ cpu_count       = 96
+ jax_version     = 0.8.2
+ jaxlib_version  = 0.8.2
+ jax_backend     = gpu
+ jax_devices     = 1 local / 1 global
+ jax_process     = 0 / 1
+ jax_device_kind = 1 x gpu (NVIDIA H200)
+ git_root        = /projects/bdka/yzhang65/software/trot
+ git_branch      = stoccsd-guide
+ git_commit      = 34009e799667a3c170cd49d0e2017adf683ab364
+ git_status      = clean
+
+[stage] building unrestricted Hamiltonian...
+[stage] cholesky from density fitting (n_aux=3440), max_error=1e-05 ...
+[stage] density fitting: nchol=800 in 42.19s
+[stage] projected chol into the alpha/beta bases (200, 200 orbitals) in 3.09s
+[stage] uchol ham ready: norb=(160, 160) nchol=800 nelec=(100, 80) frozen=(40, 40) h0=-1359.9217481652
+[stage] Hamiltonian ready in 46.46s | norb=(160, 160) nchol=800
+[stage] building trial input...
+[stage] trial input ready in 5.81s | kind=ucisd
+[setup] building trial bundle (ucisd, uchol)...
+[setup] trial bundle ready in 36.60s | kind=ucisd (uchol)
+[setup] preparing runtime Hamiltonian (uchol)...
+[setup] runtime Hamiltonian ready in 0.29s | norb=(160, 160)
+
+******** AFQMC ********
+ nfrozen         = (40, 40)
+ nelec           = (100, 80)
+ norb            = (160, 160)
+ nchol           = 800
+ walker_kind     = unrestricted
+ source_kind     = cc
+ chol_cut        = 1e-05
+ cache           = None
+ mixed_precision = True
+   guide           = True
+   trial           = True
+ probe           = True
+
+ guide           = ucisd
+   overlap_kernel    = meas/ucisd_uh.py:overlap_uw_uh
+   force_bias_kernel = meas/ucisd_uh.py:force_bias_kernel_uw_uh
+   energy_kernel     = meas/ucisd_uh.py:energy_kernel_uw_uh
+ trial           = upt2ccsd_bar
+   overlap_kernel    = trial/upt2ccsd_uh.py:overlap_u
+   energy_kernel     = meas/upt2ccsd_bar_uh.py:energy_kernel_uw_uh_bar
+   components        = ('theta', 'electronic_0', 'h_t')
+   energy_fn         = meas/pt2ccsd.py:combine_first_order_energy
+
+ trial_meas_cfg  = Pt2ccsdChunkMeasCfg
+  mixed_real_dtype            = float32
+  mixed_complex_dtype         = complex64
+  mixed_real_dtype_testing    = float32
+  mixed_complex_dtype_testing = complex64
+  nchol_chunk                 = 400
+  nchol_chunk_used            = 400
+
+ chunk_plan      = ChunkPlan
+  nchol_chunk       = 400  (2 steps over 800 + 0 padded)
+  n_chunks          = 1
+  walkers_in_flight = 300
+  memory_resident   = 2807.1 MB
+  memory_per_walker = 287.29 MB  (3.74 MB + 400 x 725.9 KB)
+  memory_walkers    = 86186.6 MB  (300 walkers in flight)
+  memory_used       = 88974.2 MB
+  memory_budget     = 109515.8 MB
+  note              = cholesky chunk set by the budget; xla: 6 compiles
+
+ guide energy    = 400 cholesky vectors per step (the trial's)
+
+ tau_eql         = 50 (n_eql_blocks = 200, tau reached = 50)
+
+ QmcParams:
+  dt                      = 0.005
+  n_chunks                = 1
+  n_exp_terms             = 6
+  n_prop_steps            = 50
+  n_blocks                = 2000
+  n_walkers               = 300
+  seed                    = 9201
+  auto_n_chunks           = True
+  pop_control_damping     = 0.1
+  weight_floor            = 0.001
+  weight_cap              = 100.0
+  shift_ema               = 0.1
+  n_eql_blocks            = 200
+  error_method            = blocking
+  mixed_outlier           = clamp
+  local_cholesky_sampling = True
+
+
+Equilibration:
+E_Trial is not measured till the sampling phase
+
+        block     tau     Guide_E_blk   Guide_W_blk      Trial_E_blk   Trial_W_blk        nodes      t[s]            |fb|          rms fb           ln|I|       var ln|I|      cos(theta)
+[eql    0/200]    0.00  -1841.2887339207  3.000000e+02  -1841.2888111520  3.000000e+02           0       0.0               -               -               -               -               -
+[eql   40/200]   10.00  -1840.9449849241  2.933898e+02               -             -          32     479.9    2.9513891870    0.1073263331    1.869007e-03    8.527558e-04    0.9979982930
+[eql   80/200]   20.00  -1841.2540023412  2.898296e+02               -             -         130     868.6    3.5455393214    0.1279662616    3.584621e-03    1.777284e-03    0.9961298468
+[eql  120/200]   30.00  -1841.3959149387  2.878694e+02               -             -         284    1172.2    3.6310368139    0.1310584800    4.197906e-03    2.368973e-03    0.9956039593
+[eql  160/200]   40.00  -1841.3659892269  2.880016e+02               -             -         397    1472.8    3.6022312100    0.1297857800    4.067525e-03    1.140797e-03    0.9957452330
+[eql  200/200]   50.00  -1841.4682521703  2.881413e+02               -             -         537    1773.8    3.6530090970    0.1318775467    4.136895e-03    2.024317e-03    0.9956101036
+
+Sampling:
+
+        block     Guide_E_avg  Guide_E_err       Guide_W     Trial_E_avg  Trial_E_err       nodes    dt[s/bl]     t[s]            |fb|          rms fb           ln|I|       var ln|I|      cos(theta)
+[blk  200/2000]  -1841.4275349002   1.594e-02  2.878471e+02  -1841.2475096509   3.803e-02        1226     27.482    5496.4    3.6273520770    0.1307596612    4.123084e-03    1.463179e-03    0.9956863210
+[blk  400/2000]  -1841.4134397615   1.122e-02  2.877448e+02  -1841.2521956552   2.332e-02        1895     17.962    9088.7    3.6284001163    0.1308913961    4.162957e-03    3.132985e-03    0.9956447629
+[blk  600/2000]  -1841.4140427717   7.868e-03  2.876626e+02  -1841.2583959441   1.666e-02        2534     17.988   12686.2    3.6295940356    0.1309353254    4.162575e-03    2.763671e-03    0.9956389980
+[blk  800/2000]  -1841.4157615570   6.514e-03  2.876764e+02  -1841.2578342182   1.296e-02        3186     17.954   16277.1    3.6309783456    0.1309975154    4.160844e-03    2.702731e-03    0.9956401345
+[blk 1000/2000]  -1841.4156096820   5.545e-03  2.876483e+02  -1841.3590362256   9.922e-02        3803     17.978   19872.7    3.6291480565    0.1309125074    4.154313e-03    2.566836e-03    0.9956512564
+[blk 1200/2000]  -1841.4153518846   4.605e-03  2.876438e+02  -1841.3435551095   8.194e-02        4459     17.929   23458.5    3.6306085449    0.1309814111    4.156702e-03    2.573195e-03    0.9956457053
+[blk 1400/2000]  -1841.4149617258   4.851e-03  2.876637e+02  -1841.3336757429   7.029e-02        5153     17.928   27044.2    3.6314958731    0.1310309980    4.157474e-03    2.576148e-03    0.9956420886
+[blk 1600/2000]  -1841.4177709324   5.574e-03  2.876895e+02  -1841.3267371730   6.152e-02        5739     17.962   30636.5    3.6318822171    0.1310492731    4.146922e-03    2.476621e-03    0.9956491780
+[blk 1800/2000]  -1841.4215338998   4.985e-03  2.877157e+02  -1841.3201289816   5.510e-02        6335     17.923   34221.2    3.6324418570    0.1310700775    4.140815e-03    2.492474e-03    0.9956569068

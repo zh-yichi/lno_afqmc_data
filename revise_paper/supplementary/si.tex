@@ -1,0 +1,1237 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{braket}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{siunitx}
+\usepackage{float}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\newcommand{\dmp}{\Delta_{\text{MP2}}}
+\emergencystretch=2em
+
+\title{Supplementary Material\\[0.4em]
+\large Exploiting the Locality of Electron Correlation in Auxiliary-Field Quantum
+Monte Carlo with Perturbative Coupled-Cluster Trial Wavefunctions}
+\author{Yichi Zhang\,$^{1,\ast}$ \and Sandeep Sharma\,$^{2,3,4,\dagger}$}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+$^{1}$Department of Physics, University of Colorado, Boulder, CO 80302, USA \\
+$^{2}$Department of Chemistry, University of Colorado, Boulder, CO 80302, USA \\
+$^{3}$Division of Chemistry and Chemical Engineering, California Institute of
+Technology, Pasadena, California 91125, USA \\
+$^{4}$Marcus Center for Theoretical Chemistry, Pasadena, CA 91125, USA \\[0.5em]
+$^{\ast}$\href{mailto:zhangych98@gmail.com}{zhangych98@gmail.com} \qquad
+$^{\dagger}$\href{mailto:sanshar@gmail.com}{sanshar@gmail.com}
+\end{center}
+
+\vspace{1em}
+
+\tableofcontents
+\clearpage
+
+\section{Derivation of the LNO-AFQMC/pt2CCSD energy}
+\label{sec:si-deriv}
+
+This section derives the fragment energy expressions of LNO-AFQMC/pt2CCSD that are summarized in Sec.~II\,B of the main text. As in the main text, $\Psi_0$ is the HF determinant, $\phi$ is a walker with weight $w_\phi$, $T_1$ and $T_2$ are the CCSD singles and doubles operators, $i,j,k$ ($a,b$; $p,q,r,s$) label occupied (virtual; general) orbitals, and $v_{pqrs} = (pq|rs)$. The derivation uses spin-restricted orbitals; all orbital indices are spatial, and the trace over the spin degree of freedom is implied. The spin-unrestricted equations have the same structure, with one fragment projector for each spin.
+
+\subsection{Similarity transformation}
+
+The AFQMC/pt2CCSD energy [Eqs.~(13) and (14) of the main text] is built from the local energies
+\begin{equation}
+    \tilde{E}_{n,m}(\phi) = \frac{\braket{e^{T_1}\Psi_0|(T_2^{\dagger})^n H^m|\phi}}{\braket{e^{T_1}\Psi_0|\phi}}.
+    \label{eq:si-emn-tilde}
+\end{equation}
+Because $e^{T_1}$ is applied to the bra exactly, only $T_2$ is treated perturbatively. However, $e^{T_1}\ket{\Psi_0}$ mixes the occupied and virtual orbitals of the HF reference, which makes it difficult to project out the fragment energy with LNOs. We therefore move $e^{T_1}$ to the right by inserting $e^{-T_1^\dagger}e^{T_1^\dagger} = 1$ between all operators (note that $[T_1^\dagger, T_2^\dagger] = 0$) and obtain
+\begin{equation}
+    \bar{E}_{n,m}(\phi)
+    = \frac{\braket{\Psi_0|(T_2^{\dagger})^n \bar{H}^m|\bar{\phi}}}{\braket{\Psi_0|\bar{\phi}}} \equiv \tilde{E}_{n,m}(\phi),
+    \qquad
+    \bar{H} = e^{T^\dagger_1} H e^{-T^\dagger_1},
+    \qquad
+    \ket{\bar{\phi}} = e^{T^\dagger_1} \ket{\phi},
+    \label{eq:si-emn-bar}
+\end{equation}
+which is Eq.~(11) of the main text.
+
+The transformation is exact and does not change the scaling of the computation. To evaluate it, we define $a^\dagger_p(\theta) = e^{\theta T^\dagger_1} a^\dagger_p e^{-\theta T^\dagger_1}$. Using $[a^\dagger_r a_s,a^\dagger_p] = \delta_{ps}a^\dagger_r$, we find
+\begin{equation}
+    \partial_\theta a^\dagger_p(\theta) = e^{\theta T^\dagger_1}[T^\dagger_1, a^\dagger_p] e^{-\theta T^\dagger_1}
+    = \sum_r t_{rp}\, a^\dagger_r(\theta),
+\end{equation}
+where $t_{rp}$ is the matrix of $T_1$ amplitudes. Integrating from $\theta = 0$ to 1 gives
+\begin{equation}
+    e^{T^\dagger_1} a^\dagger_p e^{-T^\dagger_1} = \sum_r \left[e^{t}\right]_{rp} a^\dagger_r,
+    \qquad
+    e^{T^\dagger_1} a_p e^{-T^\dagger_1} = \sum_r \left[e^{-t}\right]_{pr} a_r .
+    \label{eq:si-op-transform}
+\end{equation}
+where the transformation of $a_p$ follows in the same way from $[a^\dagger_r a_s,a_p] = -\delta_{pr}a_s$. The transformed Hamiltonian can therefore be written as
+\begin{equation}
+    \bar H = h_0 + \sum_{pq}\bar h_{pq}\, a^\dagger_p a_q + \frac{1}{2}\sum_{pqrs} \bar v_{pqrs}\, a^\dagger_p a^\dagger_r a_s a_q,
+\end{equation}
+with the scalar term $h_0$ unchanged and the integrals
+\begin{equation}
+\begin{split}
+    \bar{h}_{pq} = & \sum_{p'q'} \left[e^{t}\right]_{pp'} h_{p'q'} \left[e^{-t}\right]_{q'q}, \\
+    \bar{v}_{pqrs} = & \sum_{p'q'r's'} \left[e^{t}\right]_{pp'}\left[e^{t}\right]_{rr'} v_{p'q'r's'} \left[e^{-t}\right]_{q'q}\left[e^{-t}\right]_{s's}.
+\end{split}
+    \label{eq:si-int-transform}
+\end{equation}
+By the Thouless theorem (or the first relation of Eq.~\eqref{eq:si-op-transform}), the exponential of a one-body operator acting on a single determinant gives another single determinant, and the orbital coefficient matrix of the walker transforms as $\bar\phi = e^{t}\phi$.
+
+To build LNO-AFQMC/pt2CCSD, we need a fragment partitioning of the local energies
+\begin{equation}
+    \bar{E}_{0,1}(\phi) = \frac{\braket{\Psi_0|\bar{H}|\bar{\phi}}}{\braket{\Psi_0|\bar{\phi}}}, \quad\quad \bar{E}_{1,0}(\phi) = \frac{\braket{\Psi_0|T_2^\dagger|\bar{\phi}}}{\braket{\Psi_0|\bar{\phi}}}, \quad \text{and} \quad \bar{E}_{1,1}(\phi) = \frac{\braket{\Psi_0|T_2^\dagger\bar{H}|\bar{\phi}}}{\braket{\Psi_0|\bar{\phi}}}.
+\end{equation}
+
+\subsection{Wick expansion with the HF bra}
+
+Every determinant with $\braket{\Psi_0|\bar\phi}\neq 0$ can be written in the Thouless form
+\begin{equation}
+    \frac{\ket{\bar\phi}}{\braket{\Psi_0|\bar\phi}} = \exp\Big(\sum_{ia} G_{ia} E_{ai}\Big)\ket{\Psi_0},
+    \qquad
+    G_{pq} = \frac{\braket{\Psi_0|a^\dagger_{p\sigma} a_{q\sigma}|\bar{\phi}}}{\braket{\Psi_0|\bar{\phi}}},
+    \label{eq:si-thouless}
+\end{equation}
+where $E_{ai}=\sum_\sigma a^\dagger_{a\sigma}a_{i\sigma}$ and $G$ is the mixed Green's function of either spin. Because $\bar H$ contains at most two-body terms, only excitations up to doubles contribute to $\bar E_{0,1}$,
+\begin{equation}
+    \bar{E}_{0,1}(\phi)
+    = \Big\langle \Psi_0\Big|\bar{H}\Big(1+\sum_{ia} G_{ia} E_{ai}+\frac{1}{2}\sum_{ijab} G_{ia}G_{jb} E_{ai}E_{bj}\Big)\Big|\Psi_0\Big\rangle
+    \equiv \bar{E}^{(0)}_{0,1} + \bar{E}^{(1)}_{0,1}(\phi) + \bar{E}^{(2)}_{0,1}(\phi).
+    \label{eq:si-e01}
+\end{equation}
+The three terms are evaluated as follows.
+
+\paragraph{Reference term.} Since $e^{-T_1^\dagger}\ket{\Psi_0} = \ket{\Psi_0}$, we have $\bar{E}^{(0)}_{0,1} = \braket{\Psi_0|e^{T_1^\dagger}H|\Psi_0}$. The term linear in $T_1^\dagger$ vanishes by Brillouin's theorem, and the quadratic term gives
+\begin{equation}
+    \bar{E}^{(0)}_{0,1} = E_0 + \sum_{ijab} t_{ia}t_{jb}(2v_{iajb} - v_{ibja}),
+    \label{eq:si-e01-0}
+\end{equation}
+where $E_0$ is the HF energy. The reference term does not depend on the walker.
+
+\paragraph{Singles term.} The term linear in $G$ is
+\begin{equation}
+    \bar{E}^{(1)}_{0,1}(\phi) = 2\sum_{ia} \bar{f}_{ia}\, G_{ia},
+    \qquad
+    \bar{f}_{ia} = \bar{h}_{ia} + \sum_j (2\bar{v}_{iajj} - \bar{v}_{ijja}).
+    \label{eq:si-e01-1}
+\end{equation}
+Unlike in AFQMC/HF, this term survives because $\Psi_0$ is not stationary with respect to $\bar H$ unless $T_1 = 0$.
+
+\paragraph{Doubles term.} The term quadratic in $G$ is
+\begin{equation}
+    \bar{E}^{(2)}_{0,1}(\phi) = \sum_{ijab} G_{ia}G_{jb}(2\bar{v}_{iajb} - \bar{v}_{ibja}),
+    \label{eq:si-e01-2}
+\end{equation}
+which is the AFQMC/HF correlation energy with the transformed walker and integrals.
+
+For the terms that contain $T_2^\dagger = \frac{1}{2}\sum_{ijab} t_{iajb}\, E_{ia}E_{jb}$, the generalized Wick theorem gives sums of determinants of $G$ and of the modified Green's function $\Gamma_{pa} = G_{pa} - \delta_{pa}$. For the overlap term,
+\begin{equation}
+    \bar{E}_{1,0}(\phi) = \sum_{ijab} t_{iajb}
+    \begin{vmatrix}
+    G_{ia} & G_{ib} \\
+    G_{ja} & G_{jb}
+    \end{vmatrix},
+    \qquad
+    \begin{vmatrix}
+    G_{ia} & G_{ib} \\
+    G_{ja} & G_{jb}
+    \end{vmatrix}
+    \equiv 2G_{ia}G_{jb} - G_{ib}G_{ja},
+    \label{eq:si-e10}
+\end{equation}
+where, here and below, the determinants are spin-traced as in Eq.~\eqref{eq:si-e10}, and the higher-rank determinants are the analogous sums over the spin assignments of their rows. For the energy term,
+\begin{equation}
+\begin{split}
+    \bar{E}_{1,1}(\phi) = \sum_{ijab} t_{iajb} \Bigg\{ &
+    h_0 \begin{vmatrix}
+    G_{ia} & G_{ib} \\
+    G_{ja} & G_{jb}
+    \end{vmatrix}
+    + \sum_{pq} \bar{h}_{pq}
+    \begin{vmatrix}
+    G_{ia}      & G_{ib}      & G_{iq} \\
+    G_{ja}      & G_{jb}      & G_{jq} \\
+    \Gamma_{pa} & \Gamma_{pb} & G_{pq}
+    \end{vmatrix} \\
+    & + \frac{1}{2} \sum_{pqrs} \bar{v}_{prqs}
+    \begin{vmatrix}
+    G_{ia}      & G_{ib}      & G_{ir} & G_{is} \\
+    G_{ja}      & G_{jb}      & G_{jr} & G_{js} \\
+    \Gamma_{pa} & \Gamma_{pb} & G_{pr} & G_{ps} \\
+    \Gamma_{qa} & \Gamma_{qb} & G_{qr} & G_{qs}
+    \end{vmatrix}
+    \Bigg\}.
+\end{split}
+    \label{eq:si-e11}
+\end{equation}
+Expanding the last determinant generates all contractions between $T_2^\dagger$ and the two-body part of $\bar H$; the most expensive one is shown in Fig.~1(b) of the main text.
+
+\subsection{Fragment partitioning}
+
+In each of Eqs.~\eqref{eq:si-e01-0}--\eqref{eq:si-e11}, the first occupied index $i$ is carried by one amplitude or Green's function and by one integral or second Green's function. Inserting $\delta_{ik} = \sum_F P^F_{ik}$ on that index, with the fragment projector
+\begin{equation}
+    P^F_{ik} = \sum_{I\in F} U_{iI}U^\dagger_{Ik},
+\end{equation}
+splits every term into fragment contributions in the same way as the CCSD energy [Eq.~(7) of the main text]:
+\begin{align}
+    \bar{E}^{(0),F}_{0,1} &= \sum_{ikjab} P^{F}_{ik}\, t_{ia}t_{jb}(2v_{kajb} - v_{kbja}), \label{eq:si-f0}\\
+    \bar{E}^{(1),F}_{0,1}(\phi) &= 2\sum_{ika} P^F_{ik}\, G_{ia} \bar{f}_{ka}, \label{eq:si-f1}\\
+    \bar{E}^{(2),F}_{0,1}(\phi) &= \sum_{ikjab} P^F_{ik}\, G_{ia}G_{jb}(2\bar{v}_{kajb} - \bar{v}_{kbja}), \label{eq:si-f2}\\
+    \bar{E}^{F}_{1,0}(\phi) &= \sum_{ikjab} P^F_{ik}\, t_{iajb}
+    \begin{vmatrix}
+    G_{ka} & G_{kb} \\
+    G_{ja} & G_{jb}
+    \end{vmatrix}, \label{eq:si-f01}\\
+    \bar{E}^{F}_{1,1}(\phi) &= \sum_{ikjab} P^F_{ik}\, t_{iajb} \Bigg\{h_0 \begin{vmatrix}
+    G_{ka} & G_{kb} \\
+    G_{ja} & G_{jb}
+    \end{vmatrix}
+    + \sum_{pq} \bar{h}_{pq}
+    \begin{vmatrix}
+    G_{ka}      & G_{kb}      & G_{kq} \\
+    G_{ja}      & G_{jb}      & G_{jq} \\
+    \Gamma_{pa} & \Gamma_{pb} & G_{pq}
+    \end{vmatrix} \nonumber\\
+    & + \frac{1}{2} \sum_{pqrs} \bar{v}_{prqs}
+    \begin{vmatrix}
+    G_{ka}      & G_{kb}      & G_{kr} & G_{ks} \\
+    G_{ja}      & G_{jb}      & G_{jr} & G_{js} \\
+    \Gamma_{pa} & \Gamma_{pb} & G_{pr} & G_{ps} \\
+    \Gamma_{qa} & \Gamma_{qb} & G_{qr} & G_{qs}
+    \end{vmatrix}
+    \Bigg\}. \label{eq:si-f10}
+\end{align}
+Equation~\eqref{eq:si-f2} is Eq.~(15) of the main text, where the projector is absorbed into $G_{Ia}$ and $\bar v_{Iajb}$. With
+\begin{equation}
+    \bar{E}^{F}_{0,1}(\phi) = \bar{E}^{(0),F}_{0,1} + \bar{E}^{(1),F}_{0,1}(\phi) + \bar{E}^{(2),F}_{0,1}(\phi),
+\end{equation}
+we have $\bar{E}_{0,1} = E_0 + \sum_F \bar{E}^{F}_{0,1}$, $\bar{E}_{1,0} = \sum_F \bar{E}^{F}_{1,0}$ and $\bar{E}_{1,1} = \sum_F \bar{E}^{F}_{1,1}$. Let $\langle X\rangle = \sum_\phi w'_\phi X(\phi)/\sum_\phi w'_\phi$ denote the average with the modified weights $w'_\phi = w_\phi\braket{\Psi_0|\bar\phi}/\braket{\Psi_0|\phi}$. Since Eq.~(14) of the main text is linear in $\bar{E}_{1,1}$ and $\bar{E}_{1,0}$, the correlation energy $E_{\text{corr}} = E - E_0$ is a sum over fragments,
+\begin{equation}
+    E_{\text{corr}} = \sum_F E^F,
+    \qquad
+    E^F = \underbrace{\langle \bar{E}^{F}_{0,1}\rangle}_{\bar E^{[0],F}}
+        + \underbrace{\langle \bar{E}^{F}_{1,1}\rangle - \langle \bar{E}^{F}_{1,0}\rangle \langle \bar{E}_{0,1}\rangle}_{\bar E^{[1],F}}.
+    \label{eq:si-efrag-exact}
+\end{equation}
+Up to this point the partitioning is exact: all sums run over the full orbital space, and the walkers are those of the canonical calculation. LNO-AFQMC/pt2CCSD approximates Eq.~\eqref{eq:si-efrag-exact} by evaluating each fragment in its LIS $A_F$, which is defined by the MP2 1RDM, with the orbitals outside $A_F$ frozen. The amplitudes $t_{ia}$ and $t_{iajb}$ are obtained from a CCSD calculation in $A_F$, the walkers are propagated with the Hamiltonian of $A_F$, and all sums in Eqs.~\eqref{eq:si-e11} and \eqref{eq:si-f0}--\eqref{eq:si-f10} are restricted to the orbitals of $A_F$. The fragment energy is
+\begin{equation}
+    E^F \simeq \langle \bar{E}^{F}_{0,1}\rangle_{A_F}
+        + \langle \bar{E}^{F}_{1,1}\rangle_{A_F} - \langle \bar{E}^{F}_{1,0}\rangle_{A_F} \langle \bar{E}_{0,1}\rangle_{A_F},
+    \label{eq:si-efrag-lno}
+\end{equation}
+where $\langle\,\cdot\,\rangle_{A_F}$ is the weighted average over the walkers of the fragment calculation. The total correlation energy is $E_{\text{corr}} \simeq \sum_F E^F$, and it converges to the canonical AFQMC/pt2CCSD value as the LNO threshold $\xi\to 0$.
+
+\section{Size extensivity in LNO-AFQMC}
+\label{sec:lnosize}
+Size extensivity is an important property of a many-body method. Without it, the energy of a system is not equal to the sum of the energies of its non-interacting subsystems. This is an obstacle to exploiting locality in the framework of LNO. Suppose that a system can be partitioned into two non-interacting parts $A$ and $B$. LNO obtains the energies of the subsystems, $E(A)$ and $E(B)$, by replacing the canonical calculation with two independent fragment calculations. If the method is not size extensive, $E(A) + E(B) \neq E(AB)$, and the total energy produced by LNO does not match the total energy of the canonical method. The size-extensive AFQMC/pt2CCSD method developed by the authors in previous work (Zhang \textit{et al.}, arXiv:2605.11257, 2026) is therefore well suited to the LNO framework. However, some details beyond the partitioning of the local energy derived in Sec.~\ref{sec:si-deriv} are worth mentioning.
+
+Consider the partitioning of the total AFQMC energy into the contributions of fragments $A$ and $B$,
+\begin{equation}
+    E_{C} = \frac{\sum_i w'_i(AB) \left[e_i(A)+e_i(B)\right]}{\sum_i w'_i(AB)},
+    \label{eq:si-size-ec}
+\end{equation}
+where $E_C$ is the energy of the canonical calculation, $e_i(A)$ and $e_i(B)$ are the AFQMC local energies of sample $i$ projected onto fragments $A$ and $B$, respectively, and $w'_i(AB) = w_i(AB) \frac{\braket{\psi_t(AB)|\phi_i(AB)}}{\braket{\psi_g(AB)|\phi_i(AB)}}$ is the modified weight that arises when the guiding wavefunction $\psi_g$ of the phaseless approximation differs from the trial wavefunction $\psi_t$. For simplicity, we consider only one term of the AFQMC/pt2CCSD energy; the other terms have the same structure, so the discussion applies to all of them. If $\psi_g$, $\psi_t$ and the walkers are of product form, then $w'_i(AB)$ is product separable as well,
+\begin{equation}
+    w'_i(AB) = w'_i(A) w'_i(B).
+\end{equation}
+The total energy can therefore be written as
+\begin{equation}
+    E_{C} = \frac{\sum_i w'_i(A) e_i(A)}{\sum_i w'_i(A)} + \frac{\sum_i w'_i(B) e_i(B)}{\sum_i w'_i(B)},
+    \label{eq:si-size-sep}
+\end{equation}
+where we have used the fact that, for statistically independent $A$ and $B$, any expectation value satisfies
+\begin{equation}
+    \frac{\braket{f_1(A)g(B)}_{AB}}{\braket{f_2(A)g(B)}_{AB}} = \frac{\braket{f_1(A)}_A \braket{g(B)}_B}{\braket{f_2(A)}_A\braket{g(B)}_B} = \frac{\braket{f_1(A)}_A}{\braket{f_2(A)}_A}.
+\end{equation}
+Equation~\eqref{eq:si-size-sep} states that the canonical AFQMC energy is the sum of the energies of the non-interacting subsystems, and that each subsystem only needs to be evaluated in a space that fully captures its own interactions. Note that the right-hand side of Eq.~\eqref{eq:si-size-sep} is exactly what LNO-AFQMC measures for fragments $A$ and $B$. Therefore,
+\begin{equation}
+    E_{C} = E_{\text{LNO}}(A) + E_{\text{LNO}}(B).
+    \label{eq:si-size-lno}
+\end{equation}
+
+Although a CISD guiding wavefunction sometimes gives better energies than an HF guiding wavefunction (Zhang \textit{et al.}, arXiv:2605.11257, 2026), its local energy is not additively separable, and the modified weight is not product separable. An LNO-AFQMC/pt2CCSD calculation with a CISD guide is therefore not guaranteed to reproduce the canonical result.
+
+\paragraph{Numerical tests.}
+We test the CN radical (C--N distance 1.17~\AA) because it shows a large difference between the AFQMC/pt2CCSD energies obtained with the HF and CISD guiding wavefunctions. The first test uses $N = 1$--$16$ non-interacting radicals in the high-spin state ($2S=N$) and the STO-6G basis. All calculations use unrestricted HF orbitals, density fitting and frozen C and N $1s$ orbitals. AFQMC uses 300 walkers and a time step of 0.005~$E_h^{-1}$.
+
+Figure~\ref{fig:size-cn} shows that, with the HF guide, the canonical AFQMC/pt2CCSD energy per monomer is independent of $N$ within the stochastic error. With the CISD guide, however, the energy per monomer increases with $N$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{size_ext_cn.png}
+\caption{Error of the AFQMC/pt2CCSD correlation energy per monomer, relative to FCI, for $N$ non-interacting CN radicals in the STO-6G basis, with the HF (blue circles) and the CISD (orange squares) guiding wavefunction. Error bars are one standard deviation.}
+\label{fig:size-cn}
+\end{figure}
+
+To see how the lack of size extensivity affects LNO calculations, the second test brings the radicals closer together to form chains of $N = 6$, 8 and 10 interacting CN radicals. The bond midpoints lie on a line 3.6787~\AA\ apart, with the bonds perpendicular to the line and alternating in orientation. To eliminate low-lying spin states, we again force the systems into the high-spin configuration ($2S=N$). All calculations use the 6-31G basis (the chains have 96, 128 and 160 orbitals) and unrestricted HF orbitals, with the $1s$ orbitals frozen in the post-HF calculations.
+
+Figure~\ref{fig:cn-line} shows the HF- and CISD-guided LNO-AFQMC/pt2CCSD energies of the interacting CN chains. Each LNO energy is compared with the canonical AFQMC/pt2CCSD energy obtained with the same guide. With the HF guide, the LNO energy converges smoothly to the canonical reference as the threshold is tightened and reaches it consistently at $\xi = 3\times10^{-8}$, with about 70 orbitals in the largest LIS. With the CISD guide, the convergence is much slower and less smooth, and the LNO energy reaches its canonical reference only at thresholds below $3\times10^{-10}$. This can be understood from two competing effects in CISD-guided LNO-AFQMC/pt2CCSD: as the LIS grows, (1) the interaction among the CN radicals lowers the total energy, and (2) the lack of size extensivity raises it (Fig.~\ref{fig:size-cn}). The CISD-guided LNO energy therefore first reaches a minimum and then increases once the lack of size extensivity dominates in large LISs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{lno_conv_cn_line.png}
+\caption{Chains of $n = 6$, 8 and 10 CN radicals in the 6-31G basis: deviation of the LNO-AFQMC/pt2CCSD correlation energy from the canonical AFQMC/pt2CCSD correlation energy obtained with the same guiding wavefunction, for (a,\,c,\,e) the HF guide and (b,\,d,\,f) the CISD guide. Blue triangles are the uncorrected LNO energies, orange circles include the $\dmp$ correction. The purple band is the stochastic error of the canonical reference; the dotted lines mark chemical accuracy. The top axis gives the size of the largest LIS at each threshold; the full correlated space has 96, 128 and 160 orbitals for $n = 6$, 8 and 10. Error bars and band widths are one standard deviation.}
+\label{fig:cn-line}
+\end{figure}
+
+\clearpage
+
+\section{(H$_2$O)$_{17}$ cluster}
+\label{sec:water}
+
+This section collects the energies behind Tab.~I of the main text and describes the extrapolation of the LNO energy against the $\dmp$ correction, which is used for every system of this work.
+
+\paragraph{Computational details.}
+The cluster is a sphere of 17 water molecules (51 atoms).  All calculations use spin-restricted Hartree--Fock (RHF) orbitals and density fitting in the cc-pVDZ basis set (408 orbitals).  The 17 oxygen $1s$ orbitals are frozen in every post-HF calculation, leaving 136 correlated electrons in 391 orbitals.  Intrinsic atomic orbitals are used for the localization, and each water molecule is one fragment.  The LNO threshold $\xi$ refers to the virtual local interacting space (LIS); the occupied threshold is $10\xi$.  The canonical AFQMC/pt2CCSD energy is affordable and serves as the reference.
+
+The $\dmp$ correction used in the main text is
+\begin{equation}
+  \dmp(\xi) = E_{\text{MP2}} - E_{\text{LNO-MP2}}(\xi),
+  \label{eq:si-dmp2}
+\end{equation}
+the difference between the canonical and the LNO-truncated MP2 correlation energies at the same threshold.  Chemical accuracy is taken as $1.594$ m$E_h$ (1 kcal/mol).
+
+\subsection{Energies at each LNO threshold}
+\label{sec:water-tables}
+
+Tab.~\ref{tab:water} lists the energies at every LNO threshold, the canonical values and the extrapolated value (Sec.~\ref{sec:lno-ext}).  ``LIS'' is the size of the largest local interacting space, and $\delta$ is the deviation of the LNO-AFQMC/pt2CCSD energy, without and with the $\dmp$ correction, from the canonical energy.
+
+\begin{table}[htbp]
+\centering
+\caption{(H$_2$O)$_{17}$ cluster in the cc-pVDZ basis set.  Correlation energies in $E_h$; deviations $\delta$ from the canonical AFQMC/pt2CCSD correlation energy in m$E_h$.  Numbers in parentheses are one standard deviation of the stochastic error on the last two digits.  The RHF energy is $-1292.728258$~$E_h$.}
+\label{tab:water}
+\setlength{\tabcolsep}{3pt}\scriptsize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$\xi$ & LIS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$
+ & $\delta$ & $\delta_{+\dmp}$ \\
+\midrule
+$3\times10^{-5}$ &  54 & $-0.09068$ & $-3.472903$ & $-3.609520$ & $-3.67857(38)$ & $-3.76925(38)$ & $+96.15$ & $+5.47$ \\
+$1\times10^{-5}$ &  86 & $-0.04032$ & $-3.523259$ & $-3.657422$ & $-3.73274(56)$ & $-3.77306(56)$ & $+41.98$ & $+1.66$ \\
+$3\times10^{-6}$ & 142 & $-0.01976$ & $-3.543819$ & $-3.675212$ & $-3.75295(39)$ & $-3.77271(39)$ & $+21.78$ & $+2.01$ \\
+$1\times10^{-6}$ & 209 & $-0.01111$ & $-3.552471$ & $-3.683274$ & $-3.76274(40)$ & $-3.77385(40)$ & $+11.98$ & $+0.87$ \\
+$3\times10^{-7}$ & 251 & $-0.00379$ & $-3.559785$ & $-3.690459$ & $-3.77137(44)$ & $-3.77516(44)$ & $ +3.35$ & $-0.44$ \\
+\midrule
+extrapolated & & $0$ & & & $-3.77468(27)$ & & $+0.04$ & \\
+canonical & 391 & $0$ & $-3.563580$ & $-3.694064$ & $-3.77472(69)$ & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Extrapolation against $\dmp$}
+\label{sec:lno-ext}
+
+$\dmp(\xi)$ of Eq.~\eqref{eq:si-dmp2} measures the correlation outside the LIS at the MP2 level and vanishes as the LIS approaches the full space. If AFQMC/pt2CCSD and MP2 described the correlation outside the LIS equally well, adding $\dmp$ to the LNO energy would recover the canonical result; if the two are merely proportional, $E^{\text{LNO-AFQMC}}(\xi)$ is linear in $\dmp(\xi)$ and its intercept at $\dmp = 0$ is the untruncated energy, the same device as the extrapolation against the perturbative correction in selected CI. We therefore fit
+\begin{equation}
+  E^{\text{LNO-AFQMC}}(\xi) = a + b\,\dmp(\xi)
+  \label{eq:si-fit}
+\end{equation}
+and take the intercept $a$ as the extrapolated energy; the slope $b$ is $-1$ when the two methods describe the discarded correlation equally well.
+
+\paragraph{Weighted linear fit.}
+The data are $n$ points $(x_i, y_i \pm \sigma_i)$, one per LNO threshold $\xi_i$, with $x_i = \dmp(\xi_i)$, $y_i = E^{\text{LNO-AFQMC}}(\xi_i)$ and $\sigma_i$ the stochastic error of $y_i$. The $x_i$ come from deterministic MP2 calculations and carry no error, and the $y_i$ come from independent AFQMC runs. Because the points are not equally precise, they should not count equally in the fit. For independent Gaussian errors the most probable line is the one that minimizes
+\begin{equation}
+  \chi^2(a,b) = \sum_{i=1}^{n} \frac{\left(y_i - a - b\,x_i\right)^2}{\sigma_i^2},
+  \label{eq:si-chi2}
+\end{equation}
+in which every residual is measured in units of its own error bar, so that a point with half the error has four times the weight $w_i = 1/\sigma_i^2$. Setting $\partial\chi^2/\partial a = \partial\chi^2/\partial b = 0$ gives two linear equations, whose solution is
+\begin{equation}
+  a = \frac{S_{xx}S_y - S_xS_{xy}}{D}, \qquad
+  b = \frac{S\,S_{xy} - S_xS_y}{D}, \qquad
+  D = S\,S_{xx} - S_x^2,
+  \label{eq:si-wls}
+\end{equation}
+with the weighted sums $S = \sum_i w_i$, $S_x = \sum_i w_i x_i$, $S_y = \sum_i w_i y_i$, $S_{xx} = \sum_i w_i x_i^2$ and $S_{xy} = \sum_i w_i x_i y_i$. In matrix form, with $A$ the $n\times 2$ matrix of rows $(1, x_i)$ and $W = \mathrm{diag}(w_i)$, this is $(a, b)^{T} = (A^{T}WA)^{-1}A^{T}Wy$.
+
+\paragraph{Uncertainty of the extrapolated energy.}
+Eq.~\eqref{eq:si-wls} is linear in the energies: $a = \sum_i c_i y_i$ with fixed coefficients $c_i = w_i\,(S_{xx} - S_x x_i)/D$, which satisfy $\sum_i c_i = 1$ and $\sum_i c_i x_i = 0$. The extrapolated energy is thus a weighted combination of all the LNO energies, and since their errors are independent, its variance is $\sigma_a^2 = \sum_i c_i^2\sigma_i^2$. This evaluates to the first diagonal element of $(A^{T}WA)^{-1}$,
+\begin{equation}
+  \sigma_a^2 = \frac{S_{xx}}{D} = \frac{1}{S} + \frac{\bar{x}^2}{\sum_i w_i\,(x_i - \bar{x})^2},
+  \qquad \bar{x} = \frac{S_x}{S},
+  \label{eq:si-sigma-a}
+\end{equation}
+and likewise $\sigma_b^2 = S/D$. No rescaling by the residuals of the fit is applied, so $\sigma_a$ contains only the propagated stochastic errors and assumes that the linear model of Eq.~\eqref{eq:si-fit} holds over the range of the fit.
+
+The two terms of Eq.~\eqref{eq:si-sigma-a} explain why the extrapolated energy can have a smaller error than any of the LNO energies it is obtained from. The first term, $1/S$, is the variance of the weighted mean of all $n$ points: the fit pools the statistics of every threshold, which for comparable errors reduces the error of a single point by about $1/\sqrt{n}$. The second term is the price of moving from the weighted centre of the data, $\bar{x}$, to $\dmp = 0$, through the uncertainty of the slope. It is small when the points extend close to $\dmp = 0$ and are spread over a range of $\dmp$ that is large compared with $|\bar{x}|$. For the (H$_2$O)$_{17}$ cluster the two terms contribute $0.19$~m$E_h$ each, giving $\sigma_a = 0.27$~m$E_h$, while the individual LNO energies have errors of $0.38$--$0.56$~m$E_h$ (Tab.~\ref{tab:water}).
+
+Fig.~\ref{fig:water-ext} shows the fit for the (H$_2$O)$_{17}$ cluster as deviations from the canonical energy, with an inset magnifying the region near $\dmp = 0$.  The five points are linear within their error bars over the whole range, with slope $b = -1.0599(56)$, and the intercept, $a = -3.77468(27)$~$E_h$, agrees with the canonical correlation energy within the stochastic error.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{lno_ext_water17_dz.png}
+\caption{Extrapolation of the LNO-AFQMC/pt2CCSD correlation energy of the (H$_2$O)$_{17}$ cluster against the $\dmp$ correction of Eq.~\eqref{eq:si-dmp2}.  The $y$ axis is the error relative to the canonical AFQMC/pt2CCSD energy, whose stochastic error is the purple band. Blue triangles are the LNO-AFQMC/pt2CCSD energies, each annotated with its LNO threshold; the blue line is the weighted linear fit of Eq.~\eqref{eq:si-fit} and the red cross is its intercept at $\dmp = 0$. The dotted lines mark chemical accuracy relative to the canonical energy.  The inset magnifies the converged corner. Error bars and the band width are one standard deviation.}
+\label{fig:water-ext}
+\end{figure}
+
+\section{Spin splitting of [Fe(H$_2$O)$_6$]$^{2+}$}
+\label{sec:fe}
+
+This section collects the energies behind Fig.~2 of the main text.
+
+\paragraph{Computational details.}
+Scalar relativistic effects are treated with the exact two-component (X2C) Hamiltonian.  The basis is cc-pwCVTZ-DK on Fe and cc-pVDZ-DK on O and H, giving 246 orbitals for the 84-electron complex.  The 11 chemical-core orbitals (Fe $1s2s2p$ and O $1s$) are frozen in every post-HF calculation, leaving 62 correlated electrons in 235 orbitals.  Both spin states use unrestricted Hartree--Fock (UHF) reference determinants and density fitting.  Intrinsic atomic orbitals are used for the localization.  The LNO threshold $\xi$ refers to the virtual LIS; the occupied threshold is $10\xi$.  The canonical AFQMC/pt2CCSD calculation is affordable for both spin states and is used as the reference.
+
+The canonical MP2, CCSD and AFQMC/pt2CCSD calculations use the exact (non-density-fitted) UHF determinant, with energy $E_{\text{UHF}}$, whereas the LNO calculations use the density-fitted one, with energy $E_{\text{DF-UHF}}$.  Tab.~\ref{tab:fe-hs} therefore lists correlation energies, and every spin gap is formed by pairing each correlation energy with its own mean-field energy,
+\begin{equation}
+  \Delta E_{S-Q} = \big[E^{\text{corr}}_{S=0} + E^{\text{mf}}_{S=0}\big]
+                 - \big[E^{\text{corr}}_{S=2} + E^{\text{mf}}_{S=2}\big],
+  \label{eq:si-fe-gap}
+\end{equation}
+with $E^{\text{mf}} = E_{\text{DF-UHF}}$ for the LNO rows and $E_{\text{UHF}}$ for the
+canonical rows.  A positive $\Delta E_{S-Q}$ means the quintet is the ground state.
+The mean-field energies are, in $E_h$: quintet $E_{\text{UHF}} = -1727.543942$,
+$E_{\text{DF-UHF}} = -1727.543811$; singlet $E_{\text{UHF}} = -1727.428454$,
+$E_{\text{DF-UHF}} = -1727.428293$.
+
+\subsection{Energies at each LNO threshold}
+\label{sec:fe-tables}
+
+\begin{table}[htbp]
+\centering
+\caption{[Fe(H$_2$O)$_6$]$^{2+}$, quintet ($S=2$) and singlet ($S=0$).  Correlation energies in $E_h$;
+deviations $\delta$ from the canonical AFQMC/pt2CCSD correlation energy of the same state in m$E_h$.
+Numbers in parentheses are one standard deviation of the stochastic error on the last two digits.}
+\label{tab:fe-hs}
+\label{tab:fe-ls}
+\setlength{\tabcolsep}{3pt}\scriptsize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$\xi$ & LIS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$
+ & $\delta$ & $\delta_{+\dmp}$ \\
+\midrule
+\multicolumn{9}{l}{\textit{Quintet ($S=2$)}} \\
+$3\times10^{-5}$ & 107 & $-0.04125$ & $-1.796478$ & $-1.834234$ & $-1.87042(24)$ & $-1.91167(24)$ & $+43.54$ & $+2.29$ \\
+$1\times10^{-5}$ & 141 & $-0.01687$ & $-1.820859$ & $-1.857203$ & $-1.89653(30)$ & $-1.91340(30)$ & $+17.43$ & $+0.56$ \\
+$3\times10^{-6}$ & 161 & $-0.00618$ & $-1.831545$ & $-1.867210$ & $-1.90828(35)$ & $-1.91446(35)$ & $ +5.68$ & $-0.50$ \\
+$1\times10^{-6}$ & 179 & $-0.00257$ & $-1.835157$ & $-1.870428$ & $-1.91108(39)$ & $-1.91365(39)$ & $ +2.88$ & $+0.31$ \\
+\midrule
+extrapolated & & $0$ & & & $-1.91442(26)$ & & $-0.46$ & \\
+canonical & 235 & $0$ & $-1.837725$ & $-1.872753$ & $-1.91396(48)$ & & & \\
+\midrule
+\multicolumn{9}{l}{\textit{Singlet ($S=0$)}} \\
+$3\times10^{-5}$ & 104 & $-0.04857$ & $-1.822811$ & $-1.871036$ & $-1.91309(40)$ & $-1.96166(40)$ & $+55.77$ & $+7.20$ \\
+$1\times10^{-5}$ & 149 & $-0.01853$ & $-1.852846$ & $-1.900256$ & $-1.95004(43)$ & $-1.96857(43)$ & $+18.82$ & $+0.28$ \\
+$3\times10^{-6}$ & 168 & $-0.00663$ & $-1.864749$ & $-1.911345$ & $-1.96182(46)$ & $-1.96845(46)$ & $ +7.04$ & $+0.41$ \\
+$1\times10^{-6}$ & 188 & $-0.00290$ & $-1.868473$ & $-1.915174$ & $-1.96565(59)$ & $-1.96855(59)$ & $ +3.21$ & $+0.30$ \\
+\midrule
+extrapolated & & $0$ & & & $-1.97010(36)$ & & $-1.24$ & \\
+canonical & 235 & $0$ & $-1.871377$ & $-1.918477$ & $-1.96886(85)$ & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\label{sec:fe-ext}
+
+Fig.~\ref{fig:fe-ext} and Tab.~\ref{tab:fe-fit} give the extrapolation of Sec.~\ref{sec:lno-ext} applied to the correlation energy of each spin state: both states are linear in $\dmp$ over the whole range, and the extrapolated energies and spin gap are within chemical accuracy of the canonical ones (Tab.~\ref{tab:fe-gap}).
+
+\begin{table}[htbp]
+\centering
+\caption{Parameters of the weighted linear fit of Eq.~\eqref{eq:si-fit} for
+[Fe(H$_2$O)$_6$]$^{2+}$, applied to the correlation energy.  $\delta$ is the deviation
+of the intercept from the canonical AFQMC/pt2CCSD correlation energy.  Numbers in
+parentheses are one standard deviation on the last digits.}
+\label{tab:fe-fit}
+\begin{tabular}{lcccc}
+\toprule
+State & slope $b$ & intercept $a$ ($E_h$) & canonical ($E_h$) & $\delta$ (m$E_h$) \\
+\midrule
+Quintet ($S=2$) & $-1.0657(94)$ & $-1.91442(26)$ & $-1.91396(48)$ & $-0.46$ \\
+Singlet ($S=0$) & $-1.165(12)$ & $-1.97010(36)$ & $-1.96886(85)$ & $-1.24$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{lno_ext_fehydro_tdz.png}
+\caption{Extrapolation of the LNO-AFQMC/pt2CCSD correlation energy of
+[Fe(H$_2$O)$_6$]$^{2+}$ against the $\dmp$ correction of Eq.~\eqref{eq:si-dmp2}, for
+(a) the quintet and (b) the singlet state.  The $y$ axis is the deviation from the
+canonical AFQMC/pt2CCSD correlation energy, whose own stochastic error is the purple
+band.  Blue triangles are the LNO-AFQMC/pt2CCSD energies at the four thresholds of
+Tab.~\ref{tab:fe-hs}, each annotated with its LNO threshold; the
+blue line is the weighted linear fit of Eq.~\eqref{eq:si-fit} and the red cross is its
+intercept at $\dmp = 0$.  The dotted lines mark chemical accuracy.  Error bars and the band width are one
+standard deviation.}
+\label{fig:fe-ext}
+\end{figure}
+
+\label{sec:fe-conv}
+
+Fig.~\ref{fig:fe-conv} shows the convergence of each spin state: the $\dmp$-corrected energy is within chemical accuracy from $\xi = 10^{-5}$ onward for both, and the uncorrected errors of the two states are similar and largely cancel in the spin gap.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{lno_conv_fehydro_tdz.png}
+\caption{[Fe(H$_2$O)$_6$]$^{2+}$: deviation of the LNO-AFQMC/pt2CCSD correlation
+energy from the canonical AFQMC/pt2CCSD correlation energy, for (a) the quintet and
+(b) the singlet state.  Blue triangles are the uncorrected LNO energies, orange circles
+include the $\dmp$ correction.  The purple band is the stochastic error of the
+canonical reference and the red band the extrapolated energy of
+Sec.~\ref{sec:fe-ext}; the dotted lines mark chemical accuracy.  The top axis gives the
+size of the largest LIS at each threshold.  Error bars and band widths are one standard
+deviation.}
+\label{fig:fe-conv}
+\end{figure}
+
+\subsection{Spin gap}
+\label{sec:fe-gap}
+
+Tab.~\ref{tab:fe-gap} gives the singlet--quintet splitting of Eq.~\eqref{eq:si-fe-gap} at every threshold, together with the canonical UHF, MP2, CCSD and AFQMC/pt2CCSD values.  Both the uncorrected and the $\dmp$-corrected LNO-AFQMC/pt2CCSD splittings are within chemical accuracy of the canonical one from $\xi = 10^{-5}$ onward.
+
+\begin{table}[htbp]
+\centering
+\caption{Singlet--quintet splitting $\Delta E_{S-Q} = E(S=0) - E(S=2)$ of
+[Fe(H$_2$O)$_6$]$^{2+}$ in kcal/mol; a positive value means the quintet is the ground
+state.  $\delta$ is the deviation from the canonical AFQMC/pt2CCSD value.  Numbers in
+parentheses are one standard deviation on the last digits.  The mean-field, MP2 and
+CCSD rows are canonical.}
+\label{tab:fe-gap}
+\setlength{\tabcolsep}{6pt}\small
+\begin{tabular}{lrrrrr}
+\toprule
+$\xi$ & LNO-CCSD & LNO-AFQMC/pt2CCSD & $\delta$ & \ \ $+\dmp$ & $\delta_{+\dmp}$ \\
+\midrule
+$3\times10^{-5}$ & $49.39$ & $45.71(29)$ & $+7.69$ & $41.12(29)$ & $+3.10$ \\
+$1\times10^{-5}$ & $45.47$ & $38.91(33)$ & $+0.89$ & $37.87(33)$ & $-0.16$ \\
+$3\times10^{-6}$ & $44.79$ & $38.89(36)$ & $+0.87$ & $38.61(36)$ & $+0.59$ \\
+$1\times10^{-6}$ & $44.41$ & $38.25(44)$ & $+0.22$ & $38.03(44)$ & $+0.01$ \\
+\midrule
+extrapolated & & $37.55(28)$ & $-0.47$ & & \\
+\midrule
+\multicolumn{6}{l}{canonical: UHF $72.47$,\quad MP2 $51.35$,\quad CCSD $43.78$,\quad
+AFQMC/pt2CCSD $38.02(61)$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\section{A subset of the ISOL24 data set}
+\label{sec:isol}
+
+This section collects the energies behind Fig.~3 and Tab.~II of the main text.
+
+\paragraph{Computational details.}
+The subset contains the 11 smallest reactions of the ISOL24 set (reactions 2, 3, 5, 9, 10, 13, 14, 15, 20, 23 and 24), with the structures of the original data set.  All calculations use density fitting and the cc-pVDZ basis set, and chemical cores are frozen in every post-HF calculation.  The reference determinant is RHF when it is stable and UHF otherwise (Tab.~\ref{tab:isol-mol}).  Intrinsic atomic orbitals are used for the localization, with each hydrogen merged into the fragment of the heavy atom it is bonded to.  The LNO threshold $\xi$ refers to the virtual LIS; the occupied threshold is $10\xi$.  The canonical AFQMC/pt2CCSD energy of every molecule is used as the reference, and the extrapolation of Sec.~\ref{sec:lno-ext} is applied to the correlation energy of each molecule over the three thresholds.
+
+\subsection{Energies of the 22 molecules}
+\label{sec:isol-tables}
+
+Tab.~\ref{tab:isol-mol} lists the canonical energies, and Tab.~\ref{tab:isol-lno} the deviations of the LNO-AFQMC/pt2CCSD correlation energies from the canonical ones.  The deviations are plotted in Fig.~\ref{fig:isol-abs}: the uncorrected error is positive and systematic for every molecule, and the $\dmp$ correction removes most of it.
+
+\begin{table}[htbp]
+\centering
+\caption{The 22 molecules of the ISOL24 subset in the cc-pVDZ basis set: number of basis functions $N_{\text{bas}}$, number of correlated electrons $N_e$, reference determinant with its energy $E_{\text{HF}}$, and canonical MP2, CCSD and AFQMC/pt2CCSD correlation energies, all in $E_h$.  Numbers in parentheses are one standard deviation of the stochastic error on the last digits.}
+\label{tab:isol-mol}
+\setlength{\tabcolsep}{4pt}\scriptsize
+\begin{tabular}{rllrrlrrrr}
+\toprule
+Reaction & Isomer & Formula & $N_{\text{bas}}$ & $N_e$ & Ref. & $E_{\text{HF}}$ & MP2 & CCSD & AFQMC/pt2CCSD \\
+\midrule
+2 & educt & C$_{15}$H$_{24}$O$_{2}$ & 358 & 96 & RHF & $-731.775376$ & $-2.462293$ & $-2.618436$ & $-2.71801(86)$ \\
+2 & product & C$_{15}$H$_{24}$O$_{2}$ & 358 & 96 & UHF & $-731.739994$ & $-2.401138$ & $-2.588447$ & $-2.68944(93)$ \\
+\addlinespace[2pt]
+3 & educt & C$_{6}$H$_{12}$O$_{6}$ & 228 & 72 & RHF & $-683.395790$ & $-1.941977$ & $-2.022586$ & $-2.08736(58)$ \\
+3 & product & C$_{6}$H$_{12}$O$_{6}$ & 228 & 72 & RHF & $-683.380320$ & $-1.949862$ & $-2.029281$ & $-2.09516(79)$ \\
+\addlinespace[2pt]
+5 & educt & C$_{15}$H$_{16}$O & 304 & 82 & UHF & $-652.235982$ & $-2.151899$ & $-2.290478$ & $-2.39558(93)$ \\
+5 & product & C$_{15}$H$_{16}$O & 304 & 82 & UHF & $-652.198394$ & $-2.088586$ & $-2.269172$ & $-2.38070(170)$ \\
+\addlinespace[2pt]
+9 & educt & C$_{12}$H$_{20}$ & 268 & 68 & RHF & $-466.129523$ & $-1.703317$ & $-1.826531$ & $-1.89537(37)$ \\
+9 & product & C$_{12}$H$_{20}$ & 268 & 68 & RHF & $-466.097185$ & $-1.697551$ & $-1.823198$ & $-1.89213(50)$ \\
+\addlinespace[2pt]
+10 & educt & C$_{14}$H$_{20}$O & 310 & 82 & UHF & $-616.671899$ & $-2.091937$ & $-2.242310$ & $-2.33970(82)$ \\
+10 & product & C$_{14}$H$_{20}$O & 310 & 82 & UHF & $-616.670873$ & $-2.080277$ & $-2.234771$ & $-2.33187(76)$ \\
+\addlinespace[2pt]
+13 & educt & C$_{12}$H$_{12}$N$_{2}$ & 256 & 70 & UHF & $-570.366193$ & $-1.820789$ & $-1.958031$ & $-2.05787(67)$ \\
+13 & product & C$_{12}$H$_{12}$N$_{2}$ & 256 & 70 & UHF & $-570.318312$ & $-1.831966$ & $-1.962320$ & $-2.06075(94)$ \\
+\addlinespace[2pt]
+14 & educt & C$_{11}$H$_{12}$O$_{3}$ & 256 & 74 & UHF & $-648.185379$ & $-1.985275$ & $-2.087253$ & $-2.17919(73)$ \\
+14 & product & C$_{11}$H$_{12}$O$_{3}$ & 256 & 74 & UHF & $-648.187529$ & $-1.963177$ & $-2.078321$ & $-2.16942(113)$ \\
+\addlinespace[2pt]
+15 & educt & C$_{17}$H$_{24}$O & 372 & 98 & RHF & $-732.475108$ & $-2.570221$ & $-2.718844$ & $-2.83026(75)$ \\
+15 & product & C$_{17}$H$_{24}$O & 372 & 98 & RHF & $-732.472991$ & $-2.562484$ & $-2.705838$ & $-2.81378(83)$ \\
+\addlinespace[2pt]
+20 & educt & C$_{14}$H$_{12}$F$_{2}$ & 284 & 82 & UHF & $-736.083558$ & $-2.133354$ & $-2.277485$ & $-2.38181(71)$ \\
+20 & product & C$_{14}$H$_{12}$F$_{2}$ & 284 & 82 & UHF & $-736.075676$ & $-2.130215$ & $-2.275850$ & $-2.38071(74)$ \\
+\addlinespace[2pt]
+23 & educt & C$_{16}$H$_{21}$ClN$^+$ & 361 & 96 & UHF & $-1131.902758$ & $-2.463129$ & $-2.626765$ & $-2.74369(78)$ \\
+23 & product & C$_{16}$H$_{21}$ClN$^+$ & 361 & 96 & UHF & $-1131.870649$ & $-2.453928$ & $-2.618497$ & $-2.73811(85)$ \\
+\addlinespace[2pt]
+24 & educt & C$_{18}$H$_{33}$Si$^+$ & 435 & 108 & RHF & $-989.602568$ & $-2.641726$ & $-2.851265$ & $-2.96358(74)$ \\
+24 & product & C$_{18}$H$_{33}$Si$^+$ & 435 & 108 & RHF & $-989.580930$ & $-2.636586$ & $-2.847042$ & $-2.95877(76)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{ISOL24 subset: deviation of the LNO-AFQMC/pt2CCSD correlation energy from the canonical one, in m$E_h$, without ($\delta$) and with ($\delta_{+\dmp}$) the $\dmp$ correction, and after the extrapolation ($\delta_{\text{EXT}}$).  $N_{\text{orb}}$ is the number of correlated orbitals, $N_F$ the number of fragments and ``LIS'' the size of the largest LIS.  Numbers in parentheses are one standard deviation of the stochastic error of the LNO or extrapolated energy on the last two digits; that of the canonical energy is given in Tab.~\ref{tab:isol-mol}.}
+\label{tab:isol-lno}
+\setlength{\tabcolsep}{3pt}\scriptsize
+\begin{tabular}{rlrr rrr rrr rrr r}
+\toprule
+ & & & & \multicolumn{3}{c}{$\xi = 10^{-5}$} & \multicolumn{3}{c}{$\xi = 3\times10^{-6}$} & \multicolumn{3}{c}{$\xi = 10^{-6}$} & \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Reaction & Isomer & $N_{\text{orb}}$ & $N_F$ & LIS & $\delta$ & $\delta_{+\dmp}$ & LIS & $\delta$ & $\delta_{+\dmp}$ & LIS & $\delta$ & $\delta_{+\dmp}$ & $\delta_{\text{EXT}}$ \\
+\midrule
+2 & educt & 341 & 17 & 183 & $+16.08(52)$ & $-0.16$ & 228 & $+4.69(56)$ & $-0.53$ & 269 & $+1.36(58)$ & $-0.33$ & $-0.48(53)$ \\
+2 & product & 341 & 17 & 119 & $+11.73(71)$ & $+2.01$ & 156 & $+2.92(64)$ & $+0.16$ & 182 & $+1.38(55)$ & $+0.41$ & $-0.00(53)$ \\
+\addlinespace[2pt]
+3 & educt & 216 & 12 & 136 & $+12.37(48)$ & $+1.51$ & 167 & $+4.20(52)$ & $+0.39$ & 189 & $+1.33(54)$ & $+0.22$ & $-0.02(50)$ \\
+3 & product & 216 & 12 & 138 & $+10.93(48)$ & $+0.54$ & 168 & $+4.61(52)$ & $+0.64$ & 192 & $+1.80(52)$ & $+0.44$ & $+0.51(51)$ \\
+\addlinespace[2pt]
+5 & educt & 288 & 16 & 163 & $+12.74(54)$ & $-0.44$ & 205 & $+3.97(58)$ & $+0.53$ & 233 & $+0.68(63)$ & $-0.39$ & $+0.14(53)$ \\
+5 & product & 288 & 16 & 158 & $+15.03(52)$ & $+3.44$ & 205 & $+5.77(56)$ & $+2.51$ & 234 & $+3.69(60)$ & $+2.61$ & $+2.37(52)$ \\
+\addlinespace[2pt]
+9 & educt & 256 & 12 & 158 & $+8.70(41)$ & $-1.22$ & 190 & $+1.56(44)$ & $-1.06$ & 220 & $-0.31(46)$ & $-1.03$ & $-1.01(39)$ \\
+9 & product & 256 & 12 & 155 & $+8.28(43)$ & $-0.66$ & 193 & $+2.28(43)$ & $-0.07$ & 222 & $+0.78(45)$ & $+0.07$ & $+0.14(39)$ \\
+\addlinespace[2pt]
+10 & educt & 295 & 15 & 170 & $+13.80(55)$ & $-0.45$ & 213 & $+5.05(54)$ & $+0.90$ & 249 & $+1.25(59)$ & $-0.10$ & $+0.55(51)$ \\
+10 & product & 295 & 15 & 157 & $+13.18(53)$ & $+0.53$ & 205 & $+4.89(52)$ & $+1.11$ & 240 & $+1.55(58)$ & $+0.40$ & $+0.78(50)$ \\
+\addlinespace[2pt]
+13 & educt & 242 & 14 & 146 & $+12.03(45)$ & $+4.03$ & 181 & $+4.06(50)$ & $+1.83$ & 212 & $+1.27(57)$ & $+0.67$ & $+0.65(47)$ \\
+13 & product & 242 & 14 & 127 & $+10.05(47)$ & $+2.57$ & 160 & $+3.02(50)$ & $+1.10$ & 190 & $+2.11(50)$ & $+1.54$ & $+1.13(43)$ \\
+\addlinespace[2pt]
+14 & educt & 242 & 14 & 154 & $+12.08(54)$ & $+1.50$ & 187 & $+3.78(57)$ & $+0.59$ & 213 & $+0.95(61)$ & $-0.03$ & $-0.04(53)$ \\
+14 & product & 242 & 14 & 157 & $+9.63(54)$ & $-0.19$ & 188 & $+2.04(57)$ & $-0.79$ & 212 & $+1.39(61)$ & $+0.51$ & $-0.05(53)$ \\
+\addlinespace[2pt]
+15 & educt & 354 & 18 & 192 & $+19.24(52)$ & $-0.90$ & 248 & $+6.85(58)$ & $+0.87$ & 290 & $+2.57(60)$ & $+0.69$ & $+1.15(53)$ \\
+15 & product & 354 & 18 & 185 & $+17.43(51)$ & $-1.93$ & 233 & $+5.52(57)$ & $-0.53$ & 276 & $+0.40(59)$ & $-1.45$ & $-0.86(52)$ \\
+\addlinespace[2pt]
+20 & educt & 268 & 16 & 156 & $+12.47(50)$ & $+0.82$ & 197 & $+1.53(57)$ & $-1.89$ & 225 & $+1.30(52)$ & $+0.13$ & $-0.93(48)$ \\
+20 & product & 268 & 16 & 145 & $+11.93(49)$ & $+0.17$ & 184 & $+3.89(53)$ & $+0.30$ & 210 & $+0.92(55)$ & $-0.10$ & $+0.05(49)$ \\
+\addlinespace[2pt]
+23 & educt & 339 & 18 & 195 & $+19.05(50)$ & $+1.78$ & 250 & $+6.64(56)$ & $+1.32$ & 299 & $+3.77(56)$ & $+2.12$ & $+1.79(50)$ \\
+23 & product & 339 & 18 & 221 & $+19.64(58)$ & $+2.44$ & 278 & $+6.85(55)$ & $+1.64$ & 317 & $+3.49(59)$ & $+1.94$ & $+1.67(52)$ \\
+\addlinespace[2pt]
+24 & educt & 412 & 19 & 211 & $+20.17(49)$ & $-0.03$ & 276 & $+6.55(59)$ & $+0.34$ & 328 & $+3.39(87)$ & $+1.40$ & $+0.99(66)$ \\
+24 & product & 412 & 19 & 204 & $+17.43(50)$ & $-0.75$ & 266 & $+6.18(57)$ & $+0.03$ & 318 & $+1.64(54)$ & $-0.36$ & $-0.08(51)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{lno_abs_isol24.png}
+\caption{ISOL24 subset: deviation of the LNO-AFQMC/pt2CCSD correlation energy of each of the 22 molecules from the canonical AFQMC/pt2CCSD one at the three LNO thresholds, (a) without and (b) with the $\dmp$ correction (the $\delta$ and $\delta_{+\dmp}$ of Tab.~\ref{tab:isol-lno}).  The dotted lines mark chemical accuracy.  Error bars are one standard deviation of the stochastic error of the difference, with the LNO and canonical errors added in quadrature.}
+\label{fig:isol-abs}
+\end{figure}
+
+\subsection{Isomerization energies}
+\label{sec:isol-iso}
+
+Tab.~\ref{tab:isol-iso} gives the isomerization energies formed from the total energies of Tabs.~\ref{tab:isol-mol} and~\ref{tab:isol-lno}.  From $\xi = 3\times10^{-6}$ onward the root-mean-square deviation from the canonical values is below chemical accuracy and comparable to the stochastic error.
+
+\begin{table}[htbp]
+\centering
+\caption{Isomerization energies $\Delta E = E(\text{product}) - E(\text{educt})$ of the ISOL24 subset in kcal/mol: canonical AFQMC/pt2CCSD, LNO-AFQMC/pt2CCSD at each threshold and the value from the extrapolated energies (EXT).  $\delta$ and $\delta_{+\dmp}$ are the deviations of the uncorrected and the $\dmp$-corrected LNO values from the canonical one.  Numbers in parentheses are one standard deviation on the last digits.  The last row is the root-mean-square deviation over the 11 reactions.}
+\label{tab:isol-iso}
+\setlength{\tabcolsep}{3pt}\scriptsize
+\begin{tabular}{rr rrr rrr rrr rr}
+\toprule
+ & & \multicolumn{3}{c}{$\xi = 10^{-5}$} & \multicolumn{3}{c}{$\xi = 3\times10^{-6}$} & \multicolumn{3}{c}{$\xi = 10^{-6}$} & \multicolumn{2}{c}{EXT} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-13}
+Reaction & canonical & LNO & $\delta$ & $\delta_{+\dmp}$ & LNO & $\delta$ & $\delta_{+\dmp}$ & LNO & $\delta$ & $\delta_{+\dmp}$ & EXT & $\delta$ \\
+\midrule
+2 & $40.1(8)$ & $37.4(6)$ & $-2.7$ & $+1.4$ & $39.0(5)$ & $-1.1$ & $+0.4$ & $40.1(5)$ & $+0.0$ & $+0.5$ & $40.4(5)$ & $+0.3$ \\
+3 & $4.8(6)$ & $3.9(4)$ & $-0.9$ & $-0.6$ & $5.1(5)$ & $+0.3$ & $+0.2$ & $5.1(5)$ & $+0.3$ & $+0.1$ & $5.1(4)$ & $+0.3$ \\
+5 & $32.9(12)$ & $34.4(5)$ & $+1.4$ & $+2.4$ & $34.1(5)$ & $+1.1$ & $+1.2$ & $34.8(5)$ & $+1.9$ & $+1.9$ & $34.3(5)$ & $+1.4$ \\
+9 & $22.3(4)$ & $22.1(4)$ & $-0.3$ & $+0.4$ & $22.8(4)$ & $+0.5$ & $+0.6$ & $23.0(4)$ & $+0.7$ & $+0.7$ & $23.0(3)$ & $+0.7$ \\
+10 & $5.6(7)$ & $5.2(5)$ & $-0.4$ & $+0.6$ & $5.5(5)$ & $-0.1$ & $+0.1$ & $5.7(5)$ & $+0.2$ & $+0.3$ & $5.7(4)$ & $+0.1$ \\
+13 & $28.2(7)$ & $27.0(4)$ & $-1.2$ & $-0.9$ & $27.6(4)$ & $-0.7$ & $-0.5$ & $28.8(5)$ & $+0.5$ & $+0.5$ & $28.5(4)$ & $+0.3$ \\
+14 & $4.8(8)$ & $3.2(5)$ & $-1.5$ & $-1.1$ & $3.7(5)$ & $-1.1$ & $-0.9$ & $5.1(5)$ & $+0.3$ & $+0.3$ & $4.8(5)$ & $-0.0$ \\
+15 & $11.7(7)$ & $10.5(5)$ & $-1.1$ & $-0.6$ & $10.8(5)$ & $-0.8$ & $-0.9$ & $10.3(5)$ & $-1.4$ & $-1.3$ & $10.4(5)$ & $-1.3$ \\
+20 & $5.6(6)$ & $5.3(4)$ & $-0.3$ & $-0.4$ & $7.1(5)$ & $+1.5$ & $+1.4$ & $5.4(5)$ & $-0.2$ & $-0.1$ & $6.3(4)$ & $+0.6$ \\
+23 & $23.6(7)$ & $24.0(5)$ & $+0.4$ & $+0.4$ & $23.8(5)$ & $+0.1$ & $+0.2$ & $23.5(5)$ & $-0.2$ & $-0.1$ & $23.6(5)$ & $-0.1$ \\
+24 & $16.6(7)$ & $14.9(4)$ & $-1.7$ & $-0.4$ & $16.4(5)$ & $-0.2$ & $-0.2$ & $15.5(6)$ & $-1.1$ & $-1.1$ & $15.9(5)$ & $-0.7$ \\
+\midrule
+RMSD & & & $1.31$ & $1.03$ & & $0.82$ & $0.73$ & & $0.83$ & $0.84$ & & $0.69$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\section{Spin-state energetics of \textbf{5a} and \textbf{TS}}
+\label{sec:mol5a}
+
+This section collects the raw energies behind Fig.~4 of the main text: the quintet--triplet splitting of the formally iron(IV) disilylhydrazido complex LFe(Ph)[NN(SiMe$_3$)$_2$] (compound \textbf{5a} and its transition state \textbf{TS} to \textbf{6a} of Bhutto \textit{et al.}, J.~Am.\
+Chem.\ Soc.\ \textbf{145}, 4626 (2023)).
+
+\paragraph{Computational details.}
+The $S=1$ and $S=2$ geometries of \textbf{5a}, and of the transition state (\textbf{TS}) of the migration
+of its phenyl group from iron to the proximal nitrogen are taken from the SI of the experimental paper. All four systems contain 112 atoms (FeN$_4$C$_{41}$H$_{64}$Si$_2$) and 392 electrons.  Scalar relativistic effects are treated with the exact two-component (X2C) Hamiltonian.  The basis is cc-pwCVTZ-DK
+on Fe and cc-pVDZ-DK on all other atoms, giving 1088 orbitals; chemical cores (60 orbitals) are frozen in the correlated calculations, leaving 272 correlated electrons.  Density fitting is used throughout. The reference determinant of every state is an unrestricted Hartree--Fock (UHF) determinant converged from the B3LYP results.  Intrinsic atomic orbitals are used for the localization. The LNO threshold $\xi$ refers to the virtual local interacting space (LIS); the occupied threshold is $10\xi$.  The states are labelled $^3$\textbf{5a}, $^5$\textbf{5a}, $^3$\textbf{TS} and $^5$\textbf{TS}.
+
+Tab.~\ref{tab:mol5a-mf} collects the mean-field and canonical MP2 energies; the latter define the $\dmp$ correction of Eq.~\eqref{eq:si-dmp2}.  No canonical AFQMC/pt2CCSD reference is affordable for these systems, so the untruncated energies are estimated by the extrapolation of Sec.~\ref{sec:lno-ext}.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean-field and canonical (non-truncated) energies of \textbf{5a} and \textbf{TS} in $E_h$. $\langle S^2\rangle$ is the expectation value of the total-spin operator for the B3LYP and the UHF determinant (2 for a spin-pure triplet, 6 for a quintet).  $E_{\text{MP2}}$ is the total canonical MP2 energy, $E_{\text{UHF}}+E^{\text{corr}}_{\text{MP2}}$. $N_U=\sum_k\min(n_k,2-n_k)$ is the number of effectively unpaired electrons of the B3LYP determinant, from the natural-orbital occupations $n_k$ of Sec.~\ref{sec:mol5a-es} (2 and 4 for spin-pure triplets and quintets).  The last rows give the quintet--triplet splittings $\Delta E = E(S=2)-E(S=1)$ in kcal/mol.}
+\label{tab:mol5a-mf}
+\label{tab:molts-mf}
+\label{tab:mol5a-es-energies}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+State & $E_{\text{B3LYP}}$ & $\langle S^2\rangle_{\text{B3LYP}}$ & $N_U$ & $E_{\text{UHF}}$ & $\langle S^2\rangle_{\text{UHF}}$
+      & $E_{\text{MP2}}^{\text{corr}}$ & $E_{\text{MP2}}$ \\
+\midrule
+$^3$\textbf{5a} & $-3673.766430$ & $2.3670$ & $2.40$ & $-3658.923793$ & $4.9852$ & $-7.145274$ & $-3666.069067$ \\
+$^5$\textbf{5a} & $-3673.772263$ & $6.2562$ & $4.27$ & $-3658.988200$ & $8.1551$ & $-7.092875$ & $-3666.081076$ \\
+$^3$\textbf{TS} & $-3673.731943$ & $2.0595$ & $2.06$ & $-3658.849076$ & $3.9656$ & $-7.186216$ & $-3666.035292$ \\
+$^5$\textbf{TS} & $-3673.734206$ & $6.0514$ & $4.05$ & $-3658.922976$ & $7.3422$ & $-7.162531$ & $-3666.085507$ \\
+\midrule
+\multicolumn{8}{l}{$\Delta E$ of \textbf{5a} (kcal/mol):\quad B3LYP $-3.66$,\quad UHF $-40.42$,\quad MP2 $-7.54$} \\
+\multicolumn{8}{l}{$\Delta E$ of \textbf{TS} (kcal/mol):\quad B3LYP $-1.42$,\quad UHF $-46.37$,\quad MP2 $-31.51$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The B3LYP determinants are nearly spin pure; the UHF determinants, from which the LNO-AFQMC/pt2CCSD calculations start, are heavily spin contaminated, especially the triplets.
+
+\subsection{Energies at each LNO threshold}
+\label{sec:molts}
+
+Tab.~\ref{tab:mol5a-triplet} gives the total energies (UHF energy of Tab.~\ref{tab:mol5a-mf} plus correlation energy) of the four states at the five LNO thresholds and their extrapolation to $\dmp = 0$ (see below); ``LIS'' is the size of the largest local interacting space, and numbers in parentheses are one standard deviation of the stochastic error on the last digits.  The quintet--triplet splittings are given in Tab.~\ref{tab:mol5a-gap} and Fig.~\ref{fig:mol5a-gap}.
+
+\begin{table}[htbp]
+\centering
+\caption{Total energies ($E_h$) of the triplet and quintet states of \textbf{5a} and \textbf{TS} at each
+LNO threshold $\xi$.}
+\label{tab:mol5a-triplet}
+\label{tab:mol5a-quintet}
+\label{tab:molts-triplet}
+\label{tab:molts-quintet}
+\setlength{\tabcolsep}{2.5pt}\footnotesize
+\begin{tabular}{llrrrrrr}
+\toprule
+State & $\xi$ & LIS & $\dmp$ ($E_h$) & LNO-MP2 & LNO-CCSD & LNO-AFQMC/pt2CCSD & \ \ $+\dmp$ \\
+\midrule
+$^3$\textbf{5a} & $6.0\times10^{-5}$ & 129 & $-0.31886$ & $-3665.750210$ & $-3666.263425$ & $-3666.55348(75)$ & $-3666.87234(75)$ \\
+ & $3.0\times10^{-5}$ & 170 & $-0.19624$ & $-3665.872823$ & $-3666.368116$ & $-3666.69006(89)$ & $-3666.88631(89)$ \\
+ & $1.8\times10^{-5}$ & 213 & $-0.13653$ & $-3665.932535$ & $-3666.418388$ & $-3666.75290(96)$ & $-3666.88944(96)$ \\
+ & $1.0\times10^{-5}$ & 269 & $-0.08954$ & $-3665.979531$ & $-3666.456978$ & $-3666.81032(98)$ & $-3666.89986(98)$ \\
+ & $6.0\times10^{-6}$ & 321 & $-0.06083$ & $-3666.008233$ & $-3666.479775$ & $-3666.8378(10)$ & $-3666.8986(10)$ \\
+ & extrapolated & & $0$ & $-3666.069067$ & & $-3666.90649(85)$ & \\
+\addlinespace
+$^5$\textbf{5a} & $6.0\times10^{-5}$ & 134 & $-0.31306$ & $-3665.768020$ & $-3666.295185$ & $-3666.57758(85)$ & $-3666.89064(85)$ \\
+ & $3.0\times10^{-5}$ & 183 & $-0.19359$ & $-3665.887490$ & $-3666.395849$ & $-3666.70226(88)$ & $-3666.89585(88)$ \\
+ & $1.8\times10^{-5}$ & 228 & $-0.13493$ & $-3665.946141$ & $-3666.445581$ & $-3666.76619(96)$ & $-3666.90112(96)$ \\
+ & $1.0\times10^{-5}$ & 296 & $-0.08817$ & $-3665.992902$ & $-3666.483994$ & $-3666.8163(11)$ & $-3666.9044(11)$ \\
+ & $6.0\times10^{-6}$ & 350 & $-0.05961$ & $-3666.021463$ & $-3666.506512$ & $-3666.8402(10)$ & $-3666.8998(10)$ \\
+ & extrapolated & & $0$ & $-3666.081076$ & & $-3666.90578(90)$ & \\
+\addlinespace
+$^3$\textbf{TS} & $6.0\times10^{-5}$ & 145 & $-0.32893$ & $-3665.706359$ & $-3666.222912$ & $-3666.51630(74)$ & $-3666.84523(74)$ \\
+ & $3.0\times10^{-5}$ & 200 & $-0.20066$ & $-3665.834630$ & $-3666.330913$ & $-3666.64974(76)$ & $-3666.85040(76)$ \\
+ & $1.8\times10^{-5}$ & 242 & $-0.13770$ & $-3665.897596$ & $-3666.383243$ & $-3666.71365(80)$ & $-3666.85134(80)$ \\
+ & $1.0\times10^{-5}$ & 299 & $-0.08967$ & $-3665.945622$ & $-3666.421689$ & $-3666.76361(84)$ & $-3666.85327(84)$ \\
+ & $6.0\times10^{-6}$ & 356 & $-0.06069$ & $-3665.974604$ & $-3666.443997$ & $-3666.79232(93)$ & $-3666.85300(93)$ \\
+ & extrapolated & & $0$ & $-3666.035292$ & & $-3666.85569(75)$ & \\
+\addlinespace
+$^5$\textbf{TS} & $6.0\times10^{-5}$ & 126 & $-0.32405$ & $-3665.761455$ & $-3666.259396$ & $-3666.54054(66)$ & $-3666.86459(66)$ \\
+ & $3.0\times10^{-5}$ & 167 & $-0.19449$ & $-3665.891018$ & $-3666.366567$ & $-3666.67315(63)$ & $-3666.86763(63)$ \\
+ & $1.8\times10^{-5}$ & 207 & $-0.13538$ & $-3665.950130$ & $-3666.414333$ & $-3666.73077(72)$ & $-3666.86614(72)$ \\
+ & $1.0\times10^{-5}$ & 260 & $-0.08788$ & $-3665.997624$ & $-3666.452161$ & $-3666.78058(80)$ & $-3666.86846(80)$ \\
+ & $6.0\times10^{-6}$ & 311 & $-0.05873$ & $-3666.026774$ & $-3666.474330$ & $-3666.80859(81)$ & $-3666.86732(81)$ \\
+ & extrapolated & & $0$ & $-3666.085507$ & & $-3666.86868(67)$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The LNO-AFQMC/pt2CCSD energies of all four states decrease monotonically as the threshold is tightened, and the $\dmp$ correction removes most of this dependence.
+
+\begin{table}[htbp]
+\centering
+\caption{Quintet--triplet splitting $\Delta E = E(S=2)-E(S=1)$ of \textbf{5a} and of \textbf{TS} in kcal/mol,
+from Tab.~\ref{tab:mol5a-triplet}.  A positive value corresponds to a triplet ground state.  Numbers in
+parentheses are one standard deviation on the last two digits, propagated from the two total energies.  For
+reference, the DLPNO-CCSD(T)/def2-TZVPP value of Bhutto \textit{et al.} for \textbf{5a} is $-16$ kcal/mol.}
+\label{tab:mol5a-gap}
+\label{tab:molts-gap}
+\begin{tabular}{llrrr}
+\toprule
+ & $\xi$ & LNO-CCSD & LNO-AFQMC/pt2CCSD & LNO-AFQMC/pt2CCSD $+\dmp$ \\
+\midrule
+\textbf{5a} & $6.0\times10^{-5}$ & $-19.93$ & $-15.12(71)$ & $-11.48(71)$ \\
+ & $3.0\times10^{-5}$ & $-17.40$ & $-7.65(79)$ & $-5.99(79)$ \\
+ & $1.8\times10^{-5}$ & $-17.06$ & $-8.34(85)$ & $-7.34(85)$ \\
+ & $1.0\times10^{-5}$ & $-16.95$ & $-3.73(92)$ & $-2.87(92)$ \\
+ & $6.0\times10^{-6}$ & $-16.78$ & $-1.49(90)$ & $-0.73(90)$ \\
+ & extrapolated & & $+0.45(78)$ & \\
+\addlinespace
+\textbf{TS} & $6.0\times10^{-5}$ & $-22.89$ & $-15.21(62)$ & $-12.15(62)$ \\
+ & $3.0\times10^{-5}$ & $-22.37$ & $-14.69(62)$ & $-10.82(62)$ \\
+ & $1.8\times10^{-5}$ & $-19.51$ & $-10.74(68)$ & $-9.29(68)$ \\
+ & $1.0\times10^{-5}$ & $-19.12$ & $-10.65(73)$ & $-9.53(73)$ \\
+ & $6.0\times10^{-6}$ & $-19.03$ & $-10.21(77)$ & $-8.98(77)$ \\
+ & extrapolated & & $-8.16(63)$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For \textbf{5a}, the preference for the quintet found at loose thresholds is reduced as the threshold is tightened, and the two spin states are degenerate within the stochastic error after extrapolation.  For \textbf{TS}, the quintet is favoured at every threshold and after extrapolation.  LNO-CCSD favours the quintet more strongly than LNO-AFQMC/pt2CCSD at every threshold.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{lno_gap_mol5a_molts.png}
+\caption{Quintet--triplet splitting $\Delta E = E(S=2)-E(S=1)$ as a function of the LNO threshold for (a)
+molecule \textbf{5a} and (b) the transition state \textbf{TS} (Tab.~\ref{tab:mol5a-gap}).  Positive values
+correspond to a triplet ground state.  Blue triangles are LNO-AFQMC/pt2CCSD and orange circles include the
+$\dmp$ correction; the red band is the splitting obtained from the two extrapolated energies
+(Tab.~\ref{tab:mol5a-fit}).  The top axes give the size of the largest LIS for the triplet and the quintet.
+Error bars and the width of the band are one standard deviation.}
+\label{fig:mol5a-gap}
+\label{fig:molts-gap}
+\end{figure}
+
+\label{sec:mol5a-ext}
+
+The correlation energy of each state is extrapolated as in Sec.~\ref{sec:lno-ext} using all five thresholds (the correlation and the total energy differ by the constant $E_{\text{UHF}}$, which shifts the intercept only); the parameters are given in Tab.~\ref{tab:mol5a-fit} and the fits are shown in Fig.~4 of the main text.  All four states are linear in $\dmp$ over the whole range, with slopes close to $-1$.
+
+\begin{table}[htbp]
+\centering
+\caption{Parameters of the weighted linear fit of Eq.~\eqref{eq:si-fit} for the four states.  The intercept
+$a$ is the extrapolated correlation energy; $E_{\text{UHF}}+a$ is the extrapolated total energy.  Numbers in
+parentheses are one standard deviation on the last digits.}
+\label{tab:mol5a-fit}
+\label{tab:molts-fit}
+\begin{tabular}{lccc}
+\toprule
+State & slope $b$ & intercept $a$ ($E_h$) & $E_{\text{UHF}}+a$ ($E_h$) \\
+\midrule
+$^3$\textbf{5a} & $-1.1069(41)$ & $-7.98269(85)$ & $-3666.90649(85)$ \\
+$^5$\textbf{5a} & $-1.0476(46)$ & $-7.91758(90)$ & $-3666.90578(90)$ \\
+$^3$\textbf{TS} & $-1.0305(37)$ & $-8.00661(75)$ & $-3666.85569(75)$ \\
+$^5$\textbf{TS} & $-1.0112(34)$ & $-7.94571(67)$ & $-3666.86868(67)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Electronic structure of \textbf{5a} and \textbf{TS} At B3LYP Level}
+\label{sec:mol5a-es}
+
+This subsection characterizes the unrestricted Kohn--Sham (UKS) B3LYP determinants (Becke, J.\ Chem.\ Phys.\ \textbf{98}, 5648 (1993); Lee, Yang and Parr, Phys.\ Rev.\ B \textbf{37}, 785 (1988); Stephens \textit{et al.}, J.\ Phys.\ Chem.\ \textbf{98}, 11623 (1994)) of the triplet and quintet states of \textbf{5a} and \textbf{TS}, at the geometries and with the basis set, X2C Hamiltonian and density fitting of the preceding subsections. The analysis was carried out with PySCF (Sun \textit{et al.}, J.\ Chem.\ Phys.\ \textbf{153}, 024109 (2020)) and the orbitals were rendered with VESTA (Momma and Izumi, J.\ Appl.\ Crystallogr.\ \textbf{44}, 1272 (2011)). Three atoms are followed throughout: Fe, the hydrazido nitrogen bound to iron, N$_\alpha$, and the ipso carbon of the migrating phenyl, C$_{ipso}$.
+
+For a spin-unrestricted determinant $\Psi$, the spin-resolved one-particle reduced density matrix in an orthonormal one-particle basis $\{\varphi_p\}$ with creation and annihilation operators $c^\dagger_{p\sigma}$, $c_{q\sigma}$ ($\sigma=\alpha,\beta$) is
+\begin{equation}
+\gamma^\sigma_{pq}=\braket{\Psi|c^\dagger_{p\sigma}c_{q\sigma}|\Psi},\qquad \sum_p\gamma^\sigma_{pp}=N_\sigma,\qquad \gamma=\gamma^\alpha+\gamma^\beta .
+\label{eq:si-rdm}
+\end{equation}
+Every quantity of this subsection is a functional of $\gamma^\alpha$ and $\gamma^\beta$; what distinguishes the atomic partitionings is only the orthonormal basis $\{\varphi_p\}$ in which Eq.~\eqref{eq:si-rdm} is evaluated. We use two. The first are intrinsic atomic orbitals (IAOs; Knizia, J.\ Chem.\ Theory Comput.\ \textbf{9}, 4834 (2013)): a minimal set of atom-centred orthonormal orbitals that resembles the free-atom reference orbitals as closely as possible while spanning the occupied space of the determinant exactly. One IAO set is built for each spin from the occupied orbitals of that spin, so that the $\alpha$ and the $\beta$ occupied spaces are each spanned exactly, and the reference orbitals come from free-atom Hartree--Fock calculations with the basis set and the scalar-relativistic X2C Hamiltonian of the molecular calculation. The second are meta-L\"owdin orthonormalized atomic orbitals (mL; Sun and Chan, J.\ Chem.\ Theory Comput.\ \textbf{10}, 3784 (2014)), obtained by separating on each atom the core and valence functions (the projections onto the free-atom minimal basis) from the rest and L\"owdin-orthogonalizing the blocks; this basis is complete, and ``Fe 3d'' denotes its five functions labelled 3d on Fe. Both partitionings are nearly independent of the basis set. The IAO values are the ones discussed in the text; the mL values are reported alongside as a check.
+
+The population of atom $A$ is $p^\sigma_A=\sum_{i\in A}\gamma^\sigma_{ii}$, with $\sum_A p^\sigma_A=N_\sigma$ exactly in both bases, and its charge and spin density are
+\begin{equation}
+q_A=Z_A-p^\alpha_A-p^\beta_A,\qquad \rho_A=p^\alpha_A-p^\beta_A .
+\label{eq:si-qrho}
+\end{equation}
+These are Mulliken charges and spin densities (Mulliken, J.\ Chem.\ Phys.\ \textbf{23}, 1833 (1955)) evaluated in an orthonormal atom-centred basis, the IAOs or the mL orbitals, instead of the non-orthogonal atomic-orbital basis; the mL values are those printed by PySCF's \texttt{mf.analyze()}.
+
+\begin{table}[H]
+\centering
+\caption{Atomic charges $q_A$ and spin densities $\rho_A$ of Eq.~\eqref{eq:si-qrho} (e) of Fe, N$_\alpha$ and
+C$_{ipso}$ in the four states, UKS/B3LYP, from IAO and meta-L\"owdin (mL) populations;
+$\sum_A\rho_A=N_\alpha-N_\beta$ = 2 (triplets) or 4 (quintets).}
+\label{tab:mol5a-es-q}
+\label{tab:mol5a-es-rho}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{ll rr rr rr rr}
+\toprule
+ & & \multicolumn{2}{c}{$^3$\textbf{5a}} & \multicolumn{2}{c}{$^5$\textbf{5a}} & \multicolumn{2}{c}{$^3$\textbf{TS}} & \multicolumn{2}{c}{$^5$\textbf{TS}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+ & Atom & IAO & mL & IAO & mL & IAO & mL & IAO & mL \\
+\midrule
+% >>> es:charges
+$q_A$ & Fe & +1.13 & +0.97 & +1.35 & +1.17 & +0.92 & +0.78 & +1.18 & +1.01 \\
+ & N$_\alpha$ & -0.45 & -0.43 & -0.54 & -0.50 & -0.44 & -0.41 & -0.52 & -0.48 \\
+ & C$_{ipso}$ & -0.30 & -0.27 & -0.44 & -0.39 & -0.15 & -0.13 & -0.18 & -0.16 \\
+\addlinespace
+$\rho_A$ & Fe & +2.43 & +2.42 & +3.64 & +3.63 & +2.02 & +2.02 & +3.50 & +3.49 \\
+ & N$_\alpha$ & -0.33 & -0.33 & +0.09 & +0.09 & +0.06 & +0.06 & +0.28 & +0.28 \\
+ & C$_{ipso}$ & -0.06 & -0.06 & +0.07 & +0.06 & -0.03 & -0.03 & -0.00 & -0.00 \\
+\addlinespace
+% <<< es:charges
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two partitionings give the same spin densities and charges that agree to within 0.2~e.  The iron spin densities identify the triplets as intermediate-spin and the quintets as high-spin iron centres.  In $^3$\textbf{5a}, N$_\alpha$ carries spin density antiparallel to that of iron, which is quenched in $^3$\textbf{TS}; in $^5$\textbf{TS}, the spin density on N$_\alpha$ is parallel to that of iron.  From \textbf{5a} to \textbf{TS}, C$_{ipso}$ loses and iron gains electron density on both spin surfaces.
+
+The \emph{natural orbitals} (NOs; L\"owdin, Phys.\ Rev.\ \textbf{97}, 1474 (1955)) are the eigenfunctions of the spin-traced density matrix $\gamma$ of Eq.~\eqref{eq:si-rdm},
+\begin{equation}
+\sum_q\gamma_{pq}U_{qk}=n_k\,U_{pk},\qquad \mathrm{NO}_k=\sum_p\varphi_p U_{pk},\qquad 0\le n_k\le 2,\quad \sum_k n_k=N .
+\label{eq:si-no}
+\end{equation}
+They do not depend on the basis $\{\varphi_p\}$ (we use L\"owdin-orthonormalized atomic orbitals). For a single determinant $n_k=2$, 1 or 0 for an orbital occupied by both spins, one spin or none; wherever the $\alpha$ and $\beta$ spatial orbitals of a pair differ, the pair appears as two NOs with occupations $1\pm|\braket{\varphi_\alpha|\varphi_\beta}|$, so the NO spectrum measures the spin polarization of the determinant directly (Fig.~\ref{fig:mol5a-es-no}). The number of effectively unpaired electrons is $N_U=\sum_k\min(n_k,2-n_k)$ (Head-Gordon, Chem.\ Phys.\ Lett.\ \textbf{372}, 508 (2003)), which equals the number of singly occupied orbitals for a spin-pure determinant.
+
+The Fe 3d character of an NO is its weight on the Fe 3d orbitals of the one-particle basis,
+\begin{equation}
+w_{3d}(k)=\sum_{i\in\mathrm{Fe\,3d}}\big|\braket{\varphi_i|\mathrm{NO}_k}\big|^2 .
+\label{eq:si-w3d}
+\end{equation}
+In the complete mL basis Eq.~\eqref{eq:si-w3d} is applied to the NO itself. The IAOs of spin $\sigma$ span only the occupied space of that spin, so there Eq.~\eqref{eq:si-w3d} is applied, with the IAOs of each spin, to the components of the NO inside the $\alpha$ and the $\beta$ occupied spaces, $\hat P_\sigma\ket{\mathrm{NO}_k}$ with $\hat P_\sigma=\sum_{i\in\mathrm{occ}}\ket{\varphi_{i\sigma}}\bra{\varphi_{i\sigma}}$, and the two contributions are summed and divided by $n_k=\sum_\sigma\|\hat P_\sigma\mathrm{NO}_k\|^2$; this partitions $n_k$ completely over the atoms (it is undefined for empty NOs). NOs sharing an occupation are defined only up to rotations among themselves; inside each degenerate block the directions with the largest IAO Fe 3d weight (above 0.25) are taken first and the remainder is canonicalized with the spin-averaged Fock operator. NOs with $n>0.01$ and IAO $w_{3d}>0.25$ are called Fe 3d NOs; nearly empty NOs are excluded because their IAO weight describes only a tiny occupied component.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{no_occ_5a_ts.png}
+\caption{Occupations $n_k$ of the natural orbitals of the spin-summed density, Eq.~\eqref{eq:si-no}, around
+the Fermi level for the triplet and quintet states of \textbf{5a} (left) and \textbf{TS} (right); $N_\beta$
+is the number of $\beta$ electrons, so $k-N_\beta=0$ is the first NO beyond the doubly occupied count and
+the singly occupied NOs appear at $k-N_\beta=0,\dots,N_\alpha-N_\beta-1$. Pairs with $n=1\pm|\braket{\varphi_\alpha|\varphi_\beta}|$
+mark spin-polarized orbital pairs (the Fe--N $\pi$ pair of $^3$\textbf{5a}, $n=1.83/0.17$).}
+\label{fig:mol5a-es-no}
+\end{figure}
+
+
+\begin{table}[H]
+\centering
+\caption{Fe 3d natural orbitals ($n>0.01$, IAO $w_{3d}>0.25$), UKS/B3LYP. NO: index $k$ (0-based, in order of decreasing
+occupation, degenerate blocks resolved as described above); $n$: occupation; $w_{3d}$: weight on the Fe 3d
+shell from the per-spin IAOs, Eq.~\eqref{eq:si-w3d}, and from the meta-L\"owdin (mL) functions.}
+\label{tab:mol5a-es-fe3d}
+\footnotesize
+\begin{tabular}{llccc}
+\toprule
+State & NO & $n$ & $w_{3d}$ (IAO) & $w_{3d}$ (mL) \\
+\midrule
+% >>> es:fe3d
+$^3$\textbf{5a} & 192 & 1.997 & 0.80 & 0.80 \\
+ & 193 & 1.975 & 0.55 & 0.55 \\
+ & 194 & 1.834 & 0.50 & 0.51 \\
+ & 195 & 1.000 & 0.91 & 0.90 \\
+ & 196 & 1.000 & 0.80 & 0.79 \\
+ & 197 & 0.166 & 0.50 & 0.41 \\
+ & 198 & 0.025 & 0.55 & 0.43 \\
+\addlinespace
+$^5$\textbf{5a} & 192 & 1.997 & 0.32 & 0.32 \\
+ & 193 & 1.872 & 0.63 & 0.65 \\
+ & 194 & 1.000 & 0.90 & 0.90 \\
+ & 195 & 1.000 & 0.88 & 0.87 \\
+ & 196 & 1.000 & 0.80 & 0.79 \\
+ & 197 & 1.000 & 0.64 & 0.63 \\
+ & 198 & 0.128 & 0.63 & 0.25 \\
+\addlinespace
+$^3$\textbf{TS} & 191 & 1.999 & 0.31 & 0.31 \\
+ & 192 & 1.998 & 0.71 & 0.71 \\
+ & 193 & 1.996 & 0.58 & 0.57 \\
+ & 194 & 1.978 & 0.63 & 0.63 \\
+ & 195 & 1.000 & 0.96 & 0.96 \\
+ & 196 & 1.000 & 0.82 & 0.81 \\
+ & 197 & 0.022 & 0.63 & 0.39 \\
+\addlinespace
+$^5$\textbf{TS} & 191 & 1.998 & 0.25 & 0.26 \\
+ & 192 & 1.998 & 0.25 & 0.25 \\
+ & 193 & 1.980 & 0.78 & 0.79 \\
+ & 194 & 1.000 & 0.97 & 0.97 \\
+ & 195 & 1.000 & 0.91 & 0.90 \\
+ & 196 & 1.000 & 0.78 & 0.77 \\
+ & 197 & 1.000 & 0.72 & 0.71 \\
+ & 198 & 0.020 & 0.78 & 0.11 \\
+\addlinespace
+% <<< es:fe3d
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Tab.~\ref{tab:mol5a-es-fe3d}, the triplets have two singly occupied Fe 3d NOs and the quintets four, as expected for intermediate- and high-spin centres.  Both \textbf{5a} states have in addition a spin-polarized Fe--N $\pi$ pair with fractional occupations ($n = 1.83/0.17$ in $^3$\textbf{5a} and $1.87/0.13$ in $^5$\textbf{5a}), whereas both transition states have only near-integer occupations.
+
+\paragraph{Orbital renderings.}
+Figs.~\ref{fig:mol5a-es-3d-5a} and \ref{fig:mol5a-es-3d-ts} show the Fe 3d NOs and Figs.~\ref{fig:mol5a-es-bond} and \ref{fig:mol5a-es-bond-ts} the Fe--C and N--C bond orbitals defined below, as mesh isosurfaces at $\pm 0.03$ a.u. All panels of a species share the same view, with iron at the centre, the NN(SiMe$_3$)$_2$ group to the right, the migrating phenyl above and the $\beta$-diketiminate ligand to the left; hydrogen atoms are omitted.
+
+
+\begin{figure}[H]\centering
+% >>> es:fig3d-5a
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small $^3$\textbf{5a}}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_triplet_no192.png}\\[2pt]{\footnotesize NO 192: $n$ = 1.997, $w_{3d}$ = 0.80 / 0.80}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_triplet_no193.png}\\[2pt]{\footnotesize NO 193: $n$ = 1.975, $w_{3d}$ = 0.55 / 0.55}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_triplet_no194.png}\\[2pt]{\footnotesize NO 194: $n$ = 1.834, $w_{3d}$ = 0.50 / 0.51}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_triplet_no195.png}\\[2pt]{\footnotesize NO 195: $n$ = 1.000, $w_{3d}$ = 0.91 / 0.90}\end{minipage}
+\\[4pt]
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small }\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_triplet_no196.png}\\[2pt]{\footnotesize NO 196: $n$ = 1.000, $w_{3d}$ = 0.80 / 0.79}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_triplet_no197.png}\\[2pt]{\footnotesize NO 197: $n$ = 0.166, $w_{3d}$ = 0.50 / 0.41}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_triplet_no198.png}\\[2pt]{\footnotesize NO 198: $n$ = 0.025, $w_{3d}$ = 0.55 / 0.43}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}~\end{minipage}
+\\[10pt]
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small $^5$\textbf{5a}}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_quintet_no192.png}\\[2pt]{\footnotesize NO 192: $n$ = 1.997, $w_{3d}$ = 0.32 / 0.32}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_quintet_no193.png}\\[2pt]{\footnotesize NO 193: $n$ = 1.872, $w_{3d}$ = 0.63 / 0.65}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_quintet_no194.png}\\[2pt]{\footnotesize NO 194: $n$ = 1.000, $w_{3d}$ = 0.90 / 0.90}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_quintet_no195.png}\\[2pt]{\footnotesize NO 195: $n$ = 1.000, $w_{3d}$ = 0.88 / 0.87}\end{minipage}
+\\[4pt]
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small }\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_quintet_no196.png}\\[2pt]{\footnotesize NO 196: $n$ = 1.000, $w_{3d}$ = 0.80 / 0.79}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_quintet_no197.png}\\[2pt]{\footnotesize NO 197: $n$ = 1.000, $w_{3d}$ = 0.64 / 0.63}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_quintet_no198.png}\\[2pt]{\footnotesize NO 198: $n$ = 0.128, $w_{3d}$ = 0.63 / 0.25}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}~\end{minipage}
+% <<< es:fig3d-5a
+\caption{Fe 3d natural orbitals of $^3$\textbf{5a} (upper rows) and $^5$\textbf{5a} (lower rows), UKS/B3LYP (those of Tab.~\ref{tab:mol5a-es-fe3d}), mesh isosurfaces at $\pm 0.03$ a.u., yellow positive, cyan negative. Under each panel the NO index, its occupation $n$ and its Fe 3d weight $w_{3d}$ (IAO / mL).}\label{fig:mol5a-es-3d-5a}\end{figure}
+\begin{figure}[H]\centering
+% >>> es:fig3d-ts
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small $^3$\textbf{TS}}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_triplet_no191.png}\\[2pt]{\footnotesize NO 191: $n$ = 1.999, $w_{3d}$ = 0.31 / 0.31}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_triplet_no192.png}\\[2pt]{\footnotesize NO 192: $n$ = 1.998, $w_{3d}$ = 0.71 / 0.71}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_triplet_no193.png}\\[2pt]{\footnotesize NO 193: $n$ = 1.996, $w_{3d}$ = 0.58 / 0.57}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_triplet_no194.png}\\[2pt]{\footnotesize NO 194: $n$ = 1.978, $w_{3d}$ = 0.63 / 0.63}\end{minipage}
+\\[4pt]
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small }\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_triplet_no195.png}\\[2pt]{\footnotesize NO 195: $n$ = 1.000, $w_{3d}$ = 0.96 / 0.96}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_triplet_no196.png}\\[2pt]{\footnotesize NO 196: $n$ = 1.000, $w_{3d}$ = 0.82 / 0.81}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_triplet_no197.png}\\[2pt]{\footnotesize NO 197: $n$ = 0.022, $w_{3d}$ = 0.63 / 0.39}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}~\end{minipage}
+\\[10pt]
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small $^5$\textbf{TS}}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_no191.png}\\[2pt]{\footnotesize NO 191: $n$ = 1.998, $w_{3d}$ = 0.25 / 0.26}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_no192.png}\\[2pt]{\footnotesize NO 192: $n$ = 1.998, $w_{3d}$ = 0.25 / 0.25}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_no193.png}\\[2pt]{\footnotesize NO 193: $n$ = 1.980, $w_{3d}$ = 0.78 / 0.79}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_no194.png}\\[2pt]{\footnotesize NO 194: $n$ = 1.000, $w_{3d}$ = 0.97 / 0.97}\end{minipage}
+\\[4pt]
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small }\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_no195.png}\\[2pt]{\footnotesize NO 195: $n$ = 1.000, $w_{3d}$ = 0.91 / 0.90}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_no196.png}\\[2pt]{\footnotesize NO 196: $n$ = 1.000, $w_{3d}$ = 0.78 / 0.77}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_no197.png}\\[2pt]{\footnotesize NO 197: $n$ = 1.000, $w_{3d}$ = 0.72 / 0.71}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_no198.png}\\[2pt]{\footnotesize NO 198: $n$ = 0.020, $w_{3d}$ = 0.78 / 0.11}\end{minipage}
+% <<< es:fig3d-ts
+\caption{Fe 3d natural orbitals of $^3$\textbf{TS} (upper rows) and $^5$\textbf{TS} (lower rows), UKS/B3LYP (those of Tab.~\ref{tab:mol5a-es-fe3d}), mesh isosurfaces at $\pm 0.03$ a.u., yellow positive, cyan negative. Under each panel the NO index, its occupation $n$ and its Fe 3d weight $w_{3d}$ (IAO / mL).}\label{fig:mol5a-es-3d-ts}\end{figure}
+
+The Fe--C bond breaking and the N--C bond forming are followed with Wiberg--Mayer \emph{bond orders} (Wiberg, Tetrahedron \textbf{24}, 1083 (1968); Mayer, Chem.\ Phys.\ Lett.\ \textbf{97}, 270 (1983)),
+\begin{equation}
+B_{AB}=2\sum_\sigma\sum_{i\in A}\sum_{j\in B}\big(\gamma^\sigma_{ij}\big)^2 ,
+\label{eq:si-wiberg}
+\end{equation}
+which reduce to $\sum_{i\in A,j\in B}\gamma_{ij}^2$ for $\gamma^\alpha=\gamma^\beta$ and give 1, 2, 3 for ideal single, double and triple bonds, and with two-centre \emph{bond orbitals}, the natural-bond-orbital construction (Foster and Weinhold, J.\ Am.\ Chem.\ Soc.\ \textbf{102}, 7211 (1980); Reed, Curtiss and Weinhold, Chem.\ Rev.\ \textbf{88}, 899 (1988)) applied to each spin separately. For a pair $AB$ and spin $\sigma$, the leading singular vectors of the block of $\boldsymbol\gamma^\sigma$ between the valence functions of $A$ and of $B$ are the natural hybrids $h_A$, $h_B$ that carry the $A$--$B$ interaction; the $2\times2$ matrix of $\boldsymbol\gamma^\sigma$ in the basis $(h_A,h_B)$ has a higher-occupation eigenvector ($\sigma$) and a lower-occupation one ($\sigma^*$), whose squared coefficients give the share $w_A$ of the first atom. When both hybrids are occupied in one spin, as in the $\alpha$ space of the high-spin quintets where the Fe $\sigma$ hybrid holds one of the five $\alpha$ d electrons, the two eigenvectors are localized on Fe and on C ($w_A\approx0.9$ and $0.1$) and both are occupied: that spin has no net Fe--C bond, i.e.\ its $\sigma^*$ is occupied. Tab.~\ref{tab:mol5a-es-bonds} lists the bond lengths, the bond orders and the bond orbitals in both bases, the occupations summed over spin.
+
+\begin{table}[H]
+\centering
+\caption{The breaking Fe--C$_{ipso}$ and the forming N$_\alpha$--C$_{ipso}$ bond in the four states (UKS/B3LYP):
+distance $d$ (\AA), Wiberg--Mayer bond order $B_{AB}$ of Eq.~\eqref{eq:si-wiberg}, and the bonding ($\sigma$) and
+antibonding ($\sigma^*$) orbitals built from the natural hybrids of the two atoms, in the IAO and in the
+meta-L\"owdin (mL) partitioning: occupation $n$ summed over the two spins and weight $w_A$ on the first atom
+of the pair (Fe, resp.\ N$_\alpha$; the weight on C$_{ipso}$ is $1-w_A$), averaged over the two spins. In
+\textbf{5a}, where no N--C bond exists, the N--C hybrids are the N$_\alpha$ and C$_{ipso}$ orbitals that will
+form it. For comparison, the crystal structure of \textbf{5a} gives Fe--C 1.999~\AA.}
+\label{tab:mol5a-es-bonds}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llccc cc cc cc cc}
+\toprule
+ & & & \multicolumn{2}{c}{$B_{AB}$} & \multicolumn{4}{c}{IAO} & \multicolumn{4}{c}{mL} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+ & & & & & \multicolumn{2}{c}{$\sigma$} & \multicolumn{2}{c}{$\sigma^*$} & \multicolumn{2}{c}{$\sigma$} & \multicolumn{2}{c}{$\sigma^*$} \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+State & Bond & $d$ & IAO & mL & $n$ & $w_A$ & $n$ & $w_A$ & $n$ & $w_A$ & $n$ & $w_A$ \\
+\midrule
+% >>> es:bonds
+$^3$\textbf{5a} & Fe--C$_{ipso}$ & 1.971 & 0.60 & 0.64 & 1.75 & 0.38 & 0.57 & 0.62 & 1.92 & 0.37 & 0.35 & 0.63 \\
+ & N$_\alpha$--C$_{ipso}$ & 2.810 & 0.16 & 0.15 & 1.71 & 0.56 & 1.00 & 0.44 & 1.71 & 0.52 & 1.00 & 0.48 \\
+\addlinespace
+$^5$\textbf{5a} & Fe--C$_{ipso}$ & 2.028 & 0.47 & 0.53 & 1.82 & 0.57 & 0.90 & 0.43 & 1.87 & 0.25 & 0.34 & 0.75 \\
+ & N$_\alpha$--C$_{ipso}$ & 2.987 & 0.12 & 0.11 & 1.64 & 0.34 & 0.94 & 0.66 & 1.68 & 0.33 & 0.98 & 0.67 \\
+\addlinespace
+$^3$\textbf{TS} & Fe--C$_{ipso}$ & 2.160 & 0.31 & 0.33 & 1.52 & 0.38 & 0.65 & 0.62 & 1.61 & 0.37 & 0.46 & 0.63 \\
+ & N$_\alpha$--C$_{ipso}$ & 1.876 & 0.59 & 0.58 & 1.69 & 0.48 & 0.40 & 0.52 & 1.78 & 0.48 & 0.29 & 0.52 \\
+\addlinespace
+$^5$\textbf{TS} & Fe--C$_{ipso}$ & 2.196 & 0.26 & 0.29 & 1.71 & 0.59 & 0.74 & 0.41 & 1.62 & 0.45 & 0.61 & 0.55 \\
+ & N$_\alpha$--C$_{ipso}$ & 1.978 & 0.60 & 0.59 & 1.75 & 0.47 & 0.40 & 0.53 & 1.81 & 0.46 & 0.31 & 0.54 \\
+\addlinespace
+% <<< es:bonds
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tab.~\ref{tab:mol5a-es-bonds} shows a concerted exchange of bonds: from \textbf{5a} to \textbf{TS}, the Fe--C$_{ipso}$ bond lengthens and its bond order decreases, while the N$_\alpha$--C$_{ipso}$ bond order rises to about 0.6 on both spin surfaces.  The main difference between the two spin surfaces is the Fe--C $\sigma^*$ orbital, which is more populated in the quintet than in the triplet, both in \textbf{5a} and in \textbf{TS}; the extra population is $\alpha$ spin (Figs.~\ref{fig:mol5a-es-bond} and \ref{fig:mol5a-es-bond-ts}), for the reason given above.  Accordingly, the Fe--C bond of $^5$\textbf{5a} is longer and has a lower bond order than that of $^3$\textbf{5a}.  The two bases agree on the bond orders and on the $\beta$ orbitals; for the $\alpha$ Fe--C pair of the quintets the fixed free-atom functions of the mL basis describe the polarized Fe hybrid less completely than the IAOs.
+
+\clearpage
+\begin{figure}[H]\centering
+% >>> es:fig-bond-5a
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small $^3$\textbf{5a}}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_triplet_bond_FeC_alpha_bond.png}\\[2pt]{\footnotesize Fe--C $\sigma$ ($\alpha$): $n$ = 0.89, $w_{\mathrm{Fe}}$ = 0.50}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_triplet_bond_FeC_alpha_anti.png}\\[2pt]{\footnotesize Fe--C $\sigma^*$ ($\alpha$): $n$ = 0.39, $w_{\mathrm{Fe}}$ = 0.50}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_triplet_bond_FeC_beta_bond.png}\\[2pt]{\footnotesize Fe--C $\sigma$ ($\beta$): $n$ = 0.86, $w_{\mathrm{Fe}}$ = 0.26}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_triplet_bond_FeC_beta_anti.png}\\[2pt]{\footnotesize Fe--C $\sigma^*$ ($\beta$): $n$ = 0.18, $w_{\mathrm{Fe}}$ = 0.74}\end{minipage}
+\\[4pt]
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small }\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_triplet_bond_NC_alpha_bond.png}\\[2pt]{\footnotesize N--C $\sigma$ ($\alpha$): $n$ = 0.90, $w_{\mathrm{N}_\alpha}$ = 0.58}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_triplet_bond_NC_alpha_anti.png}\\[2pt]{\footnotesize N--C $\sigma^*$ ($\alpha$): $n$ = 0.45, $w_{\mathrm{N}_\alpha}$ = 0.42}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_triplet_bond_NC_beta_bond.png}\\[2pt]{\footnotesize N--C $\sigma$ ($\beta$): $n$ = 0.81, $w_{\mathrm{N}_\alpha}$ = 0.54}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_triplet_bond_NC_beta_anti.png}\\[2pt]{\footnotesize N--C $\sigma^*$ ($\beta$): $n$ = 0.55, $w_{\mathrm{N}_\alpha}$ = 0.46}\end{minipage}
+\\[10pt]
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small $^5$\textbf{5a}}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_quintet_bond_FeC_alpha_bond.png}\\[2pt]{\footnotesize Fe--C $\sigma$ ($\alpha$): $n$ = 0.96, $w_{\mathrm{Fe}}$ = 0.89}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_quintet_bond_FeC_alpha_anti.png}\\[2pt]{\footnotesize Fe--C $\sigma^*$ ($\alpha$): $n$ = 0.73, $w_{\mathrm{Fe}}$ = 0.11}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_quintet_bond_FeC_beta_bond.png}\\[2pt]{\footnotesize Fe--C $\sigma$ ($\beta$): $n$ = 0.86, $w_{\mathrm{Fe}}$ = 0.25}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_quintet_bond_FeC_beta_anti.png}\\[2pt]{\footnotesize Fe--C $\sigma^*$ ($\beta$): $n$ = 0.17, $w_{\mathrm{Fe}}$ = 0.75}\end{minipage}
+\\[4pt]
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small }\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_quintet_bond_NC_alpha_bond.png}\\[2pt]{\footnotesize N--C $\sigma$ ($\alpha$): $n$ = 0.84, $w_{\mathrm{N}_\alpha}$ = 0.17}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_quintet_bond_NC_alpha_anti.png}\\[2pt]{\footnotesize N--C $\sigma^*$ ($\alpha$): $n$ = 0.38, $w_{\mathrm{N}_\alpha}$ = 0.83}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_quintet_bond_NC_beta_bond.png}\\[2pt]{\footnotesize N--C $\sigma$ ($\beta$): $n$ = 0.80, $w_{\mathrm{N}_\alpha}$ = 0.51}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/mol5a_quintet_bond_NC_beta_anti.png}\\[2pt]{\footnotesize N--C $\sigma^*$ ($\beta$): $n$ = 0.56, $w_{\mathrm{N}_\alpha}$ = 0.49}\end{minipage}
+% <<< es:fig-bond-5a
+\caption{Per-spin bonding ($\sigma$) and antibonding ($\sigma^*$) orbitals of the Fe--C$_{ipso}$ and N$_\alpha$--C$_{ipso}$ pairs of $^3$\textbf{5a} (upper rows) and $^5$\textbf{5a} (lower rows) from the IAO partitioning (Tab.~\ref{tab:mol5a-es-bonds}), two rows per state, same rendering as Fig.~\ref{fig:mol5a-es-3d-5a}; under each panel the spin, the occupation $n$ and the weight on Fe (Fe--C orbitals) or on N$_\alpha$ (N--C orbitals).}\label{fig:mol5a-es-bond}\end{figure}
+
+\begin{figure}[H]\centering
+% >>> es:fig-bond-ts
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small $^3$\textbf{TS}}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_triplet_bond_FeC_alpha_bond.png}\\[2pt]{\footnotesize Fe--C $\sigma$ ($\alpha$): $n$ = 0.75, $w_{\mathrm{Fe}}$ = 0.42}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_triplet_bond_FeC_alpha_anti.png}\\[2pt]{\footnotesize Fe--C $\sigma^*$ ($\alpha$): $n$ = 0.34, $w_{\mathrm{Fe}}$ = 0.58}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_triplet_bond_FeC_beta_bond.png}\\[2pt]{\footnotesize Fe--C $\sigma$ ($\beta$): $n$ = 0.77, $w_{\mathrm{Fe}}$ = 0.34}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_triplet_bond_FeC_beta_anti.png}\\[2pt]{\footnotesize Fe--C $\sigma^*$ ($\beta$): $n$ = 0.31, $w_{\mathrm{Fe}}$ = 0.66}\end{minipage}
+\\[4pt]
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small }\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_triplet_bond_NC_alpha_bond.png}\\[2pt]{\footnotesize N--C $\sigma$ ($\alpha$): $n$ = 0.85, $w_{\mathrm{N}_\alpha}$ = 0.50}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_triplet_bond_NC_alpha_anti.png}\\[2pt]{\footnotesize N--C $\sigma^*$ ($\alpha$): $n$ = 0.20, $w_{\mathrm{N}_\alpha}$ = 0.50}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_triplet_bond_NC_beta_bond.png}\\[2pt]{\footnotesize N--C $\sigma$ ($\beta$): $n$ = 0.84, $w_{\mathrm{N}_\alpha}$ = 0.47}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_triplet_bond_NC_beta_anti.png}\\[2pt]{\footnotesize N--C $\sigma^*$ ($\beta$): $n$ = 0.21, $w_{\mathrm{N}_\alpha}$ = 0.53}\end{minipage}
+\\[10pt]
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small $^5$\textbf{TS}}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_bond_FeC_alpha_bond.png}\\[2pt]{\footnotesize Fe--C $\sigma$ ($\alpha$): $n$ = 0.96, $w_{\mathrm{Fe}}$ = 0.93}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_bond_FeC_alpha_anti.png}\\[2pt]{\footnotesize Fe--C $\sigma^*$ ($\alpha$): $n$ = 0.56, $w_{\mathrm{Fe}}$ = 0.07}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_bond_FeC_beta_bond.png}\\[2pt]{\footnotesize Fe--C $\sigma$ ($\beta$): $n$ = 0.75, $w_{\mathrm{Fe}}$ = 0.25}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_bond_FeC_beta_anti.png}\\[2pt]{\footnotesize Fe--C $\sigma^*$ ($\beta$): $n$ = 0.18, $w_{\mathrm{Fe}}$ = 0.75}\end{minipage}
+\\[4pt]
+\begin{minipage}[c]{0.035\textwidth}\centering\rotatebox{90}{\small }\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_bond_NC_alpha_bond.png}\\[2pt]{\footnotesize N--C $\sigma$ ($\alpha$): $n$ = 0.92, $w_{\mathrm{N}_\alpha}$ = 0.50}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_bond_NC_alpha_anti.png}\\[2pt]{\footnotesize N--C $\sigma^*$ ($\alpha$): $n$ = 0.19, $w_{\mathrm{N}_\alpha}$ = 0.50}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_bond_NC_beta_bond.png}\\[2pt]{\footnotesize N--C $\sigma$ ($\beta$): $n$ = 0.83, $w_{\mathrm{N}_\alpha}$ = 0.45}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.200\textwidth}\centering\includegraphics[width=\linewidth]{fig_5a_es/molts_quintet_bond_NC_beta_anti.png}\\[2pt]{\footnotesize N--C $\sigma^*$ ($\beta$): $n$ = 0.21, $w_{\mathrm{N}_\alpha}$ = 0.55}\end{minipage}
+% <<< es:fig-bond-ts
+\caption{Per-spin bonding ($\sigma$) and antibonding ($\sigma^*$) orbitals of the Fe--C$_{ipso}$ and N$_\alpha$--C$_{ipso}$ pairs of $^3$\textbf{TS} (upper rows) and $^5$\textbf{TS} (lower rows) from the IAO partitioning (Tab.~\ref{tab:mol5a-es-bonds}), two rows per state, same rendering as Fig.~\ref{fig:mol5a-es-3d-5a}; under each panel the spin, the occupation $n$ and the weight on Fe (Fe--C orbitals) or on N$_\alpha$ (N--C orbitals).}\label{fig:mol5a-es-bond-ts}\end{figure}
+
+\subsection{Thermal corrections}
+\label{sec:mol5a-thermo}
+
+Zero-point, thermal and entropic corrections of the four states were obtained from harmonic frequencies at the
+sfX2C1e-B3LYP/cc-pVDZ-DK (Fe: cc-pwCVTZ-DK) level with density fitting, the level of the UKS determinants of
+Sec.~\ref{sec:mol5a-es}, using gpu4pyscf. Each state was re-optimised at this level starting from the geometry of
+Bhutto \textit{et al.}, the two minima of \textbf{5a} with geomeTRIC and the two transition states with a geomeTRIC
+saddle-point search started from the analytic Hessian; analytic Hessians (with grid response) at the optimised
+geometries were then used for the harmonic analysis. Each transition state has exactly one imaginary mode (the
+N--C/Fe--C reaction coordinate), and each \textbf{5a} minimum retains one small imaginary mode (a methyl rotation,
+46$i$ and 61$i$ cm$^{-1}$); imaginary modes are left out of the thermochemistry, which for the \textbf{5a} minima
+affects the spin gap by less than 0.2 kcal/mol.
+
+The corrections are evaluated at $T=298.15$~K and $p=1$~atm with a rotational symmetry number of 1, in the
+rigid-rotor--harmonic-oscillator (RRHO) approximation and with the quasi-RRHO vibrational entropy of Grimme (Chem.\
+Eur.\ J.\ \textbf{18}, 9955 (2012); $\omega_0=100$~cm$^{-1}$, $B_{\text{av}}=10^{-44}$~kg\,m$^2$).
+$H_{\text{corr}}=\text{ZPE}+\Delta U(0\to T)+k_{\mathrm B}T$ and $G_{\text{corr}}=H_{\text{corr}}-TS$, where $S$ includes the
+electronic entropy $R\ln(2S+1)$ of the spin multiplet. Tab.~\ref{tab:mol5a-thermo} gives every term for each state
+and the corrections to the energy differences, which are added to the extrapolated LNO-AFQMC/pt2CCSD energies of
+Tab.~\ref{tab:mol5a-fit}. The quasi-RRHO free-energy corrections are the ones quoted in Tab.~III of the main text.
+
+\begin{table}[H]
+\centering
+\caption{Thermal corrections of the four states at the geometries re-optimised at the sfX2C1e-B3LYP level and their
+differences ($T=298.15$~K, 1 atm, symmetry number 1): zero-point energy, enthalpy and free energy
+corrections in kcal/mol, the latter with the RRHO or the quasi-RRHO (qRRHO) vibrational entropy. The last block gives the extrapolated LNO-AFQMC/pt2CCSD electronic energy differences $\Delta E$
+(Tab.~\ref{tab:mol5a-fit}) and the
+resulting $\Delta H=\Delta E+\Delta H_{\text{corr}}$ and $\Delta G=\Delta E+\Delta G_{\text{corr}}$ at 298.15~K (one
+standard deviation of the stochastic error on the last two digits).}
+\label{tab:mol5a-thermo}
+\label{tab:mol5a-thermo-diff}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\sisetup{retain-explicit-plus, table-align-uncertainty=true}
+\begin{tabular}{l cccc *{5}{S[table-format=+2.2(2)]}}
+\toprule
+ & \multicolumn{4}{c}{state} & \multicolumn{5}{c}{difference} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-10}
+ & $^3$\textbf{5a} & $^5$\textbf{5a} & $^3$\textbf{TS} & $^5$\textbf{TS} & {$^5\mathbf{5a}{-}{}^3\mathbf{5a}$} & {$^5\mathbf{TS}{-}{}^3\mathbf{TS}$} & {$^3\mathbf{TS}{-}{}^3\mathbf{5a}$} & {$^5\mathbf{TS}{-}{}^5\mathbf{5a}$} & {$^5\mathbf{TS}{-}{}^3\mathbf{5a}$} \\
+\midrule
+ZPE & $598.47$ & $598.20$ & $599.17$ & $598.41$ & -0.27 & -0.76 & +0.70 & +0.21 & -0.06 \\
+$H_{\text{corr}}$ & $636.17$ & $636.08$ & $636.63$ & $636.07$ & -0.09 & -0.56 & +0.46 & -0.01 & -0.10 \\
+$G_{\text{corr}}$ (RRHO) & $540.22$ & $538.83$ & $539.46$ & $538.73$ & -1.39 & -0.73 & -0.76 & -0.10 & -1.49 \\
+$G_{\text{corr}}$ (qRRHO) & $546.95$ & $546.02$ & $547.37$ & $546.23$ & -0.93 & -1.14 & +0.42 & +0.21 & -0.72 \\
+\midrule
+$\Delta E$ (LNO-AFQMC/pt2CCSD) &  &  &  &  & +0.45(78) & -8.16(63) & +31.88(71) & +23.28(70) & +23.72(68) \\
+$\Delta H$ &  &  &  &  & +0.36(78) & -8.72(63) & +32.34(71) & +23.27(70) & +23.62(68) \\
+$\Delta G$ (RRHO) &  &  &  &  & -0.94(78) & -8.89(63) & +31.12(71) & +23.18(70) & +22.23(68) \\
+$\Delta G$ (qRRHO) &  &  &  &  & -0.48(78) & -9.30(63) & +32.30(71) & +23.49(70) & +23.00(68) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

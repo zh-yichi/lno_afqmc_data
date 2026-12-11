@@ -17,13 +17,12 @@
 # LNO-AFQMC/pt2CCSD (UCISD and UHF guide) of the (CN)10 ring at every LNO threshold: one
 # pipelined process per threshold and guide (lno_pt2.py), its walkers over the 4 GPUs, the CPU
 # stage (LNO, fragment MP2 / CCSD) on the 64 cores behind the GPU stage. Submit from the
-# directory holding lno_pt2.py; the mean field is read from ../ref/mf.chk (the chkfile written
+# directory holding lno_pt2.py; the mean field is read from mf.chk in this same directory (the chkfile written
 # by run_cn_ring.py). A threshold with a summary.json is skipped, so a resubmission after a
 # time-out resumes with the unfinished one.
 #
 #   sbatch submit_lno.sh
 #   THRESHOLDS="1e-5 3e-6" GUIDES=ucisd sbatch submit_lno.sh
-#   MF_CHK=/path/to/mf.chk sbatch submit_lno.sh
 
 # Resources: whole node = 64 physical cores (128 hardware threads),
 # 256 GB host DDR4 (--mem=0 = all of it), 4x A100 80GB (hbm80g nodes).
@@ -53,12 +52,9 @@ free -g
 python -c "import jax; print(jax.devices())"
 
 cd $SLURM_SUBMIT_DIR
-# --- the system (defaults of lno_pt2.py unless set at submission) ---
-export N_MOL=${N_MOL:-10}
-export BASIS=${BASIS:-6-31g}
-export MF_CHK=${MF_CHK:-../ref/mf.chk}
-if [ ! -f $MF_CHK ]; then
-    echo "$MF_CHK not found (from $PWD): run run_cn_ring.py in ../ref first, or set MF_CHK"
+# --- the mean field of run_cn_ring.py (the system itself is set in lno_pt2.py) ---
+if [ ! -f mf.chk ]; then
+    echo "mf.chk not found in $PWD: run run_cn_ring.py (submit_cn_ring.sh) here first"
     rm -rf $PYSCF_TMPDIR
     exit 1
 fi

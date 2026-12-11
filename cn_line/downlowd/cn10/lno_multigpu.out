@@ -1,0 +1,29 @@
+thresh 1e-5, ucisd guide: FAILED (exit 1), see lno_ucisd_1e-5.log
+thresh 1e-5, uhf guide: FAILED (exit 1), see lno_uhf_1e-5.log
+thresh 3e-6, ucisd guide: FAILED (exit 1), see lno_ucisd_3e-6.log
+thresh 3e-6, uhf guide: FAILED (exit 1), see lno_uhf_3e-6.log
+thresh 1e-6, ucisd guide: FAILED (exit 1), see lno_ucisd_1e-6.log
+thresh 1e-6, uhf guide: FAILED (exit 1), see lno_uhf_1e-6.log
+thresh 3e-7, ucisd guide: FAILED (exit 1), see lno_ucisd_3e-7.log
+thresh 3e-7, uhf guide: FAILED (exit 1), see lno_uhf_3e-7.log
+thresh 1e-7, ucisd guide: FAILED (exit 1), see lno_ucisd_1e-7.log
+thresh 1e-7, uhf guide: FAILED (exit 1), see lno_uhf_1e-7.log
+thresh 1e-05 (ucisd guide): LNO-MP2 -1.494504  LNO-CCSD -1.913896  LNO-AFQMC -1.994201 +/- 0.000641  (2135 s on 4 GPUs)
+thresh 1e-05 (uhf guide): LNO-MP2 -1.494504  LNO-CCSD -1.913896  LNO-AFQMC -1.977432 +/- 0.000852  (1856 s on 4 GPUs)
+thresh 3e-06 (ucisd guide): LNO-MP2 -1.495638  LNO-CCSD -1.915392  LNO-AFQMC -1.994927 +/- 0.000674  (2286 s on 4 GPUs)
+thresh 3e-06 (uhf guide): LNO-MP2 -1.495638  LNO-CCSD -1.915392  LNO-AFQMC -1.981444 +/- 0.000890  (1949 s on 4 GPUs)
+thresh 1e-06 (ucisd guide): LNO-MP2 -1.496022  LNO-CCSD -1.915952  LNO-AFQMC -1.993977 +/- 0.000764  (2484 s on 4 GPUs)
+thresh 1e-06 (uhf guide): LNO-MP2 -1.496022  LNO-CCSD -1.915952  LNO-AFQMC -1.981137 +/- 0.000937  (2089 s on 4 GPUs)
+thresh 3e-07 (ucisd guide): LNO-MP2 -1.496121  LNO-CCSD -1.916157  LNO-AFQMC -1.994480 +/- 0.000854  (2696 s on 4 GPUs)
+thresh 3e-07 (uhf guide): LNO-MP2 -1.496121  LNO-CCSD -1.916157  LNO-AFQMC -1.983477 +/- 0.001064  (2132 s on 4 GPUs)
+thresh 1e-07 (ucisd guide): LNO-MP2 -1.496189  LNO-CCSD -1.916451  LNO-AFQMC -1.995172 +/- 0.000875  (2962 s on 4 GPUs)
+thresh 1e-07 (uhf guide): LNO-MP2 -1.496189  LNO-CCSD -1.916451  LNO-AFQMC -1.983667 +/- 0.001107  (2341 s on 4 GPUs)
+thresh 3e-05 (ucisd guide): LNO-MP2 -1.492788  LNO-CCSD -1.911611  LNO-AFQMC -1.991591 +/- 0.000587  (2092 s on 4 GPUs)
+thresh 3e-05 (uhf guide): LNO-MP2 -1.492788  LNO-CCSD -1.911611  LNO-AFQMC -1.974726 +/- 0.000793  (1860 s on 4 GPUs)
+thresh 3e-08 (ucisd guide): LNO-MP2 -1.496210  LNO-CCSD -1.916427  LNO-AFQMC -1.996315 +/- 0.000945  (3526 s on 4 GPUs)
+thresh 3e-08 (uhf guide): LNO-MP2 -1.496210  LNO-CCSD -1.916427  LNO-AFQMC -1.984302 +/- 0.001128  (2776 s on 4 GPUs)
+thresh 1e-08 (ucisd guide): LNO-MP2 -1.496212  LNO-CCSD -1.916424  LNO-AFQMC -1.996554 +/- 0.000888  (3984 s on 4 GPUs)
+thresh 3e-09 (ucisd guide): LNO-MP2 -1.496216  LNO-CCSD -1.916421  LNO-AFQMC -1.994181 +/- 0.001028  (5915 s on 4 GPUs)
+thresh 3e-10 (ucisd guide): LNO-MP2 -1.496217  LNO-CCSD -1.916408  LNO-AFQMC -1.991353 +/- 0.001095  (10858 s on 4 GPUs)
+thresh 3e-11 (ucisd guide): LNO-MP2 -1.496217  LNO-CCSD -1.916406  LNO-AFQMC -1.988458 +/- 0.001276  (17890 s on 4 GPUs)
+thresh 3e-12 (ucisd guide): LNO-MP2 -1.496217  LNO-CCSD -1.916409  LNO-AFQMC -1.987864 +/- 0.001347  (23466 s on 4 GPUs)

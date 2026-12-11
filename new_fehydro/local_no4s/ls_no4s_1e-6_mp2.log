@@ -1,0 +1,314 @@
+#INFO: **** input file is /home/sharmagroup/sharmagroup/project/lno_afqmc/lno_afqmc_data/new_fehydro/local_no4s/lno_mp2cc.py ****
+"""
+LNO-MP2 / LNO-CCSD of [Fe(H2O)6]2+ with trot, CPU only (no AFQMC), to test the IAO reference basis:
+
+    python lno_mp2cc.py <hs|ls> <thresh> [no4s|with4s] [mp2]
+
+no4s    free_atom_minao with pyscf's NRSRHF_CONFIGURATION (Fe 3d8 4s0: no 4s reference function)
+with4s  trot's default, elements.CONFIGURATION (Fe 3d6 4s2), as the cluster runs in ../download
+mp2     skip the fragment CCSD
+
+Same molecule, basis, frozen core, fragments and trot commit as ../download/*/lno/lno_hfpt2.py; the
+mean field is read from the local copies of the checkfiles. Writes <state>_<ref>/thresh_<thresh>/.
+"""
+import json
+import os
+import re
+import sys
+import time
+
+import trot.lnoafqmc  # noqa: F401  before jax
+import numpy as np
+from pyscf import gto, scf, lib
+from pyscf.data import elements
+from pyscf.data.elements import chemcore
+
+from trot.lnoafqmc import LnoAfqmcMixed, iao_fragment
+from trot.lnoafqmc.fragments import free_atom_minao
+
+state, thresh_str = sys.argv[1], sys.argv[2]
+ref = sys.argv[3] if len(sys.argv) > 3 else "no4s"
+mp2_only = "mp2" in sys.argv[4:]
+thresh = float(thresh_str)
+
+here = os.path.dirname(os.path.abspath(__file__))
+src = open(f"{here}/../download/{'quintet' if state == 'hs' else 'singlet'}/lno/lno_hfpt2.py").read()
+atomstring = re.search(r"atomstring = '''(.*?)'''", src, re.S).group(1)
+chk = f"/home/sharmagroup/sharmagroup/afqmc_lab/experiments/fehydro/{state}_tdz_mf.chk"
+outdir = f"{here}/{state}_{ref}/thresh_{thresh_str}" + ("_mp2" if mp2_only else "")
+os.makedirs(outdir, exist_ok=True)
+
+mol = gto.M(atom=atomstring,
+            basis={'default': 'cc-pvdz-dk', 'Fe': 'cc-pwCVTZ-DK'},
+            verbose=4, unit='angstrom', symmetry=0, charge=2,
+            spin=4 if state == "hs" else 0,
+            max_memory=int(os.environ.get("MAX_MEMORY", 10000)))
+
+# the mean field of the checkfile, read as it is: no SCF
+mf = scf.UHF(mol).density_fit()
+mf = mf.x2c()
+mf.__dict__.update(lib.chkfile.load(chk, "scf"))
+e_chk, e_new = mf.e_tot, mf.energy_tot(mf.make_rdm1())
+ss, mult = mf.spin_square()
+print(f"UHF energy: chk = {e_chk:.10f}  recomputed = {e_new:.10f}  <S^2> = {ss:.6f}", flush=True)
+assert abs(e_new - e_chk) < 1e-6
+assert tuple(int(round(n)) for n in mf.mo_occ.sum(axis=1)) == mol.nelec
+
+nfrozen = int(chemcore(mol))
+config = elements.NRSRHF_CONFIGURATION if ref == "no4s" else elements.CONFIGURATION
+minao = free_atom_minao(mol, x2c=True, atomic_configuration=config)
+print(f"IAO reference: {ref}; Fe shells (l): {[sh[0] for sh in minao['Fe']]}")
+lo_coeff, frag_list, frag_name = iao_fragment(mf, nfrozen, frag_type="h2heavy", minao=minao)
+print(f"{len(frag_list)} IAO fragments: {frag_name}; Fe LOs: {len(frag_list[0][0])}; nfrozen = {nfrozen}")
+
+t0 = time.time()
+lno = LnoAfqmcMixed(
+    mf, lo_coeff, frag_list,
+    frag_name=frag_name,
+    run_frag=[1, 2, 3, 4, 5, 6, 0],
+    lno_thresh=thresh,          # -> [10 thresh, thresh] for occupied / virtual
+    nfrozen=nfrozen,
+    run_cc=not mp2_only,
+    run_qmc=False,
+    pipeline=False,             # one fragment at a time
+    trial="upt2ccsd",
+    guide="uhf",
+    lno_output=f"{outdir}/lno_result.out",
+)
+lno.kernel()
+wall = time.time() - t0
+
+summary = dict(
+    state=state, iao_ref=ref, lno_thresh=thresh,
+    frag_name=list(lno.frag_name),
+    lno_size=[int(np.max(s)) for s in lno.lno_size],
+    lno_nocc=[[int(x) for x in np.atleast_1d(n)] for n in lno.lno_nocc],
+    lno_emp=[float(x) for x in lno.lno_emp],
+    lno_ecc=[float(x) for x in lno.lno_ecc],
+    e_lno_mp2=float(lno.e_mp), e_lno_ccsd=float(lno.e_cc),
+    e_uhf=float(mf.e_tot), wall_s=wall, n_threads=lib.num_threads(),
+)
+with open(f"{outdir}/summary.json", "w") as f:
+    json.dump(summary, f, indent=1)
+print(f"\n{state} {ref} thresh {thresh:g}: LNO-MP2 {lno.e_mp:.8f}  LNO-CCSD {lno.e_cc:.8f}  ({wall:.0f} s)")
+#INFO: ******************** input file end ********************
+
+
+System: uname_result(system='Linux', node='sharmagroup-rn', release='7.0.0-44-generic', version='#44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2', machine='x86_64')  Threads 16
+Python 3.12.13 | packaged by Anaconda, Inc. | (main, Mar 19 2026, 20:20:58) [GCC 14.3.0]
+numpy 2.4.4  scipy 1.17.1  h5py 3.16.0
+Date: Mon Dec  7 12:30:41 2026
+PySCF version 2.14.0
+PySCF path  /home/sharmagroup/sharmagroup/pyscf
+GIT ORIG_HEAD 3d1768f5e33b144b606c3d2c81c12ee54d794501
+GIT HEAD      c63a953ba603a5ad8c1d65d88da72aaf05ede4d8
+
+[ENV] OLD_PYSCF_EXT_PATH 
+[ENV] PYSCF_EXT_PATH /home/sharmagroup/sharmagroup/pyscf-forge
+[CONFIG] conf_file None
+[INPUT] verbose = 4
+[INPUT] num. atoms = 19
+[INPUT] num. electrons = 84
+[INPUT] charge = 2
+[INPUT] spin (= nelec alpha-beta = 2S) = 0
+[INPUT] symmetry 0 subgroup None
+[INPUT] Mole.unit = angstrom
+[INPUT] Symbol           X                Y                Z      unit          X                Y                Z       unit  Magmom
+[INPUT]  1 Fe    -0.642571760508   0.518039205617   0.115152594806 AA   -1.214284642740   0.978952220403   0.217606866716 Bohr   0.0
+[INPUT]  2 O      0.111746874988   2.150273629581  -0.780033076592 AA    0.211170989003   4.063428252782  -1.474048882861 Bohr   0.0
+[INPUT]  3 H      0.707667754175   2.715906438171  -0.253468602099 AA    1.337298242578   5.132319348085  -0.478986239143 Bohr   0.0
+[INPUT]  4 O     -1.311938449405  -0.302544372119  -1.591539743218 AA   -2.479204361662  -0.571726003834  -3.007574231044 Bohr   0.0
+[INPUT]  5 H     -1.936483668068   0.130931359888  -2.200907607719 AA   -3.659423777341   0.247424411305  -4.159112604062 Bohr   0.0
+[INPUT]  6 O      0.027209187981   1.339405721135   1.821226768932 AA    0.051417913355   2.531109982621   3.441619804008 Bohr   0.0
+[INPUT]  7 H      0.652587656229   0.906868700766   2.430403115540 AA    1.233211942545   1.713733475387   4.592796260660 Bohr   0.0
+[INPUT]  8 O     -1.396480535306  -1.114448079058   1.010239162922 AA   -2.638965750014  -2.106001649466   1.909075338233 Bohr   0.0
+[INPUT]  9 H     -1.993313926813  -1.679404842308   0.483974908892 AA   -3.766817401958  -3.173615204231   0.914580028967 Bohr   0.0
+[INPUT] 10 O     -2.286820236173   1.633408283713   0.410053724920 AA   -4.321463942481   3.086694305814   0.774889236457 Bohr   0.0
+[INPUT] 11 H     -2.353770211046   2.472910652072  -0.083018088195 AA   -4.447981059037   4.673123862935  -0.156881450074 Bohr   0.0
+[INPUT] 12 O      1.001943729312  -0.597123356228  -0.179501651632 AA    1.893399240625  -1.128399605853  -0.339208960492 Bohr   0.0
+[INPUT] 13 H      1.068077666765  -1.437588429421   0.312025458512 AA    2.018374269950  -2.716648411448   0.589642660480 Bohr   0.0
+[INPUT] 14 H     -3.189220984717   1.272802471719   0.480364171569 AA   -6.026754211832   2.405248082219   0.907756724319 Bohr   0.0
+[INPUT] 15 H     -0.665219915640  -0.783520062964  -2.141794681113 AA   -1.257083453166  -1.480638332104  -4.047405362354 Bohr   0.0
+[INPUT] 16 H      1.904546464241  -0.236782897553  -0.248450435948 AA    3.599071208925  -0.447454827356  -0.469503279470 Bohr   0.0
+[INPUT] 17 H      0.437766506021   2.171136037991  -1.697943467973 AA    0.827258802887   4.102852490976  -3.208648129463 Bohr   0.0
+[INPUT] 18 H     -0.618756045335   1.821239547052   2.371598661497 AA   -1.169279463603   3.441643951156   4.481671947614 Bohr   0.0
+[INPUT] 19 H     -1.721260106701  -1.135950008053   1.928568786899 AA   -3.252710190804  -2.146634406417   3.644466819624 Bohr   0.0
+
+nuclear repulsion = 695.793470266497
+number of shells = 71
+number of NR pGTOs = 405
+number of NR cGTOs = 246
+basis = {'default': 'cc-pvdz-dk', 'Fe': 'cc-pwCVTZ-DK'}
+ecp = {}
+CPU time:         2.75
+******** <class 'pyscf.df.df.DF'> ********
+auxbasis = None
+max_memory = 10000
+ETB for Fe: l = 0, exps = 0.062898 * 2^n , n = 0..22
+ETB for Fe: l = 1, exps = 0.06929018787678382 * 2^n , n = 0..18
+ETB for Fe: l = 2, exps = 0.076332 * 2^n , n = 0..16
+ETB for Fe: l = 3, exps = 0.12322012059724662 * 2^n , n = 0..13
+ETB for Fe: l = 4, exps = 0.19891 * 2^n , n = 0..10
+ETB for Fe: l = 5, exps = 0.5555436580503822 * 2^n , n = 0..6
+ETB for Fe: l = 6, exps = 1.5516 * 2^n , n = 0..3
+ETB for H: l = 0, exps = 0.244 * 2^n , n = 0..6
+ETB for H: l = 1, exps = 0.5956307581043813 * 2^n , n = 0..3
+ETB for H: l = 2, exps = 1.454 * 2^n , n = 0..0
+ETB for O: l = 0, exps = 0.6046 * 2^n , n = 0..12
+ETB for O: l = 1, exps = 0.5769685953325363 * 2^n , n = 0..9
+ETB for O: l = 2, exps = 0.5506 * 2^n , n = 0..7
+ETB for O: l = 3, exps = 1.1423318256968944 * 2^n , n = 0..3
+ETB for O: l = 4, exps = 2.37 * 2^n , n = 0..0
+
+WARN: Even tempered Gaussians are generated as DF auxbasis for  Fe H O
+
+UHF energy: chk = -1727.4282927104  recomputed = -1727.4282927104  <S^2> = 1.393728
+IAO reference: no4s; Fe shells (l): [0, 0, 0, 1, 1, 2]
+7 IAO fragments: ['Fe0', 'O1H2H16', 'O3H4H14', 'O5H6H17', 'O7H8H18', 'O9H10H13', 'O11H12H15']; Fe LOs: 14; nfrozen = 11
+LO span the MO occ space - True.
+MO occ span the LO space - False.
+
+    ████████╗██████╗  ██████╗ ████████╗
+    ╚══██╔══╝██╔══██╗██╔═══██╗╚══██╔══╝
+       ██║   ██████╔╝██║   ██║   ██║
+       ██║   ██╔══██╗██║   ██║   ██║
+       ██║   ██║  ██║╚██████╔╝   ██║
+       ╚═╝   ╚═╝  ╚═╝ ╚═════╝    ╚═╝
+  Trotter-propagated Random Orbital Trajectories
+differentiable auxiliary-field quantum Monte Carlo
+
+******** Runtime ********
+ run_started     = 2026-12-07 12:30:43 PST (UTC-08:00)
+ hostname        = sharmagroup-rn
+ system          = Linux 7.0.0-44-generic
+ machine         = x86_64
+ processor       = x86_64
+ cpu_count       = 16
+ jax_version     = 0.10.0
+ jaxlib_version  = 0.10.0
+ jax_backend     = gpu
+ jax_devices     = 1 local / 1 global
+ jax_process     = 0 / 1
+ jax_device_kind = 1 x gpu (NVIDIA GeForce RTX 5060 Ti)
+ git_root        = /home/sharmagroup/sharmagroup/trot_lab/trot_work
+ git_branch      = lno
+ git_commit      = a841d67498918594c3c931e8d3a065980485d085
+ git_status      = clean
+
+
+ ******* LNO-AFQMC (lnoafqmc) ******* 
+
+LNO THRESHOLD = 1e-06
+trial = upt2ccsd  guide = uhf
+Run fragments [1, 2, 3, 4, 5, 6, 0] (7 of 7)
+
+CPU/GPU pipeline: OFF (prefetch depth 0)
+
+======================== LNO-FRAGMENT [O1H2H16] 1/(7,7) ========================
+Fragment Num.  1
+Fragment Idx.  2
+Fragment Name  O1H2H16
+LNO THRESHOLD  [1.00e-05, 1.00e-06]
+PySCF Threads  16
+LNO-LAS: 
+Spin channel 0: 29/42 Occ | 107/204 Vir | 136/246 MOs
+Spin channel 1: 28/42 Occ | 106/204 Vir | 134/246 MOs
+LNO-MP2 Fragment Energy:  -0.21363295
+LNO-CCSD Fragment Energy: 0.00000000
+LNO-CPU time (s):         5.15 (LAS 0.52 | MP2 4.63 | CCSD 0.00)
+LNO-CPU wait time (s):    5.15 (-0.0% hidden)
+
+======================== LNO-FRAGMENT [O3H4H14] 2/(7,7) ========================
+Fragment Num.  2
+Fragment Idx.  3
+Fragment Name  O3H4H14
+LNO THRESHOLD  [1.00e-05, 1.00e-06]
+PySCF Threads  16
+LNO-LAS: 
+Spin channel 0: 29/42 Occ | 107/204 Vir | 136/246 MOs
+Spin channel 1: 28/42 Occ | 106/204 Vir | 134/246 MOs
+LNO-MP2 Fragment Energy:  -0.21363420
+LNO-CCSD Fragment Energy: 0.00000000
+LNO-CPU time (s):         4.91 (LAS 0.53 | MP2 4.38 | CCSD 0.00)
+LNO-CPU wait time (s):    4.91 (-0.0% hidden)
+
+======================== LNO-FRAGMENT [O5H6H17] 3/(7,7) ========================
+Fragment Num.  3
+Fragment Idx.  4
+Fragment Name  O5H6H17
+LNO THRESHOLD  [1.00e-05, 1.00e-06]
+PySCF Threads  16
+LNO-LAS: 
+Spin channel 0: 29/42 Occ | 107/204 Vir | 136/246 MOs
+Spin channel 1: 28/42 Occ | 106/204 Vir | 134/246 MOs
+LNO-MP2 Fragment Energy:  -0.21363106
+LNO-CCSD Fragment Energy: 0.00000000
+LNO-CPU time (s):         4.82 (LAS 0.53 | MP2 4.29 | CCSD 0.00)
+LNO-CPU wait time (s):    4.82 (-0.0% hidden)
+
+======================== LNO-FRAGMENT [O7H8H18] 4/(7,7) ========================
+Fragment Num.  4
+Fragment Idx.  5
+Fragment Name  O7H8H18
+LNO THRESHOLD  [1.00e-05, 1.00e-06]
+PySCF Threads  16
+LNO-LAS: 
+Spin channel 0: 29/42 Occ | 107/204 Vir | 136/246 MOs
+Spin channel 1: 28/42 Occ | 106/204 Vir | 134/246 MOs
+LNO-MP2 Fragment Energy:  -0.21363190
+LNO-CCSD Fragment Energy: 0.00000000
+LNO-CPU time (s):         5.21 (LAS 0.51 | MP2 4.70 | CCSD 0.00)
+LNO-CPU wait time (s):    5.21 (-0.0% hidden)
+
+======================= LNO-FRAGMENT [O9H10H13] 5/(7,7) ========================
+Fragment Num.  5
+Fragment Idx.  6
+Fragment Name  O9H10H13
+LNO THRESHOLD  [1.00e-05, 1.00e-06]
+PySCF Threads  16
+LNO-LAS: 
+Spin channel 0: 29/42 Occ | 107/204 Vir | 136/246 MOs
+Spin channel 1: 28/42 Occ | 106/204 Vir | 134/246 MOs
+LNO-MP2 Fragment Energy:  -0.21363476
+LNO-CCSD Fragment Energy: 0.00000000
+LNO-CPU time (s):         5.19 (LAS 0.54 | MP2 4.66 | CCSD 0.00)
+LNO-CPU wait time (s):    5.19 (-0.0% hidden)
+
+======================= LNO-FRAGMENT [O11H12H15] 6/(7,7) =======================
+Fragment Num.  6
+Fragment Idx.  7
+Fragment Name  O11H12H15
+LNO THRESHOLD  [1.00e-05, 1.00e-06]
+PySCF Threads  16
+LNO-LAS: 
+Spin channel 0: 29/42 Occ | 107/204 Vir | 136/246 MOs
+Spin channel 1: 28/42 Occ | 106/204 Vir | 134/246 MOs
+LNO-MP2 Fragment Energy:  -0.21363156
+LNO-CCSD Fragment Energy: 0.00000000
+LNO-CPU time (s):         4.94 (LAS 0.54 | MP2 4.39 | CCSD 0.00)
+LNO-CPU wait time (s):    4.94 (-0.0% hidden)
+
+========================== LNO-FRAGMENT [Fe0] 7/(7,7) ==========================
+Fragment Num.  7
+Fragment Idx.  1
+Fragment Name  Fe0
+LNO THRESHOLD  [1.00e-05, 1.00e-06]
+PySCF Threads  16
+LNO-LAS: 
+Spin channel 0: 31/42 Occ | 157/204 Vir | 188/246 MOs
+Spin channel 1: 31/42 Occ | 157/204 Vir | 188/246 MOs
+LNO-MP2 Fragment Energy:  -0.58667580
+LNO-CCSD Fragment Energy: 0.00000000
+LNO-CPU time (s):         12.87 (LAS 0.86 | MP2 12.01 | CCSD 0.00)
+LNO-CPU wait time (s):    12.87 (-0.0% hidden)
+
+================================================================================
+E(LNO-MP2)   = -1.86847223
+E(LNO-CCSD)  = 0.00000000
+E(LNO-AFQMC) = 0.000000 +/- 0.000000
+Loop wall time:              43.09 s
+Serial equivalent (CPU+GPU): 43.09 s
+CPU time hidden behind GPU:  -0.00 s of 43.09 s
+================================================================================
+
+ls no4s thresh 1e-06: LNO-MP2 -1.86847223  LNO-CCSD 0.00000000  (43 s)

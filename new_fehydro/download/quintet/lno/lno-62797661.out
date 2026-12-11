@@ -1,0 +1,20 @@
+Job 62797661 on nid008292 at Sun Dec  6 11:59:49 PM PST 2026
+GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-95ac91b7-e173-73e0-2457-93b69f787795)
+GPU 1: NVIDIA A100-SXM4-80GB (UUID: GPU-8f37d451-0a31-0484-c5e2-e71e762c6f12)
+GPU 2: NVIDIA A100-SXM4-80GB (UUID: GPU-788b2d91-04ef-a96f-a84a-3e33486a31b7)
+GPU 3: NVIDIA A100-SXM4-80GB (UUID: GPU-2084ca6e-c858-4b6a-8bc6-fecf9c4fde7d)
+               total        used        free      shared  buff/cache   available
+Mem:             251          29         228           8           9         222
+Swap:              0           0           0
+[CudaDevice(id=0), CudaDevice(id=1), CudaDevice(id=2), CudaDevice(id=3)]
+thresh 3e-5: started Mon Dec  7 12:00:27 AM PST 2026
+thresh 3e-05: LNO-MP2 -1.805551  LNO-CCSD -1.842485  LNO-AFQMC -1.879458 +/- 0.000386  (1045 s on 4 GPUs)
+thresh 1e-5: started Mon Dec  7 12:18:54 AM PST 2026
+thresh 1e-05: LNO-MP2 -1.825158  LNO-CCSD -1.861208  LNO-AFQMC -1.900928 +/- 0.000369  (1322 s on 4 GPUs)
+thresh 3e-6: started Mon Dec  7 12:41:06 AM PST 2026
+thresh 3e-06: LNO-MP2 -1.833465  LNO-CCSD -1.868921  LNO-AFQMC -1.910451 +/- 0.000426  (2151 s on 4 GPUs)
+thresh 1e-6: started Mon Dec  7 01:17:09 AM PST 2026
+thresh 1e-06: LNO-MP2 -1.835800  LNO-CCSD -1.871032  LNO-AFQMC -1.912393 +/- 0.000433  (2752 s on 4 GPUs)
+thresh 3e-7: started Mon Dec  7 02:03:19 AM PST 2026
+thresh 3e-07: LNO-MP2 -1.837076  LNO-CCSD -1.872178  LNO-AFQMC -1.914621 +/- 0.000428  (4223 s on 4 GPUs)
+finished Mon Dec  7 03:13:58 AM PST 2026

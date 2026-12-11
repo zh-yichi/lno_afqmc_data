@@ -1,0 +1,260 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\providecommand\babel@aux[2]{}
+\@nameuse{bbl@beforestart}
+\citation{blankenbecler1981monte,sugiyama1986auxiliary,motta2018ab,lee2022twenty}
+\citation{hubbard1959calculation,stratonovich1957method}
+\citation{loh1990sign,motta2018ab}
+\citation{zhang2003quantum}
+\citation{mahajan2021taming}
+\citation{wouters2014projector}
+\citation{mahajan2022selected}
+\citation{xiao2025implementing}
+\citation{mahajan2025beyond}
+\citation{paldus1999critical,bartlett2007coupled,raghavachari1989fifth}
+\citation{cizek1966correlation,purvis1982full}
+\citation{zhang2026size}
+\citation{thouless1960stability,thouless1961vibrational}
+\citation{kurian2023toward}
+\citation{pulay1983localizability,saebo1993local,boughton1993comparison,neese2009efficient,riplinger2013efficient,riplinger2013natural,hampel1996local,prodan2005nearsightedness,kohn1996density,goedecker1999linear,georges1996dynamical,knizia2012density}
+\citation{rolik2013efficient,nagy2018optimization,nagy2019approaching,ye2024periodic}
+\newlabel{FirstPage}{{}{1}{}{section*.1}{}}
+\@writefile{toc}{\contentsline {title}{Local Correlation in Auxiliary-Field Quantum Monte Carlo with Perturbative Coupled-Cluster Trial Wavefunctions}{1}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {abstract}{Abstract}{1}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section*.3}\protected@file@percent }
+\newlabel{eq:e_afqmc}{{1}{1}{}{equation.1.1}{}}
+\newlabel{eq:e_loc}{{2}{1}{}{equation.1.2}{}}
+\citation{motta2018ab}
+\citation{lee2022twenty}
+\citation{zhang2026size}
+\citation{rolik2013efficient,nagy2018optimization}
+\citation{ye2024periodic}
+\citation{knizia2013intrinsic}
+\citation{ye2024periodic,kurian2023toward,nagy2018optimization}
+\citation{pipek1989fast}
+\citation{foster1960canonical}
+\citation{knizia2013intrinsic}
+\citation{moller1934note,ye2024periodic}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Theory}{2}{section*.4}\protected@file@percent }
+\newlabel{sec:theory}{{II}{2}{}{section*.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}LNO-CCSD}{2}{section*.5}\protected@file@percent }
+\newlabel{sec:lnoccsd}{{II\,A}{2}{}{section*.5}{}}
+\newlabel{eq:can_cc}{{3}{2}{}{equation.2.3}{}}
+\newlabel{eq:lnocc_orb_raw}{{4}{2}{}{equation.2.4}{}}
+\newlabel{eq:identity}{{5}{2}{}{equation.2.5}{}}
+\citation{ye2024periodic}
+\citation{zhang2026size}
+\citation{mahajan2022selected}
+\citation{kurian2023toward}
+\citation{mahajan2022selected}
+\newlabel{eq:lnocc_orb}{{8}{3}{}{equation.2.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}LNO-AFQMC/pt2CCSD}{3}{section*.6}\protected@file@percent }
+\newlabel{sec:lnoafqmc_pt2ccsd}{{II\,B}{3}{}{section*.6}{}}
+\newlabel{eq:etilde_mn}{{9}{3}{}{equation.2.9}{}}
+\newlabel{eq:ebar_mn}{{10}{3}{}{equation.2.10}{}}
+\newlabel{eq:t1_transform}{{11}{3}{}{equation.2.11}{}}
+\newlabel{eq:ept2_bar}{{12}{3}{}{equation.2.12}{}}
+\newlabel{eq:ept2_terms}{{13}{3}{}{equation.2.13}{}}
+\newlabel{eq:ept02_loc}{{14}{3}{}{equation.2.14}{}}
+\newlabel{eq:lnoafqmc_frag}{{15}{3}{}{equation.2.15}{}}
+\newlabel{eq:lnoafqmc_frag_terms}{{16}{3}{}{equation.2.16}{}}
+\citation{zhang2003quantum,motta2018ab}
+\citation{whitten1973coulombic,weigend2002fully}
+\citation{beebe1977simplifications,koch2003reduced}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces  (a) The direct and exchange diagrams occur in AFQMC/HF and, with the transformed walker and integrals, in $\bar  E^{[0]}$ [Eq.~\ref {eq:ept02_loc}]. (b) The most expensive doubles diagram in $\bar  E^{[1]}$. In each row the two $U$ factors insert $P^F_{ik}=\DOTSB \sum@ \slimits@ _{I\in F}U_{iI}U^\dagger _{Ik}$ on the indicated leg. Costs are per walker with projected integrals and amplitudes prepared in advance. $N$ is the canonical orbital count, $n$ the LIS orbital count, and $n_I$ the number of IAOs on fragment $F$. The diagrams use transformed Cholesky factors $\bar  L$ and $\Gamma _{pa}=G_{pa}-\delta _{pa}$.}}{4}{figure.1}\protected@file@percent }
+\newlabel{fig:contraction}{{1}{4}{(a) The direct and exchange diagrams occur in AFQMC/HF and, with the transformed walker and integrals, in $\bar E^{[0]}$ [Eq.~\ref {eq:ept02_loc}]. (b) The most expensive doubles diagram in $\bar E^{[1]}$. In each row the two $U$ factors insert $P^F_{ik}=\sum _{I\in F}U_{iI}U^\dagger _{Ik}$ on the indicated leg. Costs are per walker with projected integrals and amplitudes prepared in advance. $N$ is the canonical orbital count, $n$ the LIS orbital count, and $n_I$ the number of IAOs on fragment $F$. The diagrams use transformed Cholesky factors $\bar L$ and $\Gamma _{pa}=G_{pa}-\delta _{pa}$}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}LIS Cholesky Decomposition}{4}{section*.7}\protected@file@percent }
+\newlabel{sec:liscd}{{II\,C}{4}{}{section*.7}{}}
+\newlabel{eq:df_lis}{{17}{4}{}{equation.2.17}{}}
+\citation{zhang2026size}
+\citation{kurian2023toward}
+\citation{whitten1973coulombic,weigend2002fully}
+\citation{knizia2013intrinsic}
+\citation{sun2020recent}
+\citation{ye2024periodic}
+\citation{zhang2026size}
+\citation{becke1993density,lee1988development,stephens1994ab}
+\citation{li2025introducing,wu2024enhancing}
+\citation{wang2016geometry}
+\citation{grimme2012supramolecular}
+\citation{mulliken1955electronic}
+\citation{knizia2013intrinsic}
+\citation{sun2014exact}
+\citation{lowdin1955quantum}
+\citation{wiberg1968application,mayer1983charge}
+\citation{momma2011vesta}
+\newlabel{eq:lischol}{{18}{5}{}{equation.2.18}{}}
+\newlabel{eq:uchol}{{20}{5}{}{equation.2.20}{}}
+\newlabel{eq:ulis_gram}{{21}{5}{}{equation.2.21}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D}Restricted and unrestricted LNO}{5}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {E}Computational Scaling}{5}{section*.9}\protected@file@percent }
+\newlabel{sec:disc}{{II\,E}{5}{}{section*.9}{}}
+\newlabel{eq:fragment_sampling_variance}{{23}{5}{}{equation.2.23}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Numerical Results}{5}{section*.10}\protected@file@percent }
+\newlabel{sec:result}{{III}{5}{}{section*.10}{}}
+\citation{zhang2026size}
+\citation{ye2024periodic}
+\citation{holmes2016heat,sharma2017semistochastic}
+\citation{yoo2010high}
+\citation{shee2019achieving,zhang2026size}
+\citation{dyall2001interfacing}
+\citation{balabanov2005systematically}
+\citation{deJong2001parallel}
+\newlabel{eq:dmp2}{{24}{6}{}{equation.3.24}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}(H$_2$O)$_{17}$ Cluster}{6}{section*.11}\protected@file@percent }
+\newlabel{sec:water-main}{{III\,A}{6}{}{section*.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces (H$_2$O)$_{17}$ cluster in the cc-pVDZ basis set: LNO-AFQMC/pt2CCSD correlation energy (in $E_h$) at each LNO threshold $\xi $, without (LNO) and with (LNO+$\Delta _{\text  {MP2}}$) the $\Delta _{\text  {MP2}}$ correction. LIS is the number of orbitals in the largest local interacting space. EXT is the linear extrapolated energy over the five thresholds. Numbers in parentheses are one standard deviation of the stochastic error on the last digit.\textcolor {red}{How are you obtaining the error in the extrapolated energies? One has to be careful here.} \textcolor {cyan}{I added a more detailed explanation of the linear extrapolation in SI. The reason why the extrapolated results can have less noise is because it a weighted average of some data points and the zero is not too far from known data points.}}}{6}{table.1}\protected@file@percent }
+\newlabel{tab:water}{{I}{6}{(H$_2$O)$_{17}$ cluster in the cc-pVDZ basis set: LNO-AFQMC/pt2CCSD correlation energy (in $E_h$) at each LNO threshold $\xi $, without (LNO) and with (LNO+$\Delta _{\text {MP2}}$) the $\Delta _{\text {MP2}}$ correction. LIS is the number of orbitals in the largest local interacting space. EXT is the linear extrapolated energy over the five thresholds. Numbers in parentheses are one standard deviation of the stochastic error on the last digit.\san {How are you obtaining the error in the extrapolated energies? One has to be careful here.} \yichi {I added a more detailed explanation of the linear extrapolation in SI. The reason why the extrapolated results can have less noise is because it a weighted average of some data points and the zero is not too far from known data points.}}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Spin Splitting of Fe(H$_2$O)$_6^{2+}$}{6}{section*.12}\protected@file@percent }
+\newlabel{sec:fehydro-main}{{III\,B}{6}{}{section*.12}{}}
+\citation{huenerbein2010effects}
+\citation{huenerbein2010effects}
+\citation{bhutto2023mechanism}
+\citation{bhutto2023mechanism}
+\citation{riplinger2013efficient}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Fe(H$_2$O)$_6^{2+}$: error of the singlet--quintet splitting $\Delta E_{S-Q} = E(S=0) - E(S=2)$ as a function of the LNO threshold. The $y$ axis is the difference between the LNO and the canonical AFQMC/pt2CCSD's spin-splitting. Blue triangles and orange circles are the LNO energies with and without the $\Delta _{\text  {MP2}}$ correction; the purple band is the stochastic error of the canonical reference; the red band is the error of the extrapolated spin-splitting. The dotted horizontal lines indicate chemical accuracy. The top axis gives the size of the largest LIS for the quintet and the singlet, out of 235 correlated orbitals. Error bars and band widths are one standard deviation. The two spin states are shown eparately in Fig.~S5 of the SI.\textcolor {red}{I like the graphs in SI better which show the extrapolation. This graphs looks very strange and it is not easy to know what to take from it. If you want to show this data then i would prefer to see a table with numbers and error bars. Again your extrpolation error bars are very tight which does not seem right to me.} \textcolor {cyan}{This graph shows that the spin-spliting energy gap converges. I used this graph because the energy difference between the HS and LS converges faster than the absolute energies of them.}\textcolor {red}{Does it show that? Both the absolute and relative seem to converge by 1e-5.}}}{7}{figure.2}\protected@file@percent }
+\newlabel{fig:fehydro}{{2}{7}{Fe(H$_2$O)$_6^{2+}$: error of the singlet--quintet splitting $\Delta E_{S-Q} = E(S=0) - E(S=2)$ as a function of the LNO threshold. The $y$ axis is the difference between the LNO and the canonical AFQMC/pt2CCSD's spin-splitting. Blue triangles and orange circles are the LNO energies with and without the $\Delta _{\text {MP2}}$ correction; the purple band is the stochastic error of the canonical reference; the red band is the error of the extrapolated spin-splitting. The dotted horizontal lines indicate chemical accuracy. The top axis gives the size of the largest LIS for the quintet and the singlet, out of 235 correlated orbitals. Error bars and band widths are one standard deviation. The two spin states are shown eparately in Fig.~S5 of the SI.\san {I like the graphs in SI better which show the extrapolation. This graphs looks very strange and it is not easy to know what to take from it. If you want to show this data then i would prefer to see a table with numbers and error bars. Again your extrpolation error bars are very tight which does not seem right to me.} \yichi {This graph shows that the spin-spliting energy gap converges. I used this graph because the energy difference between the HS and LS converges faster than the absolute energies of them.}\san {Does it show that? Both the absolute and relative seem to converge by 1e-5.}}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}A Subset of the ISOL24 Data Set}{7}{section*.13}\protected@file@percent }
+\newlabel{sec:isol24-main}{{III\,C}{7}{}{section*.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Root-mean-square deviation of LNO-AFQMC/pt2CCSD from the canonical AFQMC/pt2CCSD over the subset of the ISOL24 data set (cc-pVDZ), without (LNO) and with (LNO+$\Delta _{\text  {MP2}}$) the $\Delta _{\text  {MP2}}$ correction. EXT is the linear extrapolation against $\Delta _{\text  {MP2}}$ over the three thresholds. $\sigma $ is one standard deviation of the stochastic errors of the compared quantities.}}{7}{table.2}\protected@file@percent }
+\newlabel{tab:isol24}{{II}{7}{Root-mean-square deviation of LNO-AFQMC/pt2CCSD from the canonical AFQMC/pt2CCSD over the subset of the ISOL24 data set (cc-pVDZ), without (LNO) and with (LNO+$\Delta _{\text {MP2}}$) the $\Delta _{\text {MP2}}$ correction. EXT is the linear extrapolation against $\Delta _{\text {MP2}}$ over the three thresholds. $\sigma $ is one standard deviation of the stochastic errors of the compared quantities}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D}Molecule 5a of Bhutto and Co-workers' Experiment}{7}{section*.14}\protected@file@percent }
+\newlabel{sec:mol5a-main}{{III\,D}{7}{}{section*.14}{}}
+\citation{bhutto2023mechanism}
+\citation{dyall2001interfacing}
+\citation{bhutto2023mechanism}
+\citation{bhutto2023mechanism}
+\citation{bhutto2023mechanism}
+\citation{beattie1978intersystem,mcgarvey1982photochemically,beattie1988dynamics,hauser1991intersystem,gutlich1994thermal}
+\citation{harvey1998singlet,harvey2003understanding,harvey2014spin}
+\citation{seeman1983effect}
+\citation{poli1996open,harvey2003understanding,poli2003spin,carreon2004spin,swart2016spinning}
+\citation{bellows2013spin,holland2015distinctive}
+\citation{detrich1995can}
+\citation{hirao2006two,shaik2011exchange}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Extrapolated LNO-AFQMC/pt2CCSD energetics of the phenyl migration in molecule \textbf  {5a}: $\Delta E$ - electronic energy differences; $\Delta G$ - free energy differences (see Sec.~S6.3 of the SI). Numbers in parentheses are one standard deviation of the stochastic error. A positive spin splitting of \textbf  {5a} corresponds to a triplet ground state. $^{a}$DLPNO-CCSD(T)/def2-TZVPP. $^{b}$Triplet ground state indicated by comparing the experimental crystallographic and M\"ossbauer data with DFT/B3LYP results. $^{c}$Measured activation free energy $\Delta G^\ddagger $.}}{8}{table.3}\protected@file@percent }
+\newlabel{tab:mol5a}{{III}{8}{Extrapolated LNO-AFQMC/pt2CCSD energetics of the phenyl migration in molecule \textbf {5a}: $\Delta E$ - electronic energy differences; $\Delta G$ - free energy differences (see Sec.~S6.3 of the SI). Numbers in parentheses are one standard deviation of the stochastic error. A positive spin splitting of \textbf {5a} corresponds to a triplet ground state. $^{a}$DLPNO-CCSD(T)/def2-TZVPP. $^{b}$Triplet ground state indicated by comparing the experimental crystallographic and M\"ossbauer data with DFT/B3LYP results. $^{c}$Measured activation free energy $\Delta G^\ddagger $}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Extrapolation of the LNO-AFQMC/pt2CCSD energy against the $\Delta _{\text  {MP2}}$ correction of the triplet (green triangles) and the quintet (purple stars) state of (a) compound \textbf  {5a} of Bhutto and co-workers~\cite  {bhutto2023mechanism} and (b) the transition state \textbf  {TS}. Each point is labeled with its LNO threshold. The lines are weighted linear fits and the crosses are their intercepts at $\Delta _{\text  {MP2}} = 0$, i.e.\ the extrapolated energies. All energies are given relative to the extrapolated triplet energy. The inset magnifies the region around $\Delta _{\text  {MP2}} = 0$, where the shaded bands are the uncertainties of the two intercepts; error bars and bands are one standard deviation. The LNO energy as a function of the LNO threshold is shown in Fig.~S7 of the SI, and in Tabs.~S9 and S10.}}{9}{figure.3}\protected@file@percent }
+\newlabel{fig:mol5a}{{3}{9}{Extrapolation of the LNO-AFQMC/pt2CCSD energy against the $\Delta _{\text {MP2}}$ correction of the triplet (green triangles) and the quintet (purple stars) state of (a) compound \textbf {5a} of Bhutto and co-workers~\cite {bhutto2023mechanism} and (b) the transition state \textbf {TS}. Each point is labeled with its LNO threshold. The lines are weighted linear fits and the crosses are their intercepts at $\Delta _{\text {MP2}} = 0$, i.e.\ the extrapolated energies. All energies are given relative to the extrapolated triplet energy. The inset magnifies the region around $\Delta _{\text {MP2}} = 0$, where the shaded bands are the uncertainties of the two intercepts; error bars and bands are one standard deviation. The LNO energy as a function of the LNO threshold is shown in Fig.~S7 of the SI, and in Tabs.~S9 and S10}{figure.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Conclusion}{9}{section*.15}\protected@file@percent }
+\newlabel{sec:conclusion}{{IV}{9}{}{section*.15}{}}
+\citation{zhang2026size}
+\citation{jurecka2006benchmark}
+\citation{sedlak2013accuracy}
+\citation{schafer2025understanding}
+\citation{sun2026stochastic}
+\citation{schutz1999low}
+\citation{ayala1999linear}
+\citation{pinski2015sparse}
+\citation{nagy2016integral}
+\citation{sun2026stochasticmp2}
+\citation{sun2020recent}
+\citation{ye2024periodic}
+\bibdata{mainNotes,ref}
+\bibcite{blankenbecler1981monte}{{1}{1981}{{Blankenbecler\ \emph {et~al.}}}{{Blankenbecler, Scalapino,\ and\ Sugar}}}
+\bibcite{sugiyama1986auxiliary}{{2}{1986}{{Sugiyama\ and\ Koonin}}{{}}}
+\bibcite{motta2018ab}{{3}{2018}{{Motta\ and\ Zhang}}{{}}}
+\bibcite{lee2022twenty}{{4}{2022}{{Lee\ \emph {et~al.}}}{{Lee, Pham,\ and\ Reichman}}}
+\bibcite{hubbard1959calculation}{{5}{1959}{{Hubbard}}{{}}}
+\bibcite{stratonovich1957method}{{6}{1957}{{Stratonovich}}{{}}}
+\bibcite{loh1990sign}{{7}{1990}{{Loh~Jr\ \emph {et~al.}}}{{Loh~Jr, Gubernatis, Scalettar, White, Scalapino,\ and\ Sugar}}}
+\bibcite{zhang2003quantum}{{8}{2003}{{Zhang\ and\ Krakauer}}{{}}}
+\bibcite{mahajan2021taming}{{9}{2021}{{Mahajan\ and\ Sharma}}{{}}}
+\bibcite{wouters2014projector}{{10}{2014}{{Wouters\ \emph {et~al.}}}{{Wouters, Verstichel, Van~Neck,\ and\ Chan}}}
+\bibcite{mahajan2022selected}{{11}{2022}{{Mahajan\ \emph {et~al.}}}{{Mahajan, Lee,\ and\ Sharma}}}
+\bibcite{xiao2025implementing}{{12}{2025}{{Xiao\ \emph {et~al.}}}{{Xiao, Xiang, Lu, Chen,\ and\ Zhang}}}
+\bibcite{mahajan2025beyond}{{13}{2025}{{Mahajan\ \emph {et~al.}}}{{Mahajan, Thorpe, Kurian, Reichman, Matthews,\ and\ Sharma}}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Data Availability}{10}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Acknowledgements}{10}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {}References}{10}{section*.18}\protected@file@percent }
+\bibcite{paldus1999critical}{{14}{1999}{{Paldus\ and\ Li}}{{}}}
+\bibcite{bartlett2007coupled}{{15}{2007}{{Bartlett\ and\ Musia{\l }}}{{}}}
+\bibcite{raghavachari1989fifth}{{16}{1989}{{Raghavachari\ \emph {et~al.}}}{{Raghavachari, Trucks, Pople,\ and\ Head-Gordon}}}
+\bibcite{cizek1966correlation}{{17}{1966}{{{\v {C}}{\'\i }{\v {z}}ek}}{{}}}
+\bibcite{purvis1982full}{{18}{1982}{{Purvis~III\ and\ Bartlett}}{{}}}
+\bibcite{zhang2026size}{{19}{2026}{{Zhang\ \emph {et~al.}}}{{Zhang, Mahajan, Damour,\ and\ Sharma}}}
+\bibcite{thouless1960stability}{{20}{1960}{{Thouless}}{{}}}
+\bibcite{thouless1961vibrational}{{21}{1961}{{Thouless}}{{}}}
+\bibcite{kurian2023toward}{{22}{2024}{{Kurian\ \emph {et~al.}}}{{Kurian, Ye, Mahajan, Berkelbach,\ and\ Sharma}}}
+\bibcite{pulay1983localizability}{{23}{1983}{{Pulay}}{{}}}
+\bibcite{saebo1993local}{{24}{1993}{{Saebo\ and\ Pulay}}{{}}}
+\bibcite{boughton1993comparison}{{25}{1993}{{Boughton\ and\ Pulay}}{{}}}
+\bibcite{neese2009efficient}{{26}{2009}{{Neese\ \emph {et~al.}}}{{Neese, Wennmohs,\ and\ Hansen}}}
+\bibcite{riplinger2013efficient}{{27}{2013}{{Riplinger\ and\ Neese}}{{}}}
+\bibcite{riplinger2013natural}{{28}{2013}{{Riplinger\ \emph {et~al.}}}{{Riplinger, Sandhoefer, Hansen,\ and\ Neese}}}
+\bibcite{hampel1996local}{{29}{1996}{{Hampel\ and\ Werner}}{{}}}
+\bibcite{prodan2005nearsightedness}{{30}{2005}{{Prodan\ and\ Kohn}}{{}}}
+\bibcite{kohn1996density}{{31}{1996}{{Kohn}}{{}}}
+\bibcite{goedecker1999linear}{{32}{1999}{{Goedecker}}{{}}}
+\bibcite{georges1996dynamical}{{33}{1996}{{Georges\ \emph {et~al.}}}{{Georges, Kotliar, Krauth,\ and\ Rozenberg}}}
+\bibcite{knizia2012density}{{34}{2012}{{Knizia\ and\ Chan}}{{}}}
+\bibcite{rolik2013efficient}{{35}{2013}{{Rolik\ \emph {et~al.}}}{{Rolik, Szegedy, Ladj{\'a}nszki, Lad{\'o}czki,\ and\ K{\'a}llay}}}
+\bibcite{nagy2018optimization}{{36}{2018}{{Nagy\ \emph {et~al.}}}{{Nagy, Samu,\ and\ K{\'a}llay}}}
+\bibcite{nagy2019approaching}{{37}{2019}{{Nagy\ and\ K{\'a}llay}}{{}}}
+\bibcite{ye2024periodic}{{38}{2024}{{Ye\ and\ Berkelbach}}{{}}}
+\bibcite{knizia2013intrinsic}{{39}{2013}{{Knizia}}{{}}}
+\bibcite{pipek1989fast}{{40}{1989}{{Pipek\ and\ Mezey}}{{}}}
+\bibcite{foster1960canonical}{{41}{1960}{{Foster\ and\ Boys}}{{}}}
+\bibcite{moller1934note}{{42}{1934}{{M{\o }ller\ and\ Plesset}}{{}}}
+\bibcite{whitten1973coulombic}{{43}{1973}{{Whitten}}{{}}}
+\bibcite{weigend2002fully}{{44}{2002}{{Weigend}}{{}}}
+\bibcite{beebe1977simplifications}{{45}{1977}{{Beebe\ and\ Linderberg}}{{}}}
+\bibcite{koch2003reduced}{{46}{2003}{{Koch\ \emph {et~al.}}}{{Koch, S{\'a}nchez~de Mer{\'a}s,\ and\ Pedersen}}}
+\bibcite{sun2020recent}{{47}{2020}{{Sun\ \emph {et~al.}}}{{Sun, Zhang, Banerjee, Bao, Barbry, Blunt, Bogdanov, Booth, Chen, Cui \emph {et~al.}}}}
+\bibcite{becke1993density}{{48}{1993}{{Becke}}{{}}}
+\bibcite{lee1988development}{{49}{1988}{{Lee\ \emph {et~al.}}}{{Lee, Yang,\ and\ Parr}}}
+\bibcite{stephens1994ab}{{50}{1994}{{Stephens\ \emph {et~al.}}}{{Stephens, Devlin, Chabalowski,\ and\ Frisch}}}
+\bibcite{li2025introducing}{{51}{2025}{{Li\ \emph {et~al.}}}{{Li, Sun, Zhang,\ and\ Chan}}}
+\bibcite{wu2024enhancing}{{52}{2024}{{Wu\ \emph {et~al.}}}{{Wu, Sun, Pu, Zheng, Ma, Yan, Yu, Wu, Huo, Li, Ren, Gong, Zhang,\ and\ Gao}}}
+\bibcite{wang2016geometry}{{53}{2016}{{Wang\ and\ Song}}{{}}}
+\bibcite{grimme2012supramolecular}{{54}{2012}{{Grimme}}{{}}}
+\bibcite{mulliken1955electronic}{{55}{1955}{{Mulliken}}{{}}}
+\bibcite{sun2014exact}{{56}{2014}{{Sun\ and\ Chan}}{{}}}
+\bibcite{lowdin1955quantum}{{57}{1955}{{L{\"o}wdin}}{{}}}
+\bibcite{wiberg1968application}{{58}{1968}{{Wiberg}}{{}}}
+\bibcite{mayer1983charge}{{59}{1983}{{Mayer}}{{}}}
+\bibcite{momma2011vesta}{{60}{2011}{{Momma\ and\ Izumi}}{{}}}
+\bibcite{holmes2016heat}{{61}{2016}{{Holmes\ \emph {et~al.}}}{{Holmes, Tubman,\ and\ Umrigar}}}
+\bibcite{sharma2017semistochastic}{{62}{2017}{{Sharma\ \emph {et~al.}}}{{Sharma, Holmes, Jeanmairet, Alavi,\ and\ Umrigar}}}
+\bibcite{yoo2010high}{{63}{2010}{{Yoo\ \emph {et~al.}}}{{Yoo, Apr{\`a}, Zeng,\ and\ Xantheas}}}
+\bibcite{shee2019achieving}{{64}{2019}{{Shee\ \emph {et~al.}}}{{Shee, Rudshteyn, Arthur, Zhang, Reichman,\ and\ Friesner}}}
+\bibcite{dyall2001interfacing}{{65}{2001}{{Dyall}}{{}}}
+\bibcite{balabanov2005systematically}{{66}{2005}{{Balabanov\ and\ Peterson}}{{}}}
+\bibcite{deJong2001parallel}{{67}{2001}{{de~Jong\ \emph {et~al.}}}{{de~Jong, Harrison,\ and\ Dixon}}}
+\bibcite{huenerbein2010effects}{{68}{2010}{{Huenerbein\ \emph {et~al.}}}{{Huenerbein, Schirmer, Moellmann,\ and\ Grimme}}}
+\bibcite{bhutto2023mechanism}{{69}{2023}{{Bhutto\ \emph {et~al.}}}{{Bhutto, Hooper, Mercado,\ and\ Holland}}}
+\bibcite{beattie1978intersystem}{{70}{1978}{{Beattie\ \emph {et~al.}}}{{Beattie, Binstead,\ and\ West}}}
+\bibcite{mcgarvey1982photochemically}{{71}{1982}{{McGarvey\ and\ Lawthers}}{{}}}
+\bibcite{beattie1988dynamics}{{72}{1988}{{Beattie}}{{}}}
+\bibcite{hauser1991intersystem}{{73}{1991}{{Hauser}}{{}}}
+\bibcite{gutlich1994thermal}{{74}{1994}{{G{\"u}tlich\ \emph {et~al.}}}{{G{\"u}tlich, Hauser,\ and\ Spiering}}}
+\bibcite{harvey1998singlet}{{75}{1998}{{Harvey\ \emph {et~al.}}}{{Harvey, Aschi, Schwarz,\ and\ Koch}}}
+\bibcite{harvey2003understanding}{{76}{2003}{{Harvey\ \emph {et~al.}}}{{Harvey, Poli,\ and\ Smith}}}
+\bibcite{harvey2014spin}{{77}{2014}{{Harvey}}{{}}}
+\bibcite{seeman1983effect}{{78}{1983}{{Seeman}}{{}}}
+\bibcite{poli1996open}{{79}{1996}{{Poli}}{{}}}
+\bibcite{poli2003spin}{{80}{2003}{{Poli\ and\ Harvey}}{{}}}
+\bibcite{carreon2004spin}{{81}{2004}{{Carre{\'o}n-Macedo\ and\ Harvey}}{{}}}
+\bibcite{swart2016spinning}{{82}{2016}{{Swart\ and\ Gruden}}{{}}}
+\bibcite{bellows2013spin}{{83}{2013}{{Bellows\ \emph {et~al.}}}{{Bellows, Cundari,\ and\ Holland}}}
+\bibcite{holland2015distinctive}{{84}{2015}{{Holland}}{{}}}
+\bibcite{detrich1995can}{{85}{1995}{{Detrich\ \emph {et~al.}}}{{Detrich, Reinaud, Rheingold,\ and\ Theopold}}}
+\bibcite{hirao2006two}{{86}{2006}{{Hirao\ \emph {et~al.}}}{{Hirao, Kumar, Que,\ and\ Shaik}}}
+\bibcite{shaik2011exchange}{{87}{2011}{{Shaik\ \emph {et~al.}}}{{Shaik, Chen,\ and\ Janardanan}}}
+\bibcite{jurecka2006benchmark}{{88}{2006}{{Jure{\v {c}}ka\ \emph {et~al.}}}{{Jure{\v {c}}ka, {\v {S}}poner, {\v {C}}ern{\`y},\ and\ Hobza}}}
+\bibcite{sedlak2013accuracy}{{89}{2013}{{Sedlak\ \emph {et~al.}}}{{Sedlak, Janowski, Pito{\v {n}}{\'a}k, {\v {R}}ez{\'a}{\v {c}}, Pulay,\ and\ Hobza}}}
+\bibcite{schafer2025understanding}{{90}{2025}{{Sch{\"a}fer\ \emph {et~al.}}}{{Sch{\"a}fer, Irmler, Gallo,\ and\ Gr{\"u}neis}}}
+\bibcite{sun2026stochastic}{{91}{2026{}}{{Sun\ and\ Chan}}{{}}}
+\bibcite{schutz1999low}{{92}{1999}{{Sch{\"u}tz\ \emph {et~al.}}}{{Sch{\"u}tz, Hetzer,\ and\ Werner}}}
+\bibcite{ayala1999linear}{{93}{1999}{{Ayala\ and\ Scuseria}}{{}}}
+\bibcite{pinski2015sparse}{{94}{2015}{{Pinski\ \emph {et~al.}}}{{Pinski, Riplinger, Valeev,\ and\ Neese}}}
+\bibcite{nagy2016integral}{{95}{2016}{{Nagy\ \emph {et~al.}}}{{Nagy, Samu,\ and\ K{\'a}llay}}}
+\bibcite{sun2026stochasticmp2}{{96}{2026{}}{{Sun\ and\ Chan}}{{}}}
+\bibstyle{apsrev4-1}
+\citation{REVTEX41Control}
+\citation{apsrev41Control}
+\newlabel{LastBibItem}{{96}{12}{}{section*.18}{}}
+\newlabel{LastPage}{{}{12}{}{}{}}
+\gdef \@abspage@last{12}
