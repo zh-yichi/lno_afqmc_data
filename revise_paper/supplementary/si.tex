@@ -44,6 +44,135 @@ $^{\dagger}$\href{mailto:sanshar@gmail.com}{sanshar@gmail.com}
 \tableofcontents
 \clearpage
 
+\section{Construction of the local natural orbitals}
+\label{sec:si-lno}
+This section derives the fragment MP2 density matrix [Eq.~(6) of the main text] and describes how the LNOs and the LIS are constructed from it. As in the main text, $\Psi_0$ is the HF determinant, and $i,j,k,\dots$ ($a,b,c,\dots$; $p,q$) label occupied (virtual; general) orbitals. Repeated indices are summed, and the first-order amplitudes $t^{(1)}_{iajb}$ of the main text are written as $t_{iajb}$. They satisfy $t_{iajb} = t_{jbia}$.
+
+We first work in spin orbitals, without explicit spin labels. The MP2 wavefunction is
+\begin{equation}
+    \ket{\Psi_{\rm MP2}} = \ket{\Psi_0} + \frac{1}{2}t_{iajb}\ket{\Psi_{iajb}}, \qquad \ket{\Psi_{iajb}} = a^\dagger_a a^\dagger_b a_j a_i \ket{\Psi_0}.
+\end{equation}
+The terms of its one-particle density matrix that are linear in $t$ vanish, and expanding the normalization gives
+\begin{equation}
+\begin{split}
+    \frac{\braket{\Psi_{\rm MP2}|a^\dagger_p a_q|\Psi_{\rm MP2}}}{\braket{\Psi_{\rm MP2}|\Psi_{\rm MP2}}} = {} & \gamma^{(0)}_{pq} + \frac{1}{4}t^*_{kalb}t_{mcnd}\braket{\Psi_{kalb}|a^\dagger_p a_q|\Psi_{mcnd}} \\
+    & - \frac{1}{4}t^*_{kalb}t_{mcnd}\braket{\Psi_{kalb}|\Psi_{mcnd}}\gamma^{(0)}_{pq} + O(t^4),
+\end{split}
+\end{equation}
+where $\gamma^{(0)}_{pq} = \braket{\Psi_0|a^\dagger_p a_q|\Psi_0}$. The second-order correction to the density matrix is therefore
+\begin{equation}
+    \gamma^{(2)}_{pq} = \frac{1}{4}t^*_{kalb}t_{mcnd}\braket{\Psi_{kalb}|a^\dagger_p a_q|\Psi_{mcnd}} - \frac{1}{4}t^*_{kalb}t_{mcnd}\braket{\Psi_{kalb}|\Psi_{mcnd}}\gamma^{(0)}_{pq}.
+    \label{eq:si-gamma2}
+\end{equation}
+The overlap of two doubly excited determinants is $\braket{\Psi_{kalb}|\Psi_{mcnd}} = \delta^{mcnd}_{kalb} - \delta^{mdnc}_{kalb} + \delta^{ndmc}_{kalb} - \delta^{ncmd}_{kalb}$, with $\delta^{mcnd}_{kalb} = \delta_{mk}\delta_{ca}\delta_{nl}\delta_{db}$.
+
+\paragraph{Occupied (hole) block.}
+Since $\gamma^{(0)}_{ij} = \delta_{ij}$ and $a^\dagger_i a_j = \delta_{ij} - a_j a^\dagger_i$, the second term of Eq.~\eqref{eq:si-gamma2} cancels. With $a_j a^\dagger_i\ket{\Psi_{mcnd}} = \delta_{im}\ket{\Psi_{jcnd}} + \delta_{in}\ket{\Psi_{mcjd}}$,
+\begin{equation}
+\begin{split}
+    \gamma^{(2)}_{ij} & = -\frac{1}{4}t^*_{kalb}t_{mcnd}\braket{\Psi_{kalb}|a_j a^\dagger_i|\Psi_{mcnd}} \\
+    & = -\frac{1}{4}t^*_{kalb}t_{mcnd}\big[\delta_{im}(\delta^{jcnd}_{kalb} - \delta^{jdnc}_{kalb} +\delta^{ndjc}_{kalb} -\delta^{ncjd}_{kalb}) \\
+    & \qquad \qquad+ \delta_{in}(\delta^{mcjd}_{kalb} - \delta^{mdjc}_{kalb} +\delta^{jdmc}_{kalb} -\delta^{jcmd}_{kalb})\big] \\
+    & = -\frac{1}{4}\big[t^*_{jalb}(t_{ialb} - t_{ibla} + t_{lbia} - t_{laib}) + t^*_{kajb}(t_{kaib} - t_{kbia} + t_{ibka} - t_{iakb})\big] \\
+    & = -t^*_{jakb}(t_{iakb} - t_{ibka}).
+\end{split}
+\label{eq:si-gamma-occ}
+\end{equation}
+The hole density matrix is $D_{ij} = -\gamma^{(2)}_{ij}$, the second-order part of $\braket{a_j a^\dagger_i}$.
+
+In Eq.~\eqref{eq:si-gamma-occ}, $i$ and $j$ are the indices of the density matrix and $k$ is the other hole of the pair. The fragment density matrix is obtained by restricting $k$ to the occupied orbitals that overlap significantly with the fragment. To identify them, we diagonalize the fragment projector $P^F_{kk'} = \sum_{I\in F} U_{kI}U^\dagger_{Ik'}$, where $U_{kI}$ is the overlap of the occupied orbital $k$ with the LO $I$,
+\begin{equation}
+    P^F_{kk'} = \sum_{K} W_{kK}\, p_K\, W^*_{k'K}, \qquad 0 \le p_K \le 1.
+    \label{eq:si-pf-eig}
+\end{equation}
+The eigenvector $K$ is an occupied orbital, and $p_K$ is its weight on the LOs of fragment $F$. The orbitals with $p_K > 0.1$ form the set $F_o$ of Eq.~(6) of the main text, and
+\begin{equation}
+    P^{F_o}_{kk'} = \sum_{K\in F_o} W_{kK} W^*_{k'K}
+    \label{eq:si-pfo}
+\end{equation}
+is the projector onto them. Unlike $P^F$, it gives unit weight to every orbital of $F_o$. Inserting $P^{F_o}$ in the contraction over $k$ defines the fragment hole density matrix
+\begin{equation}
+    D^F_{ij} = t^*_{jakb}P^{F_o}_{kk'}(t_{iak'b} - t_{ibk'a}).
+    \label{eq:si-dij-so}
+\end{equation}
+
+\paragraph{Virtual (particle) block.}
+Since $\gamma^{(0)}_{ab} = 0$, only the first term of Eq.~\eqref{eq:si-gamma2} contributes. With $a^\dagger_a a_b\ket{\Psi_{kelf}} = \delta_{be}\ket{\Psi_{kalf}} + \delta_{bf}\ket{\Psi_{kela}}$,
+\begin{equation}
+\begin{split}
+    \gamma^{(2)}_{ab} & = \frac{1}{4}t^*_{icjd}t_{kelf}\braket{\Psi_{icjd}|a^\dagger_a a_b|\Psi_{kelf}} \\
+    & = \frac{1}{4}t^*_{icjd}t_{kelf}\big[\delta_{be}(\delta_{icjd}^{kalf} - \delta_{icjd}^{kfla} + \delta_{icjd}^{lfka} -\delta_{icjd}^{lakf}) \\
+    & \qquad \qquad+ \delta_{bf}(\delta_{icjd}^{kela} - \delta_{icjd}^{kale} + \delta_{icjd}^{lake} -\delta_{icjd}^{leka})\big] \\
+    & = \frac{1}{4}\big[t^*_{iajd}(t_{ibjd} - t_{idjb} + t_{jdib} - t_{jbid}) + t^*_{icja}(t_{icjb} - t_{ibjc} + t_{jbic} - t_{jcib})\big] \\
+    & = \frac{1}{2}\big[t^*_{iajd}(t_{ibjd} - t_{idjb}) + t^*_{icja}(t_{icjb} - t_{ibjc})\big].
+\end{split}
+\label{eq:si-gamma-vir}
+\end{equation}
+The two terms are equal: exchanging the pairs $(ic)$ and $(ja)$ in the second term and relabeling the indices gives $\gamma^{(2)}_{ab} = t^*_{iajd}(t_{ibjd} - t_{idjb})$. They are no longer equal once the hole $i$ is projected, because $a$ is paired with the projected hole $i$ in the first term and with the other hole $j$ in the second. Both terms are therefore kept, and the fragment particle density matrix is
+\begin{equation}
+    D^F_{ab} = \frac{1}{2}\big[t^*_{iajd}P^{F_o}_{ii'}(t_{i'bjd} - t_{i'djb}) + t^*_{icja}P^{F_o}_{ii'}(t_{i'cjb} - t_{i'bjc})\big].
+    \label{eq:si-dab-so}
+\end{equation}
+
+\paragraph{Spin-restricted orbitals.}
+The indices now label spatial orbitals, and the density matrices are summed over spin. In Eqs.~\eqref{eq:si-dij-so} and \eqref{eq:si-dab-so}, the spin sums give a factor of 4 for the direct terms and a factor of 2 for the exchange terms, in which all four orbitals have the same spin. The fragment hole density matrix is
+\begin{equation}
+\begin{split}
+    D^F_{ij} & = 2t^*_{jakb}P^{F_o}_{kk'}(2t_{iak'b} - t_{ibk'a}) \\
+    & = 2\sum_{K\in F_o}\sum_{ab} t_{iaKb}(2t_{jaKb} - t_{jbKa}),
+\end{split}
+\label{eq:si-dij-r}
+\end{equation}
+and the fragment particle density matrix is
+\begin{equation}
+\begin{split}
+    D^F_{ab} & = t^*_{iajc}P^{F_o}_{ii'}(2t_{i'bjc} - t_{i'cjb}) + t^*_{icja}P^{F_o}_{ii'}(2t_{i'cjb} - t_{i'bjc}) \\
+    & = \sum_{K\in F_o}\sum_{jc}\big[2(t_{Kajc}t_{Kbjc} + t_{Kcja}t_{Kcjb}) - t_{Kcja}t_{Kbjc} - t_{Kajc}t_{Kcjb}\big].
+\end{split}
+\label{eq:si-dab-r}
+\end{equation}
+The second lines hold for real orbitals and have all the sums written explicitly. They follow from Eq.~\eqref{eq:si-pfo}, with the amplitudes $t_{iaKb} = W_{kK}t_{iakb}$ and $t_{Kajc} = W_{iK}t_{iajc}$ in which the projected hole is transformed to the orbital $K$ of $F_o$. They are Eq.~(6) of the main text, where the orbitals of $F_o$ are labeled $k$ and $i$.
+
+\paragraph{Spin-unrestricted orbitals.}
+The spins are labeled explicitly. In $t^{\sigma\sigma'}_{iajb}$, the orbitals $i$ and $a$ have spin $\sigma$, and $j$ and $b$ have spin $\sigma'$. The projector $P^{\sigma,F_o}$ is constructed from the occupied orbitals and the LOs of spin $\sigma$. The fragment hole density matrix of spin $\sigma$ is
+\begin{equation}
+\begin{split}
+    D^{\sigma,F}_{ij} & = t^{*\sigma \sigma}_{jakb}P^{\sigma,F_o}_{kk'}(t^{\sigma \sigma}_{iak'b} - t^{\sigma \sigma}_{ibk'a}) + t^{*\sigma \bar\sigma}_{jakb}P^{\bar\sigma,F_o}_{kk'}t^{\sigma \bar\sigma}_{iak'b} \\
+    & = \sum_{K\in F^\sigma_o}\sum_{ab} t^{\sigma\sigma}_{iaKb}(t^{\sigma\sigma}_{jaKb} - t^{\sigma\sigma}_{jbKa}) + \sum_{K\in F^{\bar\sigma}_o}\sum_{ab} t^{\sigma\bar\sigma}_{iaKb}t^{\sigma\bar\sigma}_{jaKb},
+\end{split}
+\label{eq:si-dij-u}
+\end{equation}
+where $\bar\sigma$ is the spin opposite to $\sigma$ and $F^\sigma_o$ is the set $F_o$ of spin $\sigma$. The indices $i$ and $j$ have spin $\sigma$, but the projected hole $k$ can have either spin. The fragment particle density matrix is
+\begin{equation}
+\begin{split}
+    D^{\sigma, F}_{ab} & = \frac{1}{2}\Big[ t^{*\sigma\sigma}_{iajc}P^{\sigma,F_o}_{ii'}(t^{\sigma\sigma}_{i'bjc} - t^{\sigma\sigma}_{i'cjb}) + t^{*\sigma\bar\sigma}_{iajc}P^{\sigma,F_o}_{ii'}t^{\sigma\bar\sigma}_{i'bjc} \\
+    & \qquad\ + t^{*\sigma\sigma}_{icja}P^{\sigma,F_o}_{ii'}(t^{\sigma\sigma}_{i'cjb} - t^{\sigma\sigma}_{i'bjc}) + t^{*\bar\sigma\sigma}_{icja}P^{\bar\sigma,F_o}_{ii'}t^{\bar\sigma\sigma}_{i'cjb}\Big] \\
+    & = \frac{1}{2}\sum_{K\in F^\sigma_o}\sum_{jc}\Big[t^{\sigma\sigma}_{Kajc}(t^{\sigma\sigma}_{Kbjc} - t^{\sigma\sigma}_{Kcjb}) + t^{\sigma\sigma}_{Kcja}(t^{\sigma\sigma}_{Kcjb} - t^{\sigma\sigma}_{Kbjc}) + t^{\sigma\bar\sigma}_{Kajc}t^{\sigma\bar\sigma}_{Kbjc}\Big] \\
+    & \quad + \frac{1}{2}\sum_{K\in F^{\bar\sigma}_o}\sum_{jc} t^{\bar\sigma\sigma}_{Kcja}t^{\bar\sigma\sigma}_{Kcjb}.
+\end{split}
+\label{eq:si-dab-u}
+\end{equation}
+As in Eqs.~\eqref{eq:si-dij-r} and \eqref{eq:si-dab-r}, the second forms hold for real orbitals, with the projected hole transformed to the orbital $K$ of $F^\sigma_o$ or $F^{\bar\sigma}_o$.
+For a closed-shell reference, the sum of Eqs.~\eqref{eq:si-dij-u} and \eqref{eq:si-dab-u} over $\sigma$ gives Eqs.~\eqref{eq:si-dij-r} and \eqref{eq:si-dab-r}.
+
+\paragraph{Local interacting space.}
+We describe the construction for spin-restricted orbitals. The LIS $A_F$ consists of an internal space, which is determined by the fragment LOs alone, and of the LNOs, which are selected from the rest of the orbital space with the fragment density matrix.
+
+The occupied part of the internal space is spanned by all the eigenvectors of $P^F$ in Eq.~\eqref{eq:si-pf-eig} that have nonzero weight on the fragment, $p_K > 10^{-10}$. It contains $F_o$. The eigenvectors with $p_K \le 10^{-10}$ span the external occupied space, and we collect them as the columns of the matrix $W^{\rm ext}_{\rm occ}$. The virtual space is divided in the same way with the virtual block of the fragment projector, $P^F_{ab} = \sum_{I\in F} U_{aI}U^\dagger_{Ib}$, which is nonzero because the IAOs also span the valence part of the virtual space. This gives the virtual part of the internal space and the external virtual space $W^{\rm ext}_{\rm vir}$.
+
+The internal orbitals are always kept in $A_F$ and are excluded from the diagonalization of the density matrix. For each block $s\in\{{\rm occ},{\rm vir}\}$, with $D^F_{\rm occ} = D^F_{ij}$ and $D^F_{\rm vir} = D^F_{ab}$, the density matrix is projected onto the external space and diagonalized,
+\begin{equation}
+    \big(W^{{\rm ext}\,\dagger}_s D^F_s W^{\rm ext}_s\big)\, c^F_{s\mu} = \lambda^F_{s\mu}\, c^F_{s\mu}.
+    \label{eq:si-lno-eig}
+\end{equation}
+The LNO $\chi^F_{s\mu}$ is the eigenvector $c^F_{s\mu}$ transformed back to the HF orbitals, with the coefficients $W^{\rm ext}_s c^F_{s\mu}$. The eigenvalue $\lambda^F_{s\mu}$ measures the contribution of the LNO to the correlation of the electron pairs that involve the fragment. The LNOs with $\lambda^F_{s\mu} > \xi_s$ are kept, with $\xi_{\rm vir} = \xi$ and $\xi_{\rm occ} = 10\xi$, and the others are frozen in the fragment calculation. The LIS is the direct sum of the internal space and the selected LNOs [Eq.~(7) of the main text],
+\begin{equation}
+    A_F = A_F^{\rm in} \bigoplus_{s\in\{{\rm occ},{\rm vir}\}} \operatorname{span}\{\chi^F_{s\mu} : \lambda^F_{s\mu} > \xi_s\}.
+    \label{eq:si-lis}
+\end{equation}
+
+For spin-unrestricted orbitals, the same construction is carried out for each spin: diagonalizing the $\alpha$ and $\beta$ fragment density matrices $D^{\sigma,F}$ and combining the selected LNOs with the $\alpha$ and $\beta$ internal spaces gives an $\alpha$ LIS and a $\beta$ LIS.
+
 \section{Derivation of the LNO-AFQMC/pt2CCSD energy}
 \label{sec:si-deriv}
 
@@ -51,7 +180,7 @@ This section derives the fragment energy expressions of LNO-AFQMC/pt2CCSD that a
 
 \subsection{Similarity transformation}
 
-The AFQMC/pt2CCSD energy [Eqs.~(13) and (14) of the main text] is built from the local energies
+The AFQMC/pt2CCSD energy [Eqs.~(12) and (13) of the main text] is built from the local energies
 \begin{equation}
     \tilde{E}_{n,m}(\phi) = \frac{\braket{e^{T_1}\Psi_0|(T_2^{\dagger})^n H^m|\phi}}{\braket{e^{T_1}\Psi_0|\phi}}.
     \label{eq:si-emn-tilde}
@@ -66,7 +195,7 @@ Because $e^{T_1}$ is applied to the bra exactly, only $T_2$ is treated perturbat
     \ket{\bar{\phi}} = e^{T^\dagger_1} \ket{\phi},
     \label{eq:si-emn-bar}
 \end{equation}
-which is Eq.~(11) of the main text.
+which are Eqs.~(10) and (11) of the main text.
 
 The transformation is exact and does not change the scaling of the computation. To evaluate it, we define $a^\dagger_p(\theta) = e^{\theta T^\dagger_1} a^\dagger_p e^{-\theta T^\dagger_1}$. Using $[a^\dagger_r a_s,a^\dagger_p] = \delta_{ps}a^\dagger_r$, we find
 \begin{equation}
@@ -188,7 +317,7 @@ In each of Eqs.~\eqref{eq:si-e01-0}--\eqref{eq:si-e11}, the first occupied index
 \begin{equation}
     P^F_{ik} = \sum_{I\in F} U_{iI}U^\dagger_{Ik},
 \end{equation}
-splits every term into fragment contributions in the same way as the CCSD energy [Eq.~(7) of the main text]:
+splits every term into fragment contributions in the same way as the CCSD energy [Eq.~(4) of the main text]:
 \begin{align}
     \bar{E}^{(0),F}_{0,1} &= \sum_{ikjab} P^{F}_{ik}\, t_{ia}t_{jb}(2v_{kajb} - v_{kbja}), \label{eq:si-f0}\\
     \bar{E}^{(1),F}_{0,1}(\phi) &= 2\sum_{ika} P^F_{ik}\, G_{ia} \bar{f}_{ka}, \label{eq:si-f1}\\
@@ -217,11 +346,11 @@ splits every term into fragment contributions in the same way as the CCSD energy
     \end{vmatrix}
     \Bigg\}. \label{eq:si-f10}
 \end{align}
-Equation~\eqref{eq:si-f2} is Eq.~(15) of the main text, where the projector is absorbed into $G_{Ia}$ and $\bar v_{Iajb}$. With
+Equation~\eqref{eq:si-f2} is Eq.~(14) of the main text, where the projector is absorbed into $G_{Ia}$ and $\bar v_{Iajb}$. With
 \begin{equation}
     \bar{E}^{F}_{0,1}(\phi) = \bar{E}^{(0),F}_{0,1} + \bar{E}^{(1),F}_{0,1}(\phi) + \bar{E}^{(2),F}_{0,1}(\phi),
 \end{equation}
-we have $\bar{E}_{0,1} = E_0 + \sum_F \bar{E}^{F}_{0,1}$, $\bar{E}_{1,0} = \sum_F \bar{E}^{F}_{1,0}$ and $\bar{E}_{1,1} = \sum_F \bar{E}^{F}_{1,1}$. Let $\langle X\rangle = \sum_\phi w'_\phi X(\phi)/\sum_\phi w'_\phi$ denote the average with the modified weights $w'_\phi = w_\phi\braket{\Psi_0|\bar\phi}/\braket{\Psi_0|\phi}$. Since Eq.~(14) of the main text is linear in $\bar{E}_{1,1}$ and $\bar{E}_{1,0}$, the correlation energy $E_{\text{corr}} = E - E_0$ is a sum over fragments,
+we have $\bar{E}_{0,1} = E_0 + \sum_F \bar{E}^{F}_{0,1}$, $\bar{E}_{1,0} = \sum_F \bar{E}^{F}_{1,0}$ and $\bar{E}_{1,1} = \sum_F \bar{E}^{F}_{1,1}$. Let $\langle X\rangle = \sum_\phi w'_\phi X(\phi)/\sum_\phi w'_\phi$ denote the average with the modified weights $w'_\phi = w_\phi\braket{\Psi_0|\bar\phi}/\braket{\Psi_0|\phi}$. Since Eq.~(13) of the main text is linear in $\bar{E}_{1,1}$ and $\bar{E}_{1,0}$, the correlation energy $E_{\text{corr}} = E - E_0$ is a sum over fragments,
 \begin{equation}
     E_{\text{corr}} = \sum_F E^F,
     \qquad
@@ -229,13 +358,13 @@ we have $\bar{E}_{0,1} = E_0 + \sum_F \bar{E}^{F}_{0,1}$, $\bar{E}_{1,0} = \sum_
         + \underbrace{\langle \bar{E}^{F}_{1,1}\rangle - \langle \bar{E}^{F}_{1,0}\rangle \langle \bar{E}_{0,1}\rangle}_{\bar E^{[1],F}}.
     \label{eq:si-efrag-exact}
 \end{equation}
-Up to this point the partitioning is exact: all sums run over the full orbital space, and the walkers are those of the canonical calculation. LNO-AFQMC/pt2CCSD approximates Eq.~\eqref{eq:si-efrag-exact} by evaluating each fragment in its LIS $A_F$, which is defined by the MP2 1RDM, with the orbitals outside $A_F$ frozen. The amplitudes $t_{ia}$ and $t_{iajb}$ are obtained from a CCSD calculation in $A_F$, the walkers are propagated with the Hamiltonian of $A_F$, and all sums in Eqs.~\eqref{eq:si-e11} and \eqref{eq:si-f0}--\eqref{eq:si-f10} are restricted to the orbitals of $A_F$. The fragment energy is
+Up to this point the partitioning is exact: all sums run over the full orbital space, and the walkers are those of the canonical calculation. LNO-AFQMC/pt2CCSD approximates Eq.~\eqref{eq:si-efrag-exact} by evaluating each fragment in its LIS $A_F$, which is constructed from the fragment MP2 density matrix (Sec.~\ref{sec:si-lno}), with the orbitals outside $A_F$ frozen. The amplitudes $t_{ia}$ and $t_{iajb}$ are obtained from a CCSD calculation in $A_F$, the walkers are propagated with the Hamiltonian of $A_F$, and all sums in Eqs.~\eqref{eq:si-e11} and \eqref{eq:si-f0}--\eqref{eq:si-f10} are restricted to the orbitals of $A_F$. The fragment energy is
 \begin{equation}
     E^F \simeq \langle \bar{E}^{F}_{0,1}\rangle_{A_F}
         + \langle \bar{E}^{F}_{1,1}\rangle_{A_F} - \langle \bar{E}^{F}_{1,0}\rangle_{A_F} \langle \bar{E}_{0,1}\rangle_{A_F},
     \label{eq:si-efrag-lno}
 \end{equation}
-where $\langle\,\cdot\,\rangle_{A_F}$ is the weighted average over the walkers of the fragment calculation. The total correlation energy is $E_{\text{corr}} \simeq \sum_F E^F$, and it converges to the canonical AFQMC/pt2CCSD value as the LNO threshold $\xi\to 0$.
+where $\langle\,\cdot\,\rangle_{A_F}$ is the weighted average over the walkers of the fragment calculation. Equation~\eqref{eq:si-efrag-lno} is Eqs.~(15) and (16) of the main text. The total correlation energy is $E_{\text{corr}} \simeq \sum_F E^F$, and it converges to the canonical AFQMC/pt2CCSD value as the LNO threshold $\xi\to 0$.
 
 \section{Size extensivity in LNO-AFQMC}
 \label{sec:lnosize}
@@ -369,6 +498,11 @@ Eq.~\eqref{eq:si-wls} is linear in the energies: $a = \sum_i c_i y_i$ with fixed
 and likewise $\sigma_b^2 = S/D$. No rescaling by the residuals of the fit is applied, so $\sigma_a$ contains only the propagated stochastic errors and assumes that the linear model of Eq.~\eqref{eq:si-fit} holds over the range of the fit.
 
 The two terms of Eq.~\eqref{eq:si-sigma-a} explain why the extrapolated energy can have a smaller error than any of the LNO energies it is obtained from. The first term, $1/S$, is the variance of the weighted mean of all $n$ points: the fit pools the statistics of every threshold, which for comparable errors reduces the error of a single point by about $1/\sqrt{n}$. The second term is the price of moving from the weighted centre of the data, $\bar{x}$, to $\dmp = 0$, through the uncertainty of the slope. It is small when the points extend close to $\dmp = 0$ and are spread over a range of $\dmp$ that is large compared with $|\bar{x}|$. For the (H$_2$O)$_{17}$ cluster the two terms contribute $0.19$~m$E_h$ each, giving $\sigma_a = 0.27$~m$E_h$, while the individual LNO energies have errors of $0.38$--$0.56$~m$E_h$ (Tab.~\ref{tab:water}).
+
+\paragraph{Relation to Gaussian process regression.}
+The weighted linear fit is a special case of Gaussian process (GP) regression. A GP places a Gaussian prior on the function $f(x)$ itself, specified by a covariance function $k(x,x')$, the kernel. Combined with data $y_i = f(x_i) + \epsilon_i$ with independent Gaussian errors of variance $\sigma_i^2$, it gives a Gaussian posterior for $f$ at any new point. The line $f(x) = a + bx$ with independent Gaussian priors on $a$ and $b$ is such a process: its kernel is linear, $k(x,x') = s_a^2 + s_b^2\,xx'$, where $s_a$ and $s_b$ are the widths of the two priors. When these priors are made uninformative, $s_a, s_b\to\infty$, the posterior mean of the line is the weighted least-squares solution of Eq.~\eqref{eq:si-wls} and its posterior covariance is $(A^{T}WA)^{-1}$. The extrapolated energy and its error [Eq.~\eqref{eq:si-sigma-a}] are therefore the posterior mean and standard deviation at $\dmp = 0$ of a GP whose prior contains only straight lines.
+
+A GP with a general kernel, such as the squared exponential, assumes only that $f$ is smooth over some length scale and is not equivalent to the fit. Since $\dmp = 0$ lies outside the range of the data, the prediction of such a GP at this point is controlled by the amplitude and the length scale of the kernel, which cannot be determined reliably from a few points. We use the linear model because the linear dependence on $\dmp$ follows from the physical argument above.
 
 Fig.~\ref{fig:water-ext} shows the fit for the (H$_2$O)$_{17}$ cluster as deviations from the canonical energy, with an inset magnifying the region near $\dmp = 0$.  The five points are linear within their error bars over the whole range, with slope $b = -1.0599(56)$, and the intercept, $a = -3.77468(27)$~$E_h$, agrees with the canonical correlation energy within the stochastic error.
 

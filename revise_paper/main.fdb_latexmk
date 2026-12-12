@@ -1,16 +1,16 @@
 # Fdb version 4
-["bibtex main"] 1796972653.41051 "main.aux" "main.bbl" "main" 1796972654.55476 0
-  "./mainNotes.bib" 1796972654.31895 103 48ad29797468f16e2853d8797278d7af ""
+["bibtex main"] 1797054784.34176 "main.aux" "main.bbl" "main" 1797054785.50065 0
+  "./mainNotes.bib" 1797054785.26515 103 48ad29797468f16e2853d8797278d7af ""
   "./ref.bib" 1796179240.79312 37023 a322440b6180dbda0b47df6ba396b199 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/revtex4-1/apsrev4-1.bst" 1602107945 71515 e333383ed72bf24aa6de7e8cabb55f84 ""
-  "main.aux" 1796972654.31751 26027 a8716522349c3a9e245a297ca6363c4a "pdflatex"
+  "main.aux" 1797054785.2636 25893 f95c478ca9e2e81648dda2939747d54b "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796972653.46946 "/home/sharmagroup/sharmagroup/project/lno_afqmc/lno_afqmc_data/revise_paper/main.tex" "main.pdf" "main" 1796972654.55493 0
+["pdflatex"] 1797054784.40141 "/home/sharmagroup/sharmagroup/project/lno_afqmc/lno_afqmc_data/revise_paper/main.tex" "main.pdf" "main" 1797054785.50081 0
   "/etc/texmf/web2c/texmf.cnf" 1777311772.94946 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/sharmagroup/sharmagroup/project/lno_afqmc/lno_afqmc_data/revise_paper/main.tex" 1796972652.16654 58455 d80f9b1ee9a585df60925a54d8e974e6 ""
+  "/home/sharmagroup/sharmagroup/project/lno_afqmc/lno_afqmc_data/revise_paper/main.tex" 1797054783.05395 58959 d3e49f173840366d60d39ba932537f6a ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecbx0900.tfm" 1136768653 3584 1a7de6c99457381c64abc1a7c545505f ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecbx1000.tfm" 1136768653 3584 2d666ecf6d466d8b007246bc2f94d9da ""
@@ -231,10 +231,10 @@
   "fig_fragment_contractions.tex" 1795990007.03891 4631 1bfdf0511b0708c0afb828a4c57a693e ""
   "lno_ext_mol5a_molts_total.png" 1795990007.039 236828 898495f2bf6cf3b6bd1906d1303367a5 ""
   "lno_gap_fehydro_tdz.png" 1795990007.03889 84939 cde8b419b6ae9270dd7052f88632f19c ""
-  "main.aux" 1796972654.31751 26027 a8716522349c3a9e245a297ca6363c4a "pdflatex"
-  "main.bbl" 1796972653.46588 55284 92ff4b72825f93a638d5dbdfdc12f531 "bibtex main"
-  "main.out" 1796972654.31751 3256 00bf4ed8c5767a929d036d5b0aa302cb "pdflatex"
-  "main.tex" 1796972652.16654 58455 d80f9b1ee9a585df60925a54d8e974e6 ""
+  "main.aux" 1797054785.2636 25893 f95c478ca9e2e81648dda2939747d54b "pdflatex"
+  "main.bbl" 1797054784.39814 55284 92ff4b72825f93a638d5dbdfdc12f531 "bibtex main"
+  "main.out" 1797054785.26377 3032 ce7d2d4ace79e6c2e4c7588e7cf3f281 "pdflatex"
+  "main.tex" 1797054783.05395 58959 d3e49f173840366d60d39ba932537f6a ""
   (generated)
   "main.aux"
   "main.log"
