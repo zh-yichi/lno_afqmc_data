@@ -1,16 +1,16 @@
 # Fdb version 4
-["bibtex main"] 1797054784.34176 "main.aux" "main.bbl" "main" 1797054785.50065 0
-  "./mainNotes.bib" 1797054785.26515 103 48ad29797468f16e2853d8797278d7af ""
-  "./ref.bib" 1796179240.79312 37023 a322440b6180dbda0b47df6ba396b199 ""
+["bibtex main"] 1797281747.42879 "main.aux" "main.bbl" "main" 1797281748.64554 0
+  "./mainNotes.bib" 1797281748.40777 103 48ad29797468f16e2853d8797278d7af ""
+  "./ref.bib" 1797108279.05228 37698 e11f35cbb857dadd3112cf567474fbc8 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/revtex4-1/apsrev4-1.bst" 1602107945 71515 e333383ed72bf24aa6de7e8cabb55f84 ""
-  "main.aux" 1797054785.2636 25893 f95c478ca9e2e81648dda2939747d54b "pdflatex"
+  "main.aux" 1797281748.40538 24459 c071be24793dffe87f88567185c96c0a "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797054784.40141 "/home/sharmagroup/sharmagroup/project/lno_afqmc/lno_afqmc_data/revise_paper/main.tex" "main.pdf" "main" 1797054785.50081 0
+["pdflatex"] 1797281747.49178 "/home/sharmagroup/sharmagroup/project/lno_afqmc/lno_afqmc_data/revise_paper/main.tex" "main.pdf" "main" 1797281748.6457 0
   "/etc/texmf/web2c/texmf.cnf" 1777311772.94946 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/sharmagroup/sharmagroup/project/lno_afqmc/lno_afqmc_data/revise_paper/main.tex" 1797054783.05395 58959 d3e49f173840366d60d39ba932537f6a ""
+  "/home/sharmagroup/sharmagroup/project/lno_afqmc/lno_afqmc_data/revise_paper/main.tex" 1797281743.46065 60347 d71215ead29c9e8effacbe452363e416 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecbx0900.tfm" 1136768653 3584 1a7de6c99457381c64abc1a7c545505f ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecbx1000.tfm" 1136768653 3584 2d666ecf6d466d8b007246bc2f94d9da ""
@@ -229,12 +229,13 @@
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1777311783.06737 5472669 54eaf61a88b6b7896ebd0dac973cb29c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1777311849 8213962 6e863ffdd9ef375daab7eeee87ca01ef ""
   "fig_fragment_contractions.tex" 1795990007.03891 4631 1bfdf0511b0708c0afb828a4c57a693e ""
+  "lno_dg_mol5a_molts.png" 1797281735.59344 53655 d6de9a3dcc3020d07886a2991bf1eb74 ""
   "lno_ext_mol5a_molts_total.png" 1795990007.039 236828 898495f2bf6cf3b6bd1906d1303367a5 ""
   "lno_gap_fehydro_tdz.png" 1795990007.03889 84939 cde8b419b6ae9270dd7052f88632f19c ""
-  "main.aux" 1797054785.2636 25893 f95c478ca9e2e81648dda2939747d54b "pdflatex"
-  "main.bbl" 1797054784.39814 55284 92ff4b72825f93a638d5dbdfdc12f531 "bibtex main"
-  "main.out" 1797054785.26377 3032 ce7d2d4ace79e6c2e4c7588e7cf3f281 "pdflatex"
-  "main.tex" 1797054783.05395 58959 d3e49f173840366d60d39ba932537f6a ""
+  "main.aux" 1797281748.40538 24459 c071be24793dffe87f88567185c96c0a "pdflatex"
+  "main.bbl" 1797281747.4882 48889 c91c1feaf762778b8c23dfff83042233 "bibtex main"
+  "main.out" 1797281748.40638 3032 ce7d2d4ace79e6c2e4c7588e7cf3f281 "pdflatex"
+  "main.tex" 1797281743.46065 60347 d71215ead29c9e8effacbe452363e416 ""
   (generated)
   "main.aux"
   "main.log"

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.4.27)  12 DEC 2026 12:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.4.27)  14 DEC 2026 14:38
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -902,295 +902,238 @@ cmr/m/n/10 . For comparable single-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 253--257
-[]\T1/cmr/m/n/10 In this section we present numerical results
+Underfull \hbox (badness 1454) in paragraph at lines 253--254
+\T1/cmr/m/n/10 the computational cost with that of the canonical
+ []
+
+[5]
+Underfull \hbox (badness 4752) in paragraph at lines 255--259
+[]\T1/cmr/m/n/10 All calculations (mean-field, MP2, CCSD, and
  []
 
 
-Underfull \hbox (badness 1694) in paragraph at lines 253--257
-\T1/cmr/m/n/10 The LNO-CCSD calculations were performed using
- []
-
-
-Underfull \hbox (badness 1953) in paragraph at lines 253--257
-\T1/cmr/m/n/10 Ye's PySCF-Forge,$[]$ and the AFQMC calculations
- []
-
-
-Underfull \hbox (badness 1033) in paragraph at lines 253--257
+Underfull \hbox (badness 1033) in paragraph at lines 255--259
 \T1/cmr/m/n/10 with our JAX-based code \T1/cmr/m/sc/10 trot\T1/cmr/m/n/10 , whi
 ch implements
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 258--259
-[]\T1/cmr/m/n/10 The thermal corrections in the last section
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 258--259
-\T1/cmr/m/n/10 were obtained at the B3LYP level $[]$ with
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 258--259
-\T1/cmr/m/sc/10 GPU4PySCF\T1/cmr/m/n/10 .$[]$ Geometry optimization were
- []
-
-
-Underfull \hbox (badness 1122) in paragraph at lines 258--259
-\T1/cmr/m/n/10 (quasi-RRHO) treatment of Grimme.$[]$ The B3LYP
- []
-
-
-Underfull \hbox (badness 1552) in paragraph at lines 258--259
-\T1/cmr/m/n/10 numerical data and scripts for all calculations are
- []
-
-[5]
-Underfull \hbox (badness 4940) in paragraph at lines 260--261
+Underfull \hbox (badness 4940) in paragraph at lines 262--263
 \T1/cmr/m/n/10 transition-metal complexes in particular, a CISD
  []
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 270.
+(hyperref)                removing `math shift' on input line 272.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 270.
+(hyperref)                removing `subscript' on input line 272.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 270.
+(hyperref)                removing `math shift' on input line 272.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 270.
+(hyperref)                removing `math shift' on input line 272.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 270.
+(hyperref)                removing `subscript' on input line 272.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 270.
+(hyperref)                removing `math shift' on input line 272.
 
 
-Underfull \hbox (badness 2538) in paragraph at lines 273--274
-[]\T1/cmr/m/n/10 We first test the LNO-AFQMC/pt2CCSD on a
- []
-
-
-Underfull \hbox (badness 1939) in paragraph at lines 298--299
+Underfull \hbox (badness 1939) in paragraph at lines 300--301
 \T1/cmr/m/n/10 energies together with the canonical result. The
  []
 
 
-Underfull \hbox (badness 1057) in paragraph at lines 298--299
-\T1/cmr/m/n/10 uncorrected LNO energy converges has an error of
- []
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 302.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 300.
+(hyperref)                removing `subscript' on input line 302.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 300.
+(hyperref)                removing `math shift' on input line 302.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 300.
+(hyperref)                removing `math shift' on input line 302.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 300.
+(hyperref)                removing `subscript' on input line 302.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 300.
+(hyperref)                removing `superscript' on input line 302.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 300.
+(hyperref)                removing `math shift' on input line 302.
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 300.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 305--306
+Underfull \hbox (badness 10000) in paragraph at lines 307--308
 []\T1/cmr/m/n/10 Here, we take the hexaaquairon(II) complex
  []
 
-[6]
-Underfull \hbox (badness 10000) in paragraph at lines 307--308
-[]\T1/cmr/m/n/10 Fig. []2[] shows the error of the LNO-
+
+Underfull \hbox (badness 2302) in paragraph at lines 307--308
+\T1/cmr/m/n/10 Fe(H$[]$O)$[]$ and compute the splitting between its
  []
 
-<lno_gap_fehydro_tdz.png, id=325, 350.14815pt x 294.1389pt>
+[6]
+<lno_gap_fehydro_tdz.png, id=307, 350.14815pt x 294.1389pt>
 File: lno_gap_fehydro_tdz.png Graphic file (type png)
 <use lno_gap_fehydro_tdz.png>
-Package pdftex.def Info: lno_gap_fehydro_tdz.png  used on input line 311.
+Package pdftex.def Info: lno_gap_fehydro_tdz.png  used on input line 313.
 (pdftex.def)             Requested size: 244.79782pt x 205.63998pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 350--350
+Underfull \hbox (badness 10000) in paragraph at lines 352--352
 []\T1/cmr/m/n/9 TABLE II. []Root-mean-square deviation of LNO-
  []
 
 
-LaTeX Warning: Reference `fig:isol24' on page 7 undefined on input line 354.
-
-
-Underfull \hbox (badness 1097) in paragraph at lines 354--355
-\T1/cmr/m/n/10 all within 2 standard deviation from the canonical
- []
-
-
-Underfull \hbox (badness 2837) in paragraph at lines 356--357
-[]\T1/cmr/m/n/10 Similar to the spin-splitting of Fe(H$[]$O)$[]$, the
- []
-
-
-Underfull \hbox (badness 5893) in paragraph at lines 362--363
+Underfull \hbox (badness 5893) in paragraph at lines 363--364
 []\T1/cmr/m/n/10 Bhutto \T1/cmr/m/it/10 et al.$[]$ \T1/cmr/m/n/10 isolated the 
 formally iron(IV)
  []
 
 [7 <./lno_gap_fehydro_tdz.png>]
-Underfull \hbox (badness 1242) in paragraph at lines 364--365
+Underfull \hbox (badness 1242) in paragraph at lines 365--366
 []\T1/cmr/m/n/10 Compound \T1/cmr/bx/n/10 5a \T1/cmr/m/n/10 and \T1/cmr/bx/n/10
  TS \T1/cmr/m/n/10 contains 112 atoms, 272
  []
 
 
-Underfull \hbox (badness 2837) in paragraph at lines 364--365
+Underfull \hbox (badness 2837) in paragraph at lines 365--366
 \T1/cmr/m/n/10 set we use (cc-pwCVTZ-DK on Fe, cc-pVDZ-DK
  []
 
-<lno_ext_mol5a_molts_total.png, id=346, 804.3651pt x 321.24014pt>
+<lno_ext_mol5a_molts_total.png, id=331, 804.3651pt x 321.24014pt>
 File: lno_ext_mol5a_molts_total.png Graphic file (type png)
 <use lno_ext_mol5a_molts_total.png>
-Package pdftex.def Info: lno_ext_mol5a_molts_total.png  used on input line 370.
+Package pdftex.def Info: lno_ext_mol5a_molts_total.png  used on input line 371.
 
 (pdftex.def)             Requested size: 499.79782pt x 199.60797pt.
 
-Underfull \hbox (badness 1137) in paragraph at lines 375--376
+Underfull \hbox (badness 1137) in paragraph at lines 376--377
 \T1/cmr/m/n/10 room temperature at this level of theory they are
  []
 
 
-Underfull \hbox (badness 1038) in paragraph at lines 375--376
+Underfull \hbox (badness 1038) in paragraph at lines 376--377
 \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 14$ \T1/cmr/m/n/10 kcal/mol, assign lower e
 nergies to the quintet
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 392--392
+Underfull \hbox (badness 10000) in paragraph at lines 394--394
 []\T1/cmr/m/n/9 TABLE III. []Extrapolated LNO-AFQMC/pt2CCSD
  []
 
 
-Underfull \hbox (badness 1052) in paragraph at lines 392--392
+Underfull \hbox (badness 1052) in paragraph at lines 394--394
 \T1/cmr/m/n/9 standard deviation of the stochastic error. A positive
  []
 
 
-Underfull \hbox (badness 7168) in paragraph at lines 392--392
-[]$\T1/cmr/m/n/9 DLPNO-CCSD(T)/def2-TZVPP. $[]$Triplet ground state
+Underfull \hbox (badness 3078) in paragraph at lines 394--394
+[]$\T1/cmr/m/n/9 DLPNO-CCSD(T)/def2-TZVPP free energy differences,
  []
 
 
-Underfull \hbox (badness 1675) in paragraph at lines 396--397
+Underfull \hbox (badness 1675) in paragraph at lines 398--399
 \T1/cmr/m/n/10 states of \T1/cmr/bx/n/10 5a \T1/cmr/m/n/10 remain equilibrated 
 while the phenyl
  []
 
 [8]
-Underfull \hbox (badness 2351) in paragraph at lines 403--404
+Underfull \hbox (badness 2351) in paragraph at lines 405--406
 \T1/cmr/m/n/10 Compared to the canonical formulation, the term
  []
 
 
-Underfull \hbox (badness 1616) in paragraph at lines 405--406
+Underfull \hbox (badness 1616) in paragraph at lines 407--408
 \T1/cmr/m/n/10 contains about half of the orbital space, and the
  []
 
 [9 <./lno_ext_mol5a_molts_total.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 411--412
+Underfull \hbox (badness 10000) in paragraph at lines 413--414
 []\T1/cmr/m/n/10 The computational bottleneck of the present
  []
 
 
-Underfull \hbox (badness 1259) in paragraph at lines 411--412
+Underfull \hbox (badness 1259) in paragraph at lines 413--414
 \T1/cmr/m/n/10 implementation is no longer the AFQMC sampling
  []
 
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 4
-16.
+18.
 (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
-Underfull \hbox (badness 3158) in paragraph at lines 416--417
+Underfull \hbox (badness 3158) in paragraph at lines 418--419
 \T1/cmr/m/n/10 ecosystem.$[]$ The mean-field, canonical MP2, and
  []
 
 
-Underfull \hbox (badness 3219) in paragraph at lines 416--417
+Underfull \hbox (badness 3219) in paragraph at lines 418--419
 \T1/cmr/m/n/10 canonical coupled-cluster calculations used \T1/cmr/m/sc/10 PySC
 F
  []
 
 
-Underfull \hbox (badness 3547) in paragraph at lines 416--417
+Underfull \hbox (badness 3547) in paragraph at lines 418--419
 \T1/cmr/m/n/10 itself. The construction of the LNOs and the
  []
 
 
-Underfull \hbox (badness 1629) in paragraph at lines 416--417
+Underfull \hbox (badness 1629) in paragraph at lines 418--419
 \T1/cmr/m/n/10 fragment MP2 and CCSD calculations used Hong-
  []
 
 
-Underfull \hbox (badness 1394) in paragraph at lines 416--417
+Underfull \hbox (badness 1394) in paragraph at lines 418--419
 \T1/cmr/m/n/10 Zhou Ye's \T1/cmr/m/sc/10 PySCF-Forge\T1/cmr/m/n/10 ,$[]$ availa
 ble at []$\T1/cmtt/m/n/10 https : / /
  []
 
 
-Underfull \hbox (badness 2564) in paragraph at lines 416--417
+Underfull \hbox (badness 2564) in paragraph at lines 418--419
 \T1/cmtt/m/n/10 github . com / hongzhouye / pyscf-[]forge$[]\T1/cmr/m/n/10 . Th
 e LNO-
  []
 
 
-Underfull \hbox (badness 5711) in paragraph at lines 420--421
+Underfull \hbox (badness 5711) in paragraph at lines 422--423
 [][]\T1/cmr/m/n/10 (Check) Y.Z was partially supported by NSF
  []
 
 (./main.bbl [10]
-Underfull \hbox (badness 1496) in paragraph at lines 265--269
+Underfull \hbox (badness 1496) in paragraph at lines 123--124
  []\T1/cmr/m/n/9 S. Saebo and P. Pulay, Annual Review of Physical
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 589--594
- []\T1/cmr/m/n/9 K. Momma and F. Izumi, []Journal of Applied
- []
-
-
-Underfull \hbox (badness 2951) in paragraph at lines 671--676
+Underfull \hbox (badness 2951) in paragraph at lines 219--220
  []\T1/cmr/m/n/9 R. Huenerbein, B. Schirmer, J. Moellmann,  and
  []
 
-[11]
-Underfull \hbox (badness 10000) in paragraph at lines 754--758
+
+Underfull \hbox (badness 10000) in paragraph at lines 249--250
  []\T1/cmr/m/n/9 J. N. Harvey, []Wiley Interdisciplinary Reviews:
  []
 
-
-Underfull \hbox (badness 5970) in paragraph at lines 867--873
+[11]
+Underfull \hbox (badness 5970) in paragraph at lines 285--286
  []\T1/cmr/m/n/9 R. Sedlak, T. Janowski, M. Pito¨·k, J. êez·£,
  []
 
@@ -1199,18 +1142,14 @@ Underfull \hbox (badness 5970) in paragraph at lines 867--873
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: CE7D2D4ACE79E6C2E4C7588E7CF3F281;3032.
  ) 
 Here is how much of TeX's memory you used:
- 24851 strings out of 474222
- 443771 string characters out of 5748733
+ 24806 strings out of 474222
+ 442696 string characters out of 5748733
  1986975 words of memory out of 5000000
- 46540 multiletter control sequences out of 15000+600000
+ 46506 multiletter control sequences out of 15000+600000
  578252 words of font info for 89 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  102i,19n,107p,3029b,1143s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1245,10 +1184,10 @@ blic/cm-super/sfrm0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm09
 exmf/fonts/type1/public/cm-super/sfti0900.pfb></usr/share/texmf/fonts/type1/pub
 lic/cm-super/sfti1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt100
 0.pfb>
-Output written on main.pdf (12 pages, 835396 bytes).
+Output written on main.pdf (12 pages, 828475 bytes).
 PDF statistics:
- 691 PDF objects out of 1000 (max. 8388607)
- 594 compressed objects within 6 object streams
- 157 named destinations out of 1000 (max. 500000)
+ 652 PDF objects out of 1000 (max. 8388607)
+ 554 compressed objects within 6 object streams
+ 146 named destinations out of 1000 (max. 500000)
  159 words of extra memory for PDF output out of 10000 (max. 10000000)
 
