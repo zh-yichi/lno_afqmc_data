@@ -56,8 +56,12 @@ __pycache__/
 
 cubes/
 cuves_view/
-.cube
+*.cube
 .vesta
+
+# other large binaries: orbital files and archives
+*.molden
+*.tgz
 
 # PySCF checkpoint files (large binaries; keep them on disk, not in git)
 chkfiles/
