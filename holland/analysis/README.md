@@ -1,15 +1,15 @@
 # Analysis of molecule 5a and its N–C bond-forming transition state (TS)
 
-Everything behind Sec. S4 of the paper SI ("Spin-state energetics of molecule 5a") and Fig. 4 of
+Everything behind Sec. S7 of the paper SI ("Spin-state energetics of molecule 5a") and Fig. 3 of
 the main text. Two independent pipelines live here:
 
 | step | script | what it does |
 |---|---|---|
-| A | `make_paper_si_ts.py` | LNO-AFQMC/pt2CCSD energies of ³5a, ⁵5a, ³TS, ⁵TS at every LNO threshold, ΔMP2 corrections, extrapolations, spin splittings; writes Fig. 4 of the main text and Fig. S7 of the SI and prints the SI table bodies |
+| A | `make_paper_si_ts.py` | LNO-AFQMC/pt2CCSD energies of ³5a, ⁵5a, ³TS, ⁵TS at every LNO threshold, ΔMP2 corrections, extrapolations, spin splittings; writes Fig. 3 of the main text and Fig. S7 of the SI and prints the SI table bodies |
 | 1 | `es_analysis.py` | electronic-structure analysis of the UKS/B3LYP determinants: charges and spin densities, natural orbitals and Fe 3d weights, Wiberg–Mayer bond orders, per-spin bond orbitals |
 | 2 | `make_view_cubes.py` | cube files of the Fe 3d NOs and of the IAO bond orbitals in a common viewing frame |
 | 3 | `plot_vesta.py` | renders the cubes with VESTA (needs a display) |
-| 4 | `make_si_es.py` | tables and figure panels of SI Sec. S4.3 from steps 1–3; refreshes the marked blocks of `paper/supplementary/si.tex` |
+| 4 | `make_si_es.py` | tables and figure panels of SI Sec. S7.2 from steps 1–3; refreshes the marked blocks of `paper/supplementary/si.tex` |
 
 Each script starts with a docstring giving its inputs, outputs and command line.
 
