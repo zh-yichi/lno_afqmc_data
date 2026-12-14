@@ -59,5 +59,6 @@ cuves_view/
 .cube
 .vesta
 
-chkfile/
-.chk
+# PySCF checkpoint files (large binaries; keep them on disk, not in git)
+chkfiles/
+*.chk
