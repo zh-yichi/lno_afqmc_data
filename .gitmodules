@@ -1,0 +1,3 @@
+[submodule "isol24_dataset"]
+	path = isol24_dataset
+	url = https://github.com/zh-yichi/isol24_dataset.git

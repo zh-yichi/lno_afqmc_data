@@ -45,7 +45,8 @@ Table and figure numbers refer to the manuscript in `revise_paper/`.
 
 ### `isol24_dataset/`
 
-This folder is a separate git repository nested inside this one.
+This folder is a git submodule: its files live in a separate repository. Clone with
+`git clone --recurse-submodules`, or run `git submodule update --init` in an existing clone, to fetch them.
 
 - `geometry/`: structures of the full ISOL24 set; `geometry/small/` holds the 22 molecules used here.
   `ref/` has the original coordinates and the reference paper.
